@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.0)
+project(movalyzer)
+
+# Find includes in corresponding build directories
+set(CMAKE_INCLUDE_CURRENT_DIR ON)
+# Instruct CMake to run moc automatically when needed.
+#set(CMAKE_AUTOMOC ON)
+# Instruct CMake to create code from Qt designer ui files
+#set(CMAKE_AUTOUIC ON)
+
+# Find the QtWidgets library
+find_package(Qt5Widgets CONFIG REQUIRED)
+
+set(movalyzer_SRCS
+  src/main.cpp
+  src/cmainwindow.cpp
+)
+
+set(movalyzer_MOC_HDRS
+  src/cmainwindow.h
+)
+
+set(movalyzer_UI_FILES
+  src/cmainwindow.ui
+)
+
+#set(movalyzer_RES_FILES
+#)
+
+qt5_wrap_ui(movalyzer_UI_SRCS ${movalyzer_UI_FILES})
+qt5_wrap_cpp(movalyzer_MOC_SRCS ${movalyzer_MOC_HDRS})
+#qt5_add_resources(movalyzer_RES_SRCS ${movalyzer_RES_FILES})
+
+# Tell CMake to create the executable
+add_executable(movalyzer ${movalyzer_SRCS} ${movalyzer_MOC_SRCS} ${movalyzer_UI_SRCS})
+
+# Use the Widgets module from Qt 5.
+target_link_libraries(movalyzer Qt5::Widgets)
+
+# Install the executable
+#install(TARGETS movalyzer DESTINATION bin)
