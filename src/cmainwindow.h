@@ -3,8 +3,11 @@
 
 #include <QMainWindow>
 #include <QScopedPointer>
+#include <QFileDialog>
+#include <QDir>
 
 #include "ui_cmainwindow.h"
+#include "cmovement.h"
 
 
 /**
@@ -29,9 +32,10 @@ signals:
 protected:
 
 private slots:
+	void onActOpenFileTriggered();
 
 private:
-
+	CMovement* m_movement_p;
 }; // CMainWindow
 
 #endif // C_MAINWINDOW_H

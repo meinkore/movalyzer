@@ -11,9 +11,13 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Find the QtWidgets library
 find_package(Qt5Widgets CONFIG REQUIRED)
 
+find_package(Threads)
+
 set(movalyzer_SRCS
   src/main.cpp
   src/cmainwindow.cpp
+  src/cmovement.cpp
+  src/cframe.cpp
 )
 
 set(movalyzer_MOC_HDRS
@@ -34,8 +38,11 @@ qt5_wrap_cpp(movalyzer_MOC_SRCS ${movalyzer_MOC_HDRS})
 # Tell CMake to create the executable
 add_executable(movalyzer ${movalyzer_SRCS} ${movalyzer_MOC_SRCS} ${movalyzer_UI_SRCS})
 
-# Use the Widgets module from Qt 5.
-target_link_libraries(movalyzer Qt5::Widgets)
+# Include library files to the project
+target_include_directories(movalyzer PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+# Use the Widgets module from Qt5
+target_link_libraries(movalyzer Qt5::Widgets ${CMAKE_THREAD_LIBS_INIT})
 
 # Install the executable
 #install(TARGETS movalyzer DESTINATION bin)
