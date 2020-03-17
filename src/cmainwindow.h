@@ -36,6 +36,7 @@ private slots:
 
 private:
 	CMovement* m_movement_p;
+	void populateTable();
 }; // CMainWindow
 
 #endif // C_MAINWINDOW_H

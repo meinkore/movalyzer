@@ -16,16 +16,19 @@
 class CMovement
 {
 public:
-	CMovement(QString a_filename);
+	CMovement(QString);
 	~CMovement();
 
-	std::vector<CFrame> m_frames;
+	std::vector<std::string> getMarkerNames();
+	int getNFrames();
+	std::vector<S3dCoords> getFrameCoords(int);
 
 private:
 	std::string m_fileName;
 	int m_nFrames;
 	int m_fps;
 	std::vector<std::string> m_markerNames;
+	std::vector<CFrame> m_frames;
 
 	void readTsvFile();
 

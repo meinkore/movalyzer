@@ -4,12 +4,12 @@
 #include <vector>
 
 
-struct S3dCoors
+struct S3dCoords
 {
 	double x;
 	double y;
 	double z;
-}; // S3dCoors
+}; // S3dCoords
 
 
 /**
@@ -25,7 +25,7 @@ public:
 
 private:
 	int m_iFrame; // Frame index.
-	std::vector<S3dCoors> m_markerData;
+	std::vector<S3dCoords> m_markerData;
 }; // CFrame
 
 #endif // CFRAME_H

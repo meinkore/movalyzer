@@ -8,7 +8,7 @@
 /**
  * @brief Default constructor.
  * 
- * @param a_filename Input filename.
+ * @param a_filename Input filename
  */
 CMovement::CMovement(QString a_filename)
 	:m_fileName(a_filename.toStdString())
@@ -37,7 +37,7 @@ CMovement::~CMovement()
 void CMovement::readTsvFile()
 {
 	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(m_fileName);
-	float a0, a1, a2, b0, b1, b2, c0, c1, c2, d0, d1, d2, e0, e1, e2, f0, f1, f2, g0, g1, g2, h0, h1, h2, i0, i1, i2, j0, j1, j2;
+//	float a0, a1, a2, b0, b1, b2, c0, c1, c2, d0, d1, d2, e0, e1, e2, f0, f1, f2, g0, g1, g2, h0, h1, h2, i0, i1, i2, j0, j1, j2;
 	std::string tmp;
 
 
@@ -79,6 +79,7 @@ void CMovement::readTsvFile()
 	// Read frame data.
 	m_frames.resize(m_nFrames);
 	for (int i = 0; i < m_nFrames; i++) { // Read the marker data into frame object.
+		m_frames[i].m_iFrame = i;
 		inFile.read_row(m_frames[i].m_markerData[0].x, m_frames[i].m_markerData[0].y, m_frames[i].m_markerData[0].z,
 						m_frames[i].m_markerData[1].x, m_frames[i].m_markerData[1].y, m_frames[i].m_markerData[1].z,
 						m_frames[i].m_markerData[2].x, m_frames[i].m_markerData[2].y, m_frames[i].m_markerData[2].z,
@@ -106,3 +107,31 @@ void CMovement::readTsvFile()
 	}// for
 
 }// CMovement::readTsvFile
+
+
+/**
+ * @brief Returns the names of the markers.
+ * 
+ * @return std::vector<std::string> Vector of marker names
+ */
+std::vector<std::string> CMovement::getMarkerNames()
+{
+	return m_markerNames;
+} // CMovement::populateTable
+
+
+/**
+ * @brief Returns the total number of frames in the object.
+ * 
+ * @return int number of frames
+ */
+int CMovement::getNFrames()
+{
+	return m_nFrames;
+} // CMovement::getNFrames
+
+
+std::vector<S3dCoords> CMovement::getFrameCoords(int a_iFrame)
+{
+	return m_frames[a_iFrame].m_markerData;
+} // CMovement::getFrame
