@@ -112,7 +112,7 @@ void CMovement::readTsvFile()
 /**
  * @brief Returns the names of the markers.
  * 
- * @return std::vector<std::string> Vector of marker names
+ * @return std::vector<std::string> vector of marker names
  */
 std::vector<std::string> CMovement::getMarkerNames()
 {
@@ -135,7 +135,7 @@ int CMovement::getNFrames()
  * @brief Return frame data for a specific frame.
  * 
  * @param a_iFrame index of the frame
- * @return std::vector<S3dCoords>
+ * @return std::vector<S3dCoords> vector of marker data
  */
 std::vector<S3dCoords> CMovement::getFrameCoords(int a_iFrame)
 {

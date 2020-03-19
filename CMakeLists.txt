@@ -18,6 +18,7 @@ set(movalyzer_SRCS
   src/cmainwindow.cpp
   src/cmovement.cpp
   src/cframe.cpp
+  src/canalysisabs.cpp
 )
 
 set(movalyzer_MOC_HDRS
