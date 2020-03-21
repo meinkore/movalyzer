@@ -11,7 +11,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget *parent)
-	:QMainWindow(parent), m_movement_p(nullptr)
+	:QMainWindow(parent), m_motion_p(nullptr)
 {
 	setupUi(this);
 
@@ -25,8 +25,8 @@ CMainWindow::CMainWindow(QWidget *parent)
  */
 CMainWindow::~CMainWindow()
 {
-	if (m_movement_p)
-		delete m_movement_p;
+	if (m_motion_p)
+		delete m_motion_p;
 	
 } // CMainWindow::~CMainWindow
 
@@ -38,7 +38,7 @@ CMainWindow::~CMainWindow()
 void CMainWindow::onActOpenFileTriggered()
 {
 	QString fileName = QFileDialog::getOpenFileName(this, tr("Open File"), QDir::homePath(), tr("TSV Files (*.tsv)"));
-	m_movement_p = new CMovement(fileName);
+	m_motion_p = new CMotion(fileName);
 
 	populateTable();
 } // CMainWindow::onActOpenFileTriggered
@@ -50,18 +50,18 @@ void CMainWindow::onActOpenFileTriggered()
  */
 void CMainWindow::populateTable()
 {
-	std::vector<std::string> markerNames = m_movement_p->getMarkerNames();
+	std::vector<std::string> markerNames = m_motion_p->getMarkerNames();
 	QStringList tableHeaders;
 
 	for (unsigned int i = 0; i < markerNames.size(); i++)
 		tableHeaders << QString::fromStdString(markerNames[i]);
 
-	m_uiTblData_p->setRowCount(m_movement_p->getNFrames());
+	m_uiTblData_p->setRowCount(m_motion_p->getNFrames());
 	m_uiTblData_p->setColumnCount(markerNames.size());
 	m_uiTblData_p->setHorizontalHeaderLabels(tableHeaders);
 
-	for (int iRow = 0; iRow < m_movement_p->getNFrames(); iRow++) {
-		std::vector<S3dCoords> tFrame = m_movement_p->getFrameCoords(iRow);
+	for (int iRow = 0; iRow < m_motion_p->getNFrames(); iRow++) {
+		std::vector<S3dCoords> tFrame = m_motion_p->getFrameCoords(iRow);
 
 		for (int iCol = 0; iCol < markerNames.size(); iCol++) {
 			std::ostringstream cellText;

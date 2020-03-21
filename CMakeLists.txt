@@ -16,7 +16,7 @@ find_package(Threads)
 set(movalyzer_SRCS
   src/main.cpp
   src/cmainwindow.cpp
-  src/cmovement.cpp
+  src/cmotion.cpp
   src/cframe.cpp
   src/canalysisabs.cpp
 )

@@ -7,7 +7,7 @@
 #include <QDir>
 
 #include "ui_cmainwindow.h"
-#include "cmovement.h"
+#include "cmotion.h"
 
 
 /**
@@ -35,7 +35,7 @@ private slots:
 	void onActOpenFileTriggered();
 
 private:
-	CMovement* m_movement_p;
+	CMotion* m_motion_p;
 	void populateTable();
 }; // CMainWindow
 

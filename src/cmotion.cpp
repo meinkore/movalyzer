@@ -1,8 +1,8 @@
 #include <iostream>
 #include <sstream>
 
-#include <libfccp/csv.h>
-#include "cmovement.h"
+#include "csv.h"
+#include "cmotion.h"
 
 
 /**
@@ -10,31 +10,31 @@
  * 
  * @param a_filename Input filename
  */
-CMovement::CMovement(QString a_filename)
+CMotion::CMotion(QString a_filename)
 	:m_fileName(a_filename.toStdString())
 {
 	readTsvFile();
 
 //	m_frames.push_back(*(new CFrame));
 //	m_frames[0].m_markerData[0].x;
-} // CMovement::CMovement
+} // CMotion::CMotion
 
 
 /**
  * @brief Default destructor.
  * 
  */
-CMovement::~CMovement()
+CMotion::~CMotion()
 {
 
-} // CMovement::CMovement
+} // CMotion::CMotion
 
 
 /**
  * @brief Reads the marker data from the file.
  * 
  */
-void CMovement::readTsvFile()
+void CMotion::readTsvFile()
 {
 	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(m_fileName);
 //	float a0, a1, a2, b0, b1, b2, c0, c1, c2, d0, d1, d2, e0, e1, e2, f0, f1, f2, g0, g1, g2, h0, h1, h2, i0, i1, i2, j0, j1, j2;
@@ -106,7 +106,7 @@ void CMovement::readTsvFile()
 #endif //NDEBUG
 	}// for
 
-}// CMovement::readTsvFile
+}// CMotion::readTsvFile
 
 
 /**
@@ -114,10 +114,10 @@ void CMovement::readTsvFile()
  * 
  * @return std::vector<std::string> vector of marker names
  */
-std::vector<std::string> CMovement::getMarkerNames()
+std::vector<std::string> CMotion::getMarkerNames()
 {
 	return m_markerNames;
-} // CMovement::populateTable
+} // CMotion::populateTable
 
 
 /**
@@ -125,10 +125,10 @@ std::vector<std::string> CMovement::getMarkerNames()
  * 
  * @return int number of frames
  */
-int CMovement::getNFrames()
+int CMotion::getNFrames()
 {
 	return m_nFrames;
-} // CMovement::getNFrames
+} // CMotion::getNFrames
 
 
 /**
@@ -137,7 +137,7 @@ int CMovement::getNFrames()
  * @param a_iFrame index of the frame
  * @return std::vector<S3dCoords> vector of marker data
  */
-std::vector<S3dCoords> CMovement::getFrameCoords(int a_iFrame)
+std::vector<S3dCoords> CMotion::getFrameCoords(int a_iFrame)
 {
 	return m_frames[a_iFrame].m_markerData;
-} // CMovement::getFrame
+} // CMotion::getFrame

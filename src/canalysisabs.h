@@ -1,7 +1,7 @@
 #ifndef CANALYSISABS_H
 #define CANALYSISABS_H
 
-#include "cmovement.h"
+#include "cmotion.h"
 
 
 /**
@@ -15,8 +15,7 @@ public:
 	virtual void analyze() = 0;
 	virtual void plot() = 0;
 
-protected:
-    CMovement* m_motionData_p;
+private:
 }; // CAnalysisAbs
 
 #endif // CANALYSISABS_H

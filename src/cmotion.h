@@ -1,5 +1,5 @@
-#ifndef CMOVEMENT_H
-#define CMOVEMENT_H
+#ifndef CMOTION_H
+#define CMOTION_H
 
 #include <vector>
 
@@ -13,24 +13,26 @@
  * @brief Class to store the movement data.
  * 
  */
-class CMovement
+class CMotion
 {
 public:
-	CMovement(QString);
-	~CMovement();
+	   CMotion(QString);
+	   ~CMotion();
 
 	std::vector<std::string> getMarkerNames();
 	int getNFrames();
 	std::vector<S3dCoords> getFrameCoords(int);
 
-private:
-	std::string m_fileName;
+protected:
 	int m_nFrames;
 	int m_fps;
 	std::vector<std::string> m_markerNames;
 	std::vector<CFrame> m_frames;
 
-	void readTsvFile();
-}; // CMovement
+private:
+	std::string m_fileName;
 
-#endif // CMOVEMENT_H
+	void readTsvFile();
+}; // CMotion
+
+#endif // CMOTION_H
