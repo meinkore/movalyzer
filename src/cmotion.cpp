@@ -1,6 +1,7 @@
 #include <iostream>
 
 #include <QTextStream>
+#include <QDebug>
 
 #include "csv.h"
 #include "cmotion.h"
@@ -45,9 +46,7 @@ void CMotion::readTsvFile(QString a_fileName)
 	// Read total number of frames information.
 	QTextStream nFramesSs(QByteArray(inFile.next_line()));
 	nFramesSs >> tmp >> m_nFrames; // Get total number of frames in the file.
-#ifndef NDEBUG
-	std::cout << m_nFrames << std::endl;
-#endif //NDEBUG
+	qDebug() << m_nFrames;
 
 	for (int i = 2; i > 0; i--) { // Skip unused (for now) lines of information.
 		inFile.next_line();
@@ -56,9 +55,7 @@ void CMotion::readTsvFile(QString a_fileName)
 	// Read frames per second data.
 	QTextStream fpsSs(QByteArray(inFile.next_line()));
 	fpsSs >> tmp >> m_fps; // Get frames per second.
-#ifndef NDEBUG
-	std::cout << m_fps << std::endl;
-#endif //NDEBUG
+	qDebug() << m_fps;
 
 	for (int i = 5; i > 0; i--) { // Skip more unused (for now) lines of information.
 		inFile.next_line();
@@ -71,9 +68,7 @@ void CMotion::readTsvFile(QString a_fileName)
 	for (int i = 10; i > 0; i--) { // Loop through the marker names.
 		markerNamesSs >> tmp;
 		m_markerNames.push_back(tmp);
-#ifndef NDEBUG
-		std::cout << tmp.toStdString() << std::endl;
-#endif //NDEBUG
+		qDebug() << tmp;
 	}// for
 
 	// Read frame data.
@@ -92,18 +87,16 @@ void CMotion::readTsvFile(QString a_fileName)
 						m_frames[i].m_markerData[9].x, m_frames[i].m_markerData[9].y, m_frames[i].m_markerData[9].z
 		);
 
-#ifndef NDEBUG
-		std::cout << m_frames[i].m_markerData[0].x << ',' << m_frames[i].m_markerData[0].y << ',' << m_frames[i].m_markerData[0].z << ','
-				  << m_frames[i].m_markerData[1].x << ',' << m_frames[i].m_markerData[1].y << ',' << m_frames[i].m_markerData[1].z << ','
-				  << m_frames[i].m_markerData[2].x << ',' << m_frames[i].m_markerData[2].y << ',' << m_frames[i].m_markerData[2].z << ','
-				  << m_frames[i].m_markerData[3].x << ',' << m_frames[i].m_markerData[3].y << ',' << m_frames[i].m_markerData[3].z << ','
-				  << m_frames[i].m_markerData[4].x << ',' << m_frames[i].m_markerData[4].y << ',' << m_frames[i].m_markerData[4].z << ','
-				  << m_frames[i].m_markerData[5].x << ',' << m_frames[i].m_markerData[5].y << ',' << m_frames[i].m_markerData[5].z << ','
-				  << m_frames[i].m_markerData[6].x << ',' << m_frames[i].m_markerData[6].y << ',' << m_frames[i].m_markerData[6].z << ','
-				  << m_frames[i].m_markerData[7].x << ',' << m_frames[i].m_markerData[7].y << ',' << m_frames[i].m_markerData[7].z << ','
-				  << m_frames[i].m_markerData[8].x << ',' << m_frames[i].m_markerData[8].y << ',' << m_frames[i].m_markerData[8].z << ','
-				  << m_frames[i].m_markerData[9].x << ',' << m_frames[i].m_markerData[9].y << ',' << m_frames[i].m_markerData[9].z << std::endl;
-#endif //NDEBUG
+		qDebug() << m_frames[i].m_markerData[0].x << ',' << m_frames[i].m_markerData[0].y << ',' << m_frames[i].m_markerData[0].z << ','
+				 << m_frames[i].m_markerData[1].x << ',' << m_frames[i].m_markerData[1].y << ',' << m_frames[i].m_markerData[1].z << ','
+				 << m_frames[i].m_markerData[2].x << ',' << m_frames[i].m_markerData[2].y << ',' << m_frames[i].m_markerData[2].z << ','
+				 << m_frames[i].m_markerData[3].x << ',' << m_frames[i].m_markerData[3].y << ',' << m_frames[i].m_markerData[3].z << ','
+				 << m_frames[i].m_markerData[4].x << ',' << m_frames[i].m_markerData[4].y << ',' << m_frames[i].m_markerData[4].z << ','
+				 << m_frames[i].m_markerData[5].x << ',' << m_frames[i].m_markerData[5].y << ',' << m_frames[i].m_markerData[5].z << ','
+				 << m_frames[i].m_markerData[6].x << ',' << m_frames[i].m_markerData[6].y << ',' << m_frames[i].m_markerData[6].z << ','
+				 << m_frames[i].m_markerData[7].x << ',' << m_frames[i].m_markerData[7].y << ',' << m_frames[i].m_markerData[7].z << ','
+				 << m_frames[i].m_markerData[8].x << ',' << m_frames[i].m_markerData[8].y << ',' << m_frames[i].m_markerData[8].z << ','
+				 << m_frames[i].m_markerData[9].x << ',' << m_frames[i].m_markerData[9].y << ',' << m_frames[i].m_markerData[9].z;
 	}// for
 
 }// CMotion::readTsvFile
