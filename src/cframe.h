@@ -1,7 +1,7 @@
 #ifndef CFRAME_H
 #define CFRAME_H
 
-#include <vector>
+#include <QVector>
 
 
 struct S3dCoords
@@ -22,7 +22,7 @@ public:
 	CFrame();
 	~CFrame();
 	int m_iFrame; // Frame index.
-	std::vector<S3dCoords> m_markerData;
+	QVector<S3dCoords> m_markerData;
 
 private:
 }; // CFrame

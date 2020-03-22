@@ -136,7 +136,7 @@ int CMotion::getNFrames()
  * @param a_iFrame index of the frame
  * @return std::vector<S3dCoords> vector of marker data
  */
-std::vector<S3dCoords> CMotion::getFrameCoords(int a_iFrame)
+QVector<S3dCoords> CMotion::getFrameCoords(int a_iFrame)
 {
 	return m_frames[a_iFrame].m_markerData;
 } // CMotion::getFrame

@@ -61,7 +61,7 @@ void CMainWindow::populateTable()
 	m_uiTblData_p->setHorizontalHeaderLabels(tableHeaders);
 
 	for (int iRow = 0; iRow < m_motion_p->getNFrames(); iRow++) {
-		std::vector<S3dCoords> tFrame = m_motion_p->getFrameCoords(iRow);
+		QVector<S3dCoords> tFrame = m_motion_p->getFrameCoords(iRow);
 
 		for (int iCol = 0; iCol < markerNames.size(); iCol++) {
 			std::ostringstream cellText;

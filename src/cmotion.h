@@ -1,8 +1,7 @@
 #ifndef CMOTION_H
 #define CMOTION_H
 
-#include <vector>
-
+#include <QVector>
 #include <QString>
 #include <QFile>
 
@@ -21,7 +20,7 @@ public:
 
 	std::vector<std::string> getMarkerNames();
 	int getNFrames();
-	std::vector<S3dCoords> getFrameCoords(int);
+	QVector<S3dCoords> getFrameCoords(int);
 
 protected:
 
@@ -29,7 +28,7 @@ private:
 	int m_nFrames;
 	int m_fps;
 	std::vector<std::string> m_markerNames;
-	std::vector<CFrame> m_frames;
+	QVector<CFrame> m_frames;
 
 	void readTsvFile(QString);
 }; // CMotion
