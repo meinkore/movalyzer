@@ -50,11 +50,11 @@ void CMainWindow::onActOpenFileTriggered()
  */
 void CMainWindow::populateTable()
 {
-	std::vector<std::string> markerNames = m_motion_p->getMarkerNames();
+	QVector<QString> markerNames = m_motion_p->getMarkerNames();
 	QStringList tableHeaders;
 
 	for (unsigned int i = 0; i < markerNames.size(); i++)
-		tableHeaders << QString::fromStdString(markerNames[i]);
+		tableHeaders << markerNames[i];
 
 	m_uiTblData_p->setRowCount(m_motion_p->getNFrames());
 	m_uiTblData_p->setColumnCount(markerNames.size());

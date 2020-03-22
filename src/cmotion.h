@@ -18,7 +18,7 @@ public:
 	CMotion(QString);
 	~CMotion();
 
-	std::vector<std::string> getMarkerNames();
+	QVector<QString> getMarkerNames();
 	int getNFrames();
 	QVector<S3dCoords> getFrameCoords(int);
 
@@ -27,7 +27,7 @@ protected:
 private:
 	int m_nFrames;
 	int m_fps;
-	std::vector<std::string> m_markerNames;
+	QVector<QString> m_markerNames;
 	QVector<CFrame> m_frames;
 
 	void readTsvFile(QString);

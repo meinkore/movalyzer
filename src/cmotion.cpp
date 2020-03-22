@@ -1,5 +1,6 @@
 #include <iostream>
-#include <sstream>
+
+#include <QTextStream>
 
 #include "csv.h"
 #include "cmotion.h"
@@ -37,12 +38,12 @@ void CMotion::readTsvFile(QString a_fileName)
 {
 	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(a_fileName.toStdString());
 //	float a0, a1, a2, b0, b1, b2, c0, c1, c2, d0, d1, d2, e0, e1, e2, f0, f1, f2, g0, g1, g2, h0, h1, h2, i0, i1, i2, j0, j1, j2;
-	std::string tmp;
+	QString tmp;
 
 
 // Parse file header for information.
 	// Read total number of frames information.
-	std::istringstream nFramesSs(inFile.next_line());
+	QTextStream nFramesSs(QByteArray(inFile.next_line()));
 	nFramesSs >> tmp >> m_nFrames; // Get total number of frames in the file.
 #ifndef NDEBUG
 	std::cout << m_nFrames << std::endl;
@@ -53,7 +54,7 @@ void CMotion::readTsvFile(QString a_fileName)
 	}// for
 
 	// Read frames per second data.
-	std::istringstream fpsSs(inFile.next_line());
+	QTextStream fpsSs(QByteArray(inFile.next_line()));
 	fpsSs >> tmp >> m_fps; // Get frames per second.
 #ifndef NDEBUG
 	std::cout << m_fps << std::endl;
@@ -64,14 +65,14 @@ void CMotion::readTsvFile(QString a_fileName)
 	}// for
 
 	// Read the marker data.
-	std::istringstream markerNamesSs(inFile.next_line());
+	QTextStream markerNamesSs(QByteArray(inFile.next_line()));
 	markerNamesSs >> tmp; // Skip definition.
 
 	for (int i = 10; i > 0; i--) { // Loop through the marker names.
 		markerNamesSs >> tmp;
 		m_markerNames.push_back(tmp);
 #ifndef NDEBUG
-		std::cout << tmp << std::endl;
+		std::cout << tmp.toStdString() << std::endl;
 #endif //NDEBUG
 	}// for
 
@@ -113,7 +114,7 @@ void CMotion::readTsvFile(QString a_fileName)
  * 
  * @return std::vector<std::string> vector of marker names
  */
-std::vector<std::string> CMotion::getMarkerNames()
+QVector<QString> CMotion::getMarkerNames()
 {
 	return m_markerNames;
 } // CMotion::populateTable
