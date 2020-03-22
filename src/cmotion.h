@@ -16,23 +16,22 @@
 class CMotion
 {
 public:
-	   CMotion(QString);
-	   ~CMotion();
+	CMotion(QString);
+	~CMotion();
 
 	std::vector<std::string> getMarkerNames();
 	int getNFrames();
 	std::vector<S3dCoords> getFrameCoords(int);
 
 protected:
+
+private:
 	int m_nFrames;
 	int m_fps;
 	std::vector<std::string> m_markerNames;
 	std::vector<CFrame> m_frames;
 
-private:
-	std::string m_fileName;
-
-	void readTsvFile();
+	void readTsvFile(QString);
 }; // CMotion
 
 #endif // CMOTION_H

@@ -10,10 +10,9 @@
  * 
  * @param a_filename Input filename
  */
-CMotion::CMotion(QString a_filename)
-	:m_fileName(a_filename.toStdString())
+CMotion::CMotion(QString a_fileName)
 {
-	readTsvFile();
+	readTsvFile(a_fileName);
 
 //	m_frames.push_back(*(new CFrame));
 //	m_frames[0].m_markerData[0].x;
@@ -34,9 +33,9 @@ CMotion::~CMotion()
  * @brief Reads the marker data from the file.
  * 
  */
-void CMotion::readTsvFile()
+void CMotion::readTsvFile(QString a_fileName)
 {
-	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(m_fileName);
+	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(a_fileName.toStdString());
 //	float a0, a1, a2, b0, b1, b2, c0, c1, c2, d0, d1, d2, e0, e1, e2, f0, f1, f2, g0, g1, g2, h0, h1, h2, i0, i1, i2, j0, j1, j2;
 	std::string tmp;
 
