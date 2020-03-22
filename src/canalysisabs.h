@@ -1,6 +1,9 @@
 #ifndef CANALYSISABS_H
 #define CANALYSISABS_H
 
+#include <QString>
+#include <QVector>
+
 #include "cmotion.h"
 
 
@@ -10,10 +13,17 @@
 class CAnalysisAbs
 {
 public:
-    CAnalysisAbs();
+    CAnalysisAbs(CMotion*);
     ~CAnalysisAbs();
 	virtual void analyze() = 0;
 	virtual void plot() = 0;
+	virtual void saveResults() = 0;
+
+protected:
+	int m_nFrames;
+	int m_fps;
+	QVector<QString> m_markerNames;
+	QVector<CFrame> m_frames;
 
 private:
 }; // CAnalysisAbs

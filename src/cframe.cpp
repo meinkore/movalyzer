@@ -11,6 +11,15 @@ CFrame::CFrame()
 } // CFrame::CFrame
 
 
+CFrame::CFrame(const CFrame& a_obj)
+{
+	m_markerData.resize(10);
+
+	m_iFrame = a_obj.m_iFrame;
+	m_markerData = a_obj.m_markerData;
+} // CFrame::CFrame
+
+
 /**
  * @brief Default destructor.
  * 

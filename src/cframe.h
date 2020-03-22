@@ -20,6 +20,7 @@ class CFrame
 {
 public:
 	CFrame();
+	CFrame(const CFrame&);
 	~CFrame();
 	int m_iFrame; // Frame index.
 	QVector<S3dCoords> m_markerData;

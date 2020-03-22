@@ -19,6 +19,7 @@ set(movalyzer_SRCS
   src/cmotion.cpp
   src/cframe.cpp
   src/canalysisabs.cpp
+  src/cgapanalysis.cpp
 )
 
 set(movalyzer_MOC_HDRS

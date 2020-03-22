@@ -7,6 +7,8 @@
 
 #include "cframe.h"
 
+class CAnalysisAbs;
+
 
 /**
  * @brief Class to store the movement data.
@@ -14,6 +16,8 @@
  */
 class CMotion
 {
+friend class CAnalysisAbs;
+
 public:
 	CMotion(QString);
 	~CMotion();
