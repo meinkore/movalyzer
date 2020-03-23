@@ -13,7 +13,7 @@
 class CAnalysisAbs
 {
 public:
-    CAnalysisAbs(CMotion*);
+    CAnalysisAbs(CMotion* a_motion_p);
     ~CAnalysisAbs();
 	virtual void analyze() = 0;
 	virtual void plot() = 0;
@@ -23,7 +23,7 @@ protected:
 	int m_nFrames;
 	int m_fps;
 	QVector<QString> m_markerNames;
-	QVector<CFrame> m_frames;
+	const QVector<CFrame>& m_frames_r;
 
 private:
 }; // CAnalysisAbs

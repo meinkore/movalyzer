@@ -16,8 +16,6 @@ class CAnalysisAbs;
  */
 class CMotion
 {
-friend class CAnalysisAbs;
-
 public:
 	CMotion(QString);
 	~CMotion();
@@ -26,6 +24,7 @@ public:
 	int getFps();
 	QVector<QString> getMarkerNames();
 	QVector<S3dCoords> getFrameCoords(int);
+	const QVector<CFrame>& getFrameData();
 
 protected:
 

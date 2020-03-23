@@ -6,12 +6,12 @@
  * 
  */
 CAnalysisAbs::CAnalysisAbs(CMotion* a_motion_p)
+	:m_frames_r(a_motion_p->getFrameData())
 {
 // Copy data to internal variables for analysis.
-	m_nFrames = a_motion_p->m_nFrames;
-	m_fps = a_motion_p->m_fps;
-	m_markerNames = a_motion_p->m_markerNames;
-	m_frames = a_motion_p->m_frames;
+	m_nFrames = a_motion_p->getNFrames();
+	m_fps = a_motion_p->getFps();
+	m_markerNames = a_motion_p->getMarkerNames();
 }// CAnalysisAbs::CAnalysisAbs
 
 

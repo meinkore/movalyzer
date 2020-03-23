@@ -143,3 +143,14 @@ int CMotion::getFps()
 {
 	return m_fps;
 } // CMotion::getFps
+
+
+/**
+ * @brief Returns a const reference to the frame data vector.
+ * 
+ * @return const QVector<CFrame>& Reference to the frame data vector
+ */
+const QVector<CFrame>& CMotion::getFrameData()
+{
+	return m_frames;
+} // CMotion::getFrameData
