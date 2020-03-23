@@ -132,3 +132,14 @@ QVector<S3dCoords> CMotion::getFrameCoords(int a_iFrame)
 {
 	return m_frames[a_iFrame].m_markerData;
 } // CMotion::getFrame
+
+
+/**
+ * @brief Return frames per second value.
+ * 
+ * @return int frames per second
+ */
+int CMotion::getFps()
+{
+	return m_fps;
+} // CMotion::getFps

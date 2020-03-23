@@ -22,8 +22,9 @@ public:
 	CMotion(QString);
 	~CMotion();
 
-	QVector<QString> getMarkerNames();
 	int getNFrames();
+	int getFps();
+	QVector<QString> getMarkerNames();
 	QVector<S3dCoords> getFrameCoords(int);
 
 protected:
