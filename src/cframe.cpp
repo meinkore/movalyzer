@@ -11,6 +11,11 @@ CFrame::CFrame()
 } // CFrame::CFrame
 
 
+/**
+ * @brief Copy constructor.
+ * 
+ * @param a_obj Object to be copied
+ */
 CFrame::CFrame(const CFrame& a_obj)
 {
 	m_markerData.resize(10);

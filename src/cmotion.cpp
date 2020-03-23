@@ -103,7 +103,7 @@ void CMotion::readTsvFile(QString a_fileName)
 /**
  * @brief Returns the names of the markers.
  * 
- * @return std::vector<std::string> vector of marker names
+ * @return QVector<QString> vector of marker names
  */
 QVector<QString> CMotion::getMarkerNames()
 {
@@ -126,7 +126,7 @@ int CMotion::getNFrames()
  * @brief Return frame data for a specific frame.
  * 
  * @param a_iFrame index of the frame
- * @return std::vector<S3dCoords> vector of marker data
+ * @return QVector<S3dCoords> vector of marker data
  */
 QVector<S3dCoords> CMotion::getFrameCoords(int a_iFrame)
 {

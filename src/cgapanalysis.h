@@ -5,6 +5,10 @@
 #include "cmotion.h"
 
 
+/**
+ * @brief Class to analyze the gap between any 2 markers.
+ * 
+ */
 class CGapAnalysis
 	:public CAnalysisAbs
 {
