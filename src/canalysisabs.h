@@ -13,7 +13,7 @@
 class CAnalysisAbs
 {
 public:
-    CAnalysisAbs(CMotion* a_motion_p);
+    CAnalysisAbs(CMotion*);
     ~CAnalysisAbs();
 	virtual void analyze() = 0;
 	virtual void plot() = 0;
