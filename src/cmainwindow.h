@@ -8,6 +8,7 @@
 
 #include "ui_cmainwindow.h"
 #include "cmotion.h"
+#include "cgapanalysis.h"
 
 
 /**
@@ -22,7 +23,7 @@ class CMainWindow
 	Q_OBJECT
 
 public:
-	explicit CMainWindow(QWidget *parent = nullptr);
+	explicit CMainWindow(QWidget* = nullptr);
 	virtual ~CMainWindow() override;
 
 public slots:
@@ -33,9 +34,11 @@ protected:
 
 private slots:
 	void onActOpenFileTriggered();
+	void onActGapAnalysisTriggered();
 
 private:
 	CMotion* m_motion_p;
+	CAnalysisAbs* m_analysis_p;
 	void populateTable();
 }; // CMainWindow
 

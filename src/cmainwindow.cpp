@@ -10,12 +10,13 @@
  * 
  * @param parent Pointer to the parent object.
  */
-CMainWindow::CMainWindow(QWidget *parent)
+CMainWindow::CMainWindow(QWidget* parent)
 	:QMainWindow(parent), m_motion_p(nullptr)
 {
 	setupUi(this);
 
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
+	connect(m_uiActGapAnalysis_p, &QAction::triggered, this, &CMainWindow::onActGapAnalysisTriggered);
 } // CMainWindow::CMainWindow
 
 
@@ -42,6 +43,17 @@ void CMainWindow::onActOpenFileTriggered()
 
 	populateTable();
 } // CMainWindow::onActOpenFileTriggered
+
+
+/**
+ * @brief Analyze->Gap Analysis menu item.
+ * 
+ */
+void CMainWindow::onActGapAnalysisTriggered()
+{
+	m_analysis_p = new CGapAnalysis(m_motion_p);
+	m_analysis_p->analyze();
+} // CMainWindow::onActGapAnalysisTriggered
 
 
 /**

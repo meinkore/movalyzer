@@ -5,6 +5,13 @@
 #include "cmotion.h"
 
 
+struct SGap
+{
+	int iFrame;
+	double gap;
+}; // SGap
+
+
 /**
  * @brief Class to analyze the gap between any 2 markers.
  * 
@@ -20,6 +27,9 @@ public:
 	virtual void saveResults();
 
 private:
+	int m_marker1;
+	int m_marker2;
+	QVector<SGap> m_results;
 }; // CGapAnalysis
 
 #endif // CGAPANANLYSIS_H

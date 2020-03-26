@@ -52,7 +52,14 @@
     </property>
     <addaction name="m_uiActOpenFile_p"/>
    </widget>
+   <widget class="QMenu" name="m_uiMnuAnalyze_p">
+    <property name="title">
+     <string>Analyze</string>
+    </property>
+    <addaction name="m_uiActGapAnalysis_p"/>
+   </widget>
    <addaction name="m_uiMnuFile_p"/>
+   <addaction name="m_uiMnuAnalyze_p"/>
   </widget>
   <widget class="QStatusBar" name="m_uiStatusBar_p"/>
   <action name="m_uiActOpenFile_p">
@@ -61,6 +68,16 @@
    </property>
    <property name="toolTip">
     <string>Open</string>
+   </property>
+  </action>
+  <action name="m_uiActGapAnalysis_p">
+   <property name="text">
+    <string>Gap Analysis</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>About</string>
    </property>
   </action>
  </widget>
