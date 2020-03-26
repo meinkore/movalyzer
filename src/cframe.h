@@ -19,7 +19,7 @@ struct S3dCoords
 class CFrame
 {
 public:
-	CFrame();
+	CFrame(int =10);
 	CFrame(const CFrame&);
 	~CFrame();
 	int m_iFrame; // Frame index.

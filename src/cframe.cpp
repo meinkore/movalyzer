@@ -4,10 +4,11 @@
 /**
  * @brief Default constructor.
  * 
+ * @param a_size Number of markers
  */
-CFrame::CFrame()
+CFrame::CFrame(int a_size)
+	:m_markerData(a_size)
 {
-	m_markerData.resize(10); // TODO : Fix this per the size of markers.
 } // CFrame::CFrame
 
 
@@ -17,9 +18,8 @@ CFrame::CFrame()
  * @param a_obj Object to be copied
  */
 CFrame::CFrame(const CFrame& a_obj)
+	:m_markerData(a_obj.m_markerData.size())
 {
-	m_markerData.resize(10);
-
 	m_iFrame = a_obj.m_iFrame;
 	m_markerData = a_obj.m_markerData;
 } // CFrame::CFrame
