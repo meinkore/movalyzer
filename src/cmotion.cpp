@@ -73,28 +73,28 @@ void CMotion::readTsvFile(QString a_fileName)
 	m_frames.resize(m_nFrames);
 	for (int i = 0; i < m_nFrames; i++) { // Read the marker data into frame object.
 		m_frames[i].m_iFrame = i;
-		inFile.read_row(m_frames[i].m_markerData[0].x, m_frames[i].m_markerData[0].y, m_frames[i].m_markerData[0].z,
-						m_frames[i].m_markerData[1].x, m_frames[i].m_markerData[1].y, m_frames[i].m_markerData[1].z,
-						m_frames[i].m_markerData[2].x, m_frames[i].m_markerData[2].y, m_frames[i].m_markerData[2].z,
-						m_frames[i].m_markerData[3].x, m_frames[i].m_markerData[3].y, m_frames[i].m_markerData[3].z,
-						m_frames[i].m_markerData[4].x, m_frames[i].m_markerData[4].y, m_frames[i].m_markerData[4].z,
-						m_frames[i].m_markerData[5].x, m_frames[i].m_markerData[5].y, m_frames[i].m_markerData[5].z,
-						m_frames[i].m_markerData[6].x, m_frames[i].m_markerData[6].y, m_frames[i].m_markerData[6].z,
-						m_frames[i].m_markerData[7].x, m_frames[i].m_markerData[7].y, m_frames[i].m_markerData[7].z,
-						m_frames[i].m_markerData[8].x, m_frames[i].m_markerData[8].y, m_frames[i].m_markerData[8].z,
-						m_frames[i].m_markerData[9].x, m_frames[i].m_markerData[9].y, m_frames[i].m_markerData[9].z
+		inFile.read_row(m_frames[i].m_markerData[0][0], m_frames[i].m_markerData[0][1], m_frames[i].m_markerData[0][2],
+						m_frames[i].m_markerData[1][0], m_frames[i].m_markerData[1][1], m_frames[i].m_markerData[1][2],
+						m_frames[i].m_markerData[2][0], m_frames[i].m_markerData[2][1], m_frames[i].m_markerData[2][2],
+						m_frames[i].m_markerData[3][0], m_frames[i].m_markerData[3][1], m_frames[i].m_markerData[3][2],
+						m_frames[i].m_markerData[4][0], m_frames[i].m_markerData[4][1], m_frames[i].m_markerData[4][2],
+						m_frames[i].m_markerData[5][0], m_frames[i].m_markerData[5][1], m_frames[i].m_markerData[5][2],
+						m_frames[i].m_markerData[6][0], m_frames[i].m_markerData[6][1], m_frames[i].m_markerData[6][2],
+						m_frames[i].m_markerData[7][0], m_frames[i].m_markerData[7][1], m_frames[i].m_markerData[7][2],
+						m_frames[i].m_markerData[8][0], m_frames[i].m_markerData[8][1], m_frames[i].m_markerData[8][2],
+						m_frames[i].m_markerData[9][0], m_frames[i].m_markerData[9][1], m_frames[i].m_markerData[9][2]
 		);
 
-		qDebug() << m_frames[i].m_markerData[0].x << ',' << m_frames[i].m_markerData[0].y << ',' << m_frames[i].m_markerData[0].z << ','
-				 << m_frames[i].m_markerData[1].x << ',' << m_frames[i].m_markerData[1].y << ',' << m_frames[i].m_markerData[1].z << ','
-				 << m_frames[i].m_markerData[2].x << ',' << m_frames[i].m_markerData[2].y << ',' << m_frames[i].m_markerData[2].z << ','
-				 << m_frames[i].m_markerData[3].x << ',' << m_frames[i].m_markerData[3].y << ',' << m_frames[i].m_markerData[3].z << ','
-				 << m_frames[i].m_markerData[4].x << ',' << m_frames[i].m_markerData[4].y << ',' << m_frames[i].m_markerData[4].z << ','
-				 << m_frames[i].m_markerData[5].x << ',' << m_frames[i].m_markerData[5].y << ',' << m_frames[i].m_markerData[5].z << ','
-				 << m_frames[i].m_markerData[6].x << ',' << m_frames[i].m_markerData[6].y << ',' << m_frames[i].m_markerData[6].z << ','
-				 << m_frames[i].m_markerData[7].x << ',' << m_frames[i].m_markerData[7].y << ',' << m_frames[i].m_markerData[7].z << ','
-				 << m_frames[i].m_markerData[8].x << ',' << m_frames[i].m_markerData[8].y << ',' << m_frames[i].m_markerData[8].z << ','
-				 << m_frames[i].m_markerData[9].x << ',' << m_frames[i].m_markerData[9].y << ',' << m_frames[i].m_markerData[9].z;
+		qDebug() << m_frames[i].m_markerData[0].x() << ',' << m_frames[i].m_markerData[0].y() << ',' << m_frames[i].m_markerData[0].z() << ','
+				 << m_frames[i].m_markerData[1].x() << ',' << m_frames[i].m_markerData[1].y() << ',' << m_frames[i].m_markerData[1].z() << ','
+				 << m_frames[i].m_markerData[2].x() << ',' << m_frames[i].m_markerData[2].y() << ',' << m_frames[i].m_markerData[2].z() << ','
+				 << m_frames[i].m_markerData[3].x() << ',' << m_frames[i].m_markerData[3].y() << ',' << m_frames[i].m_markerData[3].z() << ','
+				 << m_frames[i].m_markerData[4].x() << ',' << m_frames[i].m_markerData[4].y() << ',' << m_frames[i].m_markerData[4].z() << ','
+				 << m_frames[i].m_markerData[5].x() << ',' << m_frames[i].m_markerData[5].y() << ',' << m_frames[i].m_markerData[5].z() << ','
+				 << m_frames[i].m_markerData[6].x() << ',' << m_frames[i].m_markerData[6].y() << ',' << m_frames[i].m_markerData[6].z() << ','
+				 << m_frames[i].m_markerData[7].x() << ',' << m_frames[i].m_markerData[7].y() << ',' << m_frames[i].m_markerData[7].z() << ','
+				 << m_frames[i].m_markerData[8].x() << ',' << m_frames[i].m_markerData[8].y() << ',' << m_frames[i].m_markerData[8].z() << ','
+				 << m_frames[i].m_markerData[9].x() << ',' << m_frames[i].m_markerData[9].y() << ',' << m_frames[i].m_markerData[9].z();
 	}// for
 
 }// CMotion::readTsvFile
@@ -128,7 +128,7 @@ int CMotion::getNFrames()
  * @param a_iFrame index of the frame
  * @return QVector<S3dCoords> vector of marker data
  */
-QVector<S3dCoords> CMotion::getFrameCoords(int a_iFrame)
+QVector<QVector3D> CMotion::getFrameCoords(int a_iFrame)
 {
 	return m_frames[a_iFrame].m_markerData;
 } // CMotion::getFrame

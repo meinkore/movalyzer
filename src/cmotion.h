@@ -23,7 +23,7 @@ public:
 	int getNFrames();
 	int getFps();
 	QVector<QString> getMarkerNames();
-	QVector<S3dCoords> getFrameCoords(int);
+	QVector<QVector3D> getFrameCoords(int);
 	const QVector<CFrame>& getFrameData();
 
 protected:

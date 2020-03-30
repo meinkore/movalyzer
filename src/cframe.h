@@ -2,14 +2,7 @@
 #define CFRAME_H
 
 #include <QVector>
-
-
-struct S3dCoords
-{
-	double x;
-	double y;
-	double z;
-}; // S3dCoords
+#include <QVector3D>
 
 
 /**
@@ -23,7 +16,7 @@ public:
 	CFrame(const CFrame&);
 	~CFrame();
 	int m_iFrame; // Frame index.
-	QVector<S3dCoords> m_markerData;
+	QVector<QVector3D> m_markerData;
 
 private:
 }; // CFrame

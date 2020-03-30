@@ -73,11 +73,11 @@ void CMainWindow::populateTable()
 	m_uiTblData_p->setHorizontalHeaderLabels(tableHeaders);
 
 	for (int iRow = 0; iRow < m_motion_p->getNFrames(); iRow++) {
-		QVector<S3dCoords> tFrame = m_motion_p->getFrameCoords(iRow);
+		QVector<QVector3D> tFrame = m_motion_p->getFrameCoords(iRow);
 
 		for (int iCol = 0; iCol < markerNames.size(); iCol++) {
 			std::ostringstream cellText;
-			cellText << std::fixed << std::setprecision(1) << "x:" << tFrame[iCol].x << " y:" << tFrame[iCol].y << " z:" << tFrame[iCol].z;
+			cellText << std::fixed << std::setprecision(1) << "x:" << tFrame[iCol].x() << " y:" << tFrame[iCol].y() << " z:" << tFrame[iCol].z();
 			m_uiTblData_p->setItem(iRow, iCol, new QTableWidgetItem(QString::fromStdString(cellText.str())));
 		}// for
 	}// for
