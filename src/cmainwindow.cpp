@@ -10,8 +10,8 @@
  * 
  * @param parent Pointer to the parent object.
  */
-CMainWindow::CMainWindow(QWidget* parent)
-	:QMainWindow(parent), m_motion_p(nullptr)
+CMainWindow::CMainWindow(QWidget* a_parent_p)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr)
 {
 	setupUi(this);
 
