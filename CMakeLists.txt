@@ -20,14 +20,17 @@ set(movalyzer_SRCS
   src/cframe.cpp
   src/canalysisabs.cpp
   src/cgapanalysis.cpp
+  src/cmarkerselectdialog.cpp
 )
 
 set(movalyzer_MOC_HDRS
   src/cmainwindow.h
+  src/cmarkerselectdialog.h
 )
 
 set(movalyzer_UI_FILES
   src/cmainwindow.ui
+  src/cmarkerselectdialog.ui
 )
 
 #set(movalyzer_RES_FILES

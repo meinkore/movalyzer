@@ -25,6 +25,8 @@ public:
 	virtual void analyze();
 	virtual void plot();
 	virtual void saveResults();
+	QVector<QString> getMarkerNames();
+	void setMarkers(int, int);
 
 private:
 	int m_marker1;
