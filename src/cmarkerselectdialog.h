@@ -2,6 +2,7 @@
 #define CMARKERSELECTDIALOG_H
 
 #include <QDialog>
+#include <QButtonGroup>
 
 #include "ui_cmarkerselectdialog.h"
 #include "cgapanalysis.h"
