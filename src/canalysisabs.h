@@ -6,6 +6,8 @@
 
 #include "cmotion.h"
 
+class QTableWidget;
+
 
 /**
  * @brief Abstract class for analysis functions.
@@ -16,7 +18,7 @@ public:
     CAnalysisAbs(CMotion*);
     virtual ~CAnalysisAbs();
 	virtual void analyze() = 0;
-	virtual void plot() = 0;
+	virtual void plot(QTableWidget*) = 0;
 	virtual void saveResults() = 0;
 
 protected:

@@ -4,6 +4,7 @@
 #include "canalysisabs.h"
 #include "cmotion.h"
 
+class QTableWidget;
 
 struct SGap
 {
@@ -23,7 +24,7 @@ public:
 	CGapAnalysis(CMotion*);
 	virtual ~CGapAnalysis();
 	virtual void analyze();
-	virtual void plot();
+	virtual void plot(QTableWidget*);
 	virtual void saveResults();
 	QVector<QString> getMarkerNames();
 	void setMarkers(int, int);

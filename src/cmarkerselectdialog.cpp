@@ -84,5 +84,6 @@ void CMarkerSelectDialog::setupMarkers()
 void CMarkerSelectDialog::onDialogAccepted()
 {
 	m_analysis_p->setMarkers(m_markerGroup1.checkedId(), m_markerGroup2.checkedId());
+
 	qDebug() << m_markerGroup1.checkedId() << ' ' << m_markerGroup2.checkedId();
 } // CMarkerSelectDialog::onDialogAccepted

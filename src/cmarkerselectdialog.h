@@ -28,6 +28,7 @@ private slots:
 private:
 	int m_marker1;
 	int m_marker2;
+	// Button groups are used to determine which radio button is checked.
 	QButtonGroup m_markerGroup1;
 	QButtonGroup m_markerGroup2;
 

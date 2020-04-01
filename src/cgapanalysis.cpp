@@ -1,6 +1,7 @@
 #include <cmath>
 
 #include <QDebug>
+#include <QTableWidget>
 
 #include "cgapanalysis.h"
 #include "cmarkerselectdialog.h"
@@ -51,9 +52,17 @@ void CGapAnalysis::analyze()
  * @brief Function to plot the results.
  * 
  */
-void CGapAnalysis::plot()
+void CGapAnalysis::plot(QTableWidget* a_resultsTable_p)
 {
+	a_resultsTable_p->setRowCount(m_results.size());
+	a_resultsTable_p->setColumnCount(1);
 
+	QStringList headers;
+	headers << QString("Gap"); // TODO: Also display marker IDs.
+	a_resultsTable_p->setHorizontalHeaderLabels(headers);
+
+	for (int iRow = 0; iRow < m_results.size(); iRow++)
+		a_resultsTable_p->setItem(iRow, 1, new QTableWidgetItem(QString::number(m_results[iRow].gap, 'f', 4)));
 } // CGapAnalysis::plot
 
 

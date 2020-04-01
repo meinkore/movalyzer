@@ -28,7 +28,10 @@ CMainWindow::~CMainWindow()
 {
 	if (m_motion_p)
 		delete m_motion_p;
-	
+
+	if (m_analysis_p)
+		delete m_analysis_p;
+
 } // CMainWindow::~CMainWindow
 
 
@@ -53,6 +56,7 @@ void CMainWindow::onActGapAnalysisTriggered()
 {
 	m_analysis_p = new CGapAnalysis(m_motion_p);
 	m_analysis_p->analyze();
+	m_analysis_p->plot(m_uiTblResults_p);
 } // CMainWindow::onActGapAnalysisTriggered
 
 
