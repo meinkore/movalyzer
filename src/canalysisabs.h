@@ -14,7 +14,7 @@ class CAnalysisAbs
 {
 public:
     CAnalysisAbs(CMotion*);
-    ~CAnalysisAbs();
+    virtual ~CAnalysisAbs();
 	virtual void analyze() = 0;
 	virtual void plot() = 0;
 	virtual void saveResults() = 0;
