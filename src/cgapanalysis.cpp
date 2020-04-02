@@ -29,7 +29,8 @@ CGapAnalysis::~CGapAnalysis()
 
 
 /**
- * @brief Function to perform the analysis.
+ * @brief This function performs the analysis by finding the distance between the 2 points in 3d space.
+ * Points are stored as vectors and vector arithmetic is applied when finding the distance.
  * 
  */
 void CGapAnalysis::analyze()
@@ -49,10 +50,11 @@ void CGapAnalysis::analyze()
 
 
 /**
- * @brief Function to plot the results.
+ * @brief Member function to list the results.
  * 
+ * @param a_resultsTable_p Pointer to the table
  */
-void CGapAnalysis::plot(QTableWidget* a_resultsTable_p)
+void CGapAnalysis::populate(QTableWidget* a_resultsTable_p)
 {
 	a_resultsTable_p->setRowCount(m_results.size());
 	a_resultsTable_p->setColumnCount(1);
@@ -63,6 +65,17 @@ void CGapAnalysis::plot(QTableWidget* a_resultsTable_p)
 
 	for (int iRow = 0; iRow < m_results.size(); iRow++)
 		a_resultsTable_p->setItem(iRow, 1, new QTableWidgetItem(QString::number(m_results[iRow].gap, 'f', 4)));
+} // CGapAnalysis::populate
+
+
+/**
+ * @brief Member function to plot the results.
+ * 
+ * @param a_resultsGraph_p Pointer to the graphics
+ */
+void CGapAnalysis::plot(QGraphicsView* a_resultsGraph_p)
+{
+	
 } // CGapAnalysis::plot
 
 
@@ -76,6 +89,11 @@ void CGapAnalysis::saveResults()
 } // CGapAnalysis::saveResults
 
 
+/**
+ * @brief Returns the marker names as a vector.
+ * 
+ * @return QVector<QString> Vector of marker names
+ */
 QVector<QString> CGapAnalysis::getMarkerNames()
 {
 	return m_markerNames;
