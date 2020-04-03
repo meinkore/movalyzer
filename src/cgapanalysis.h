@@ -1,11 +1,15 @@
 #ifndef CGAPANANLYSIS_H
 #define CGAPANANLYSIS_H
 
+#include <QVector>
+
 #include "canalysisabs.h"
 #include "cmotion.h"
 
+//Forward declerations
 class QTableWidget;
-class QGraphicsView;
+class QwtPlot;
+
 
 struct SGap
 {
@@ -26,10 +30,11 @@ public:
 	virtual ~CGapAnalysis();
 	virtual void analyze();
 	virtual void populate(QTableWidget*);
-	virtual void plot(QGraphicsView*);
+	virtual void plot(QwtPlot*);
 	virtual void saveResults();
 	QVector<QString> getMarkerNames();
 	void setMarkers(int, int);
+	const QVector<QPointF> getResultsVector();
 
 private:
 	int m_marker1;

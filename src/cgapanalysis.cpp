@@ -1,7 +1,13 @@
-#include <cmath>
-
 #include <QDebug>
 #include <QTableWidget>
+#include <QGraphicsView>
+
+#include <qwt_plot.h>
+#include <qwt_plot_canvas.h>
+#include <qwt_legend.h>
+#include <qwt_plot_grid.h>
+#include <qwt_plot_curve.h>
+#include <qwt_symbol.h>
 
 #include "cgapanalysis.h"
 #include "cmarkerselectdialog.h"
@@ -73,9 +79,22 @@ void CGapAnalysis::populate(QTableWidget* a_resultsTable_p)
  * 
  * @param a_resultsGraph_p Pointer to the graphics
  */
-void CGapAnalysis::plot(QGraphicsView* a_resultsGraph_p)
+void CGapAnalysis::plot(QwtPlot* a_resultsGraph_p)
 {
-	
+	a_resultsGraph_p->setTitle(QString::fromUtf8("Gap between chosen points"));
+	a_resultsGraph_p->detachItems();
+
+	a_resultsGraph_p->setAxisTitle(QwtPlot::xBottom, QString::fromUtf8("Frame #"));
+//	a_resultsGraph_p->setAxisScale(QwtPlot::xBottom, 0.0, m_nFrames);
+	a_resultsGraph_p->setAxisTitle(QwtPlot::yLeft, QString::fromUtf8("Gap cm?"));
+//	a_resultsGraph_p->setAxisScale(QwtPlot::yLeft, 0.0, 10.0);
+
+	QwtPlotCurve* resultsPlot_p = new QwtPlotCurve(QString(""));
+	resultsPlot_p->setPen(QPen(Qt::white));
+	resultsPlot_p->setSamples(getResultsVector());
+	resultsPlot_p->attach(a_resultsGraph_p);
+
+	a_resultsGraph_p->replot();
 } // CGapAnalysis::plot
 
 
@@ -111,3 +130,21 @@ void CGapAnalysis::setMarkers(int a_marker1, int a_marker2)
 	m_marker1 = a_marker1;
 	m_marker2 = a_marker2;
 } // CGapAnalysis::setMarkers
+
+
+/**
+ * @brief Returns the analysis results as a QPointF vector.
+ * 
+ * @return const QVector<QPointF>& Reference to the results vector
+ */
+const QVector<QPointF> CGapAnalysis::getResultsVector()
+{
+	QVector<QPointF> results(m_results.size());
+
+	for (int i = 0; i < m_results.size(); i++) {
+		results[i].rx() = m_results[i].iFrame;
+		results[i].ry() = m_results[i].gap;
+	}// for
+
+	return results;
+} // CGapAnalysis::getResultsVector

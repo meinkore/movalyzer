@@ -57,6 +57,7 @@ void CMainWindow::onActGapAnalysisTriggered()
 	m_analysis_p = new CGapAnalysis(m_motion_p);
 	m_analysis_p->analyze();
 	m_analysis_p->populate(m_uiTblResults_p);
+	m_analysis_p->plot(m_uiPltResults_p);
 } // CMainWindow::onActGapAnalysisTriggered
 
 

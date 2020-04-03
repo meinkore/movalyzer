@@ -7,7 +7,7 @@
 #include "cmotion.h"
 
 class QTableWidget;
-class QGraphicsView;
+class QwtPlot;
 
 
 /**
@@ -20,7 +20,7 @@ public:
     virtual ~CAnalysisAbs();
 	virtual void analyze() = 0;
 	virtual void populate(QTableWidget*) = 0;
-	virtual void plot(QGraphicsView*) = 0;
+	virtual void plot(QwtPlot*) = 0;
 	virtual void saveResults() = 0;
 
 protected:
