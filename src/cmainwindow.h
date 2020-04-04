@@ -5,6 +5,7 @@
 #include <QScopedPointer>
 #include <QFileDialog>
 #include <QDir>
+#include <QCloseEvent>
 
 #include "ui_cmainwindow.h"
 #include "cmotion.h"
@@ -34,7 +35,11 @@ protected:
 
 private slots:
 	void onActOpenFileTriggered();
+	void onActCloseFileTriggered();
+	void onActQuitTriggered();
 	void onActGapAnalysisTriggered();
+	void onActAboutTriggered();
+	void closeEvent(QCloseEvent*) override;
 
 private:
 	CMotion* m_motion_p;

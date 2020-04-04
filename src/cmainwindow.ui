@@ -58,6 +58,9 @@
      <string>File</string>
     </property>
     <addaction name="m_uiActOpenFile_p"/>
+    <addaction name="m_uiActCloseFile_p"/>
+    <addaction name="separator"/>
+    <addaction name="m_uiActQuit_p"/>
    </widget>
    <widget class="QMenu" name="m_uiMnuAnalyze_p">
     <property name="title">
@@ -65,8 +68,15 @@
     </property>
     <addaction name="m_uiActGapAnalysis_p"/>
    </widget>
+   <widget class="QMenu" name="m_uiMnuHelp_p">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="m_uiActAbout_p"/>
+   </widget>
    <addaction name="m_uiMnuFile_p"/>
    <addaction name="m_uiMnuAnalyze_p"/>
+   <addaction name="m_uiMnuHelp_p"/>
   </widget>
   <widget class="QStatusBar" name="m_uiStatusBar_p"/>
   <action name="m_uiActOpenFile_p">
@@ -80,6 +90,21 @@
   <action name="m_uiActGapAnalysis_p">
    <property name="text">
     <string>Gap Analysis</string>
+   </property>
+  </action>
+  <action name="m_uiActCloseFile_p">
+   <property name="text">
+    <string>Close</string>
+   </property>
+  </action>
+  <action name="m_uiActQuit_p">
+   <property name="text">
+    <string>Quit</string>
+   </property>
+  </action>
+  <action name="m_uiActAbout_p">
+   <property name="text">
+    <string>About</string>
    </property>
   </action>
  </widget>

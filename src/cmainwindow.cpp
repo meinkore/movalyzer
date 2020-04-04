@@ -2,6 +2,8 @@
 #include <sstream>
 #include <iomanip>
 
+#include <QMessageBox>
+
 #include "cmainwindow.h"
 
 
@@ -15,8 +17,18 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 {
 	setupUi(this);
 
+	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
+	connect(m_uiActCloseFile_p, &QAction::triggered, this, &CMainWindow::onActCloseFileTriggered);
+	connect(m_uiActQuit_p, &QAction::triggered, this, &CMainWindow::onActQuitTriggered);
+
+	// Analysis menu.
 	connect(m_uiActGapAnalysis_p, &QAction::triggered, this, &CMainWindow::onActGapAnalysisTriggered);
+
+	// Help menu.
+	connect(m_uiActAbout_p, &QAction::triggered, this, &CMainWindow::onActAboutTriggered);
+
+	// Help menu.
 } // CMainWindow::CMainWindow
 
 
@@ -32,6 +44,7 @@ CMainWindow::~CMainWindow()
 	if (m_analysis_p)
 		delete m_analysis_p;
 
+	m_uiPltResults_p->detachItems();
 } // CMainWindow::~CMainWindow
 
 
@@ -49,6 +62,35 @@ void CMainWindow::onActOpenFileTriggered()
 
 
 /**
+ * @brief File->Close menu item.
+ * 
+ */
+void CMainWindow::onActCloseFileTriggered()
+{
+	if (m_analysis_p)
+		delete m_analysis_p;
+
+	if (m_motion_p)
+		delete m_motion_p;
+
+	m_uiTblData_p->setRowCount(0);
+	m_uiTblResults_p->setRowCount(0);
+	m_uiPltResults_p->detachItems();
+	m_uiPltResults_p->replot();
+} // CMainWindow::onActCloseFileTriggered
+
+
+/**
+ * @brief File->Quit menu item.
+ * 
+ */
+void CMainWindow::onActQuitTriggered()
+{
+	QApplication::quit();
+} // CMainWindow::onActQuitTriggered
+
+
+/**
  * @brief Analyze->Gap Analysis menu item.
  * 
  */
@@ -59,6 +101,30 @@ void CMainWindow::onActGapAnalysisTriggered()
 	m_analysis_p->populate(m_uiTblResults_p);
 	m_analysis_p->plot(m_uiPltResults_p);
 } // CMainWindow::onActGapAnalysisTriggered
+
+
+/**
+ * @brief Help->About menu item.
+ * 
+ */
+void CMainWindow::onActAboutTriggered()
+{
+	QMessageBox aboutMsg;
+	aboutMsg.setWindowTitle("About Movalyzer");
+	aboutMsg.setText("Coded by Metin OZER (OIST)\nFor the amazing people of Yoe Unit of OIST");
+	aboutMsg.exec();
+} // CMainWindow::onActAboutTriggered
+
+
+/**
+ * @brief This function is called when the user pressed the 'X' (close) button.
+ * 
+ * @param a_event_p Event pointer
+ */
+void CMainWindow::closeEvent(QCloseEvent* a_event_p)
+{
+	onActQuitTriggered();
+} // CMainWindow::closeEvent
 
 
 /**
