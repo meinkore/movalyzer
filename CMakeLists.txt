@@ -53,7 +53,7 @@ target_include_directories(movalyzer PUBLIC
 # Use the Widgets module from Qt5
 target_link_libraries(movalyzer Qt5::Widgets
 	${CMAKE_THREAD_LIBS_INIT}
-	${QWT_LIBRARY}
+	${QWT_DBG_LIBRARY}
 )
 
 # Install the executable
