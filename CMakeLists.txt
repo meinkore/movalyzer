@@ -12,8 +12,6 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 find_package(Qt5Widgets CONFIG REQUIRED)
 find_package(QwtQt5 REQUIRED)
 
-find_package(Threads)
-
 set(movalyzer_SRCS
   src/main.cpp
   src/cmainwindow.cpp
@@ -52,7 +50,6 @@ target_include_directories(movalyzer PUBLIC
 
 # Use the Widgets module from Qt5
 target_link_libraries(movalyzer Qt5::Widgets
-	${CMAKE_THREAD_LIBS_INIT}
 	${QWT_DBG_LIBRARY}
 )
 
