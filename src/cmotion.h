@@ -27,6 +27,7 @@ public:
 	QVector<QVector3D> getFrameCoords(int);
 	const QVector<CFrame>& getFrameData();
 	void populate(QTableWidget*);
+	bool readFile();
 
 protected:
 
@@ -34,10 +35,11 @@ private:
 	int m_nFrames;
 	int m_fps;
 	int m_nMarkers;
+	const QString m_fileName;
 	QVector<QString> m_markerNames;
 	QVector<CFrame> m_frames;
 
-	void readTsvFile(QString);
+	bool readTsvFile();
 }; // CMotion
 
 #endif // CMOTION_H

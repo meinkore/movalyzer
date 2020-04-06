@@ -1,12 +1,8 @@
-#include <iostream>
-#include <sstream>
-#include <iomanip>
-
+#include <QFile>
 #include <QTextStream>
 #include <QTableWidget>
 #include <QDebug>
 
-#include "csv.h"
 #include "cmotion.h"
 
 
@@ -16,11 +12,8 @@
  * @param a_filename Input filename
  */
 CMotion::CMotion(QString a_fileName)
-{
-	readTsvFile(a_fileName);
-
-//	m_frames.push_back(*(new CFrame));
-//	m_frames[0].m_markerData[0].x;
+	:m_fileName(a_fileName)
+{	
 } // CMotion::CMotion
 
 
@@ -34,38 +27,49 @@ CMotion::~CMotion()
 } // CMotion::CMotion
 
 
+bool CMotion::readFile()
+{
+	return readTsvFile();
+} // CMotion::readFile
+
+
 /**
  * @brief Reads the marker data from the file.
  * 
  */
-void CMotion::readTsvFile(QString a_fileName)
+bool CMotion::readTsvFile()
 {
-	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(a_fileName.toStdString());
+	QFile file(m_fileName);
+
+	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+		return false;
+
+//	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(m_fileName.toStdString());
 //	float a0, a1, a2, b0, b1, b2, c0, c1, c2, d0, d1, d2, e0, e1, e2, f0, f1, f2, g0, g1, g2, h0, h1, h2, i0, i1, i2, j0, j1, j2;
 	QString tmp;
 
 
 // Parse file header for information.
 	// Read total number of frames information.
-	QTextStream nFramesSs(QByteArray(inFile.next_line()));
+	QTextStream nFramesSs(QByteArray(file.readLine()));
 	nFramesSs >> tmp >> m_nFrames; // Get total number of frames in the file.
 	qDebug() << m_nFrames;
 
 	for (int i = 2; i > 0; i--) { // Skip unused (for now) lines of information.
-		inFile.next_line();
+		file.readLine();
 	}// for
 
 	// Read frames per second data.
-	QTextStream fpsSs(QByteArray(inFile.next_line()));
+	QTextStream fpsSs(QByteArray(file.readLine()));
 	fpsSs >> tmp >> m_fps; // Get frames per second.
 	qDebug() << m_fps;
 
 	for (int i = 5; i > 0; i--) { // Skip more unused (for now) lines of information.
-		inFile.next_line();
+		file.readLine();
 	}// for
 
 	// Read the marker data.
-	QTextStream markerNamesSs(QByteArray(inFile.next_line()));
+	QTextStream markerNamesSs(QByteArray(file.readLine()));
 	markerNamesSs >> tmp; // Skip definition.
 
 	for (int i = 10; i > 0; i--) { // Loop through the marker names.
@@ -76,9 +80,15 @@ void CMotion::readTsvFile(QString a_fileName)
 
 	// Read frame data.
 	m_frames.resize(m_nFrames);
+	m_nMarkers = 10;
 	for (int i = 0; i < m_nFrames; i++) { // Read the marker data into frame object.
 		m_frames[i].m_iFrame = i;
-		inFile.read_row(m_frames[i].m_markerData[0][0], m_frames[i].m_markerData[0][1], m_frames[i].m_markerData[0][2],
+		QTextStream markerData(QByteArray(file.readLine()));
+
+		for (int j = 0; j < m_nMarkers; j++)
+			markerData >> m_frames[i].m_markerData[j][0] >> m_frames[i].m_markerData[j][1] >> m_frames[i].m_markerData[j][2];
+			
+/*		inFile.read_row(m_frames[i].m_markerData[0][0], m_frames[i].m_markerData[0][1], m_frames[i].m_markerData[0][2],
 						m_frames[i].m_markerData[1][0], m_frames[i].m_markerData[1][1], m_frames[i].m_markerData[1][2],
 						m_frames[i].m_markerData[2][0], m_frames[i].m_markerData[2][1], m_frames[i].m_markerData[2][2],
 						m_frames[i].m_markerData[3][0], m_frames[i].m_markerData[3][1], m_frames[i].m_markerData[3][2],
@@ -89,7 +99,7 @@ void CMotion::readTsvFile(QString a_fileName)
 						m_frames[i].m_markerData[8][0], m_frames[i].m_markerData[8][1], m_frames[i].m_markerData[8][2],
 						m_frames[i].m_markerData[9][0], m_frames[i].m_markerData[9][1], m_frames[i].m_markerData[9][2]
 		);
-
+*/
 		qDebug() << m_frames[i].m_markerData[0].x() << ',' << m_frames[i].m_markerData[0].y() << ',' << m_frames[i].m_markerData[0].z() << ','
 				 << m_frames[i].m_markerData[1].x() << ',' << m_frames[i].m_markerData[1].y() << ',' << m_frames[i].m_markerData[1].z() << ','
 				 << m_frames[i].m_markerData[2].x() << ',' << m_frames[i].m_markerData[2].y() << ',' << m_frames[i].m_markerData[2].z() << ','
@@ -102,6 +112,7 @@ void CMotion::readTsvFile(QString a_fileName)
 				 << m_frames[i].m_markerData[9].x() << ',' << m_frames[i].m_markerData[9].y() << ',' << m_frames[i].m_markerData[9].z();
 	}// for
 
+	return true;
 }// CMotion::readTsvFile
 
 

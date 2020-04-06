@@ -1,7 +1,3 @@
-#include <iostream>
-#include <sstream>
-#include <iomanip>
-
 #include <QMessageBox>
 
 #include "cmainwindow.h"
@@ -55,9 +51,18 @@ CMainWindow::~CMainWindow()
 void CMainWindow::onActOpenFileTriggered()
 {
 	QString fileName = QFileDialog::getOpenFileName(this, tr("Open File"), QDir::homePath(), tr("TSV Files (*.tsv)"));
-	m_motion_p = new CMotion(fileName);
 
-	m_motion_p->populate(m_uiTblData_p);
+	if (!fileName.isEmpty()) {
+		if (m_motion_p)
+			delete m_motion_p;
+
+		m_motion_p = new CMotion(fileName);
+
+		if(m_motion_p->readFile())
+			m_motion_p->populate(m_uiTblData_p);
+		else
+			delete m_motion_p;
+	}// if
 } // CMainWindow::onActOpenFileTriggered
 
 
