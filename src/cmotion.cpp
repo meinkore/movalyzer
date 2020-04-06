@@ -192,9 +192,9 @@ void CMotion::populate(QTableWidget* a_table_p)
 	for (int iRow = 0; iRow < m_nFrames; iRow++) {
 		for (int iCol = 0; iCol < m_markerNames.size(); iCol++) {
 			cellText.clear();
-			cellStreamer << "x:" << m_frames[iRow].m_markerData[iCol].x()
-			             << " y:" << m_frames[iRow].m_markerData[iCol].y()
-			             << " z:" << m_frames[iRow].m_markerData[iCol].z();
+			cellStreamer << m_frames[iRow].m_markerData[iCol].x() << " "
+			             << m_frames[iRow].m_markerData[iCol].y() << " "
+			             << m_frames[iRow].m_markerData[iCol].z();
 			a_table_p->setItem(iRow, iCol, new QTableWidgetItem(cellText));
 		}// for
 	}// for
