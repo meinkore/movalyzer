@@ -44,10 +44,7 @@ bool CMotion::readTsvFile()
 	if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
 		return false;
 
-//	io::CSVReader<30, io::trim_chars<>, io::no_quote_escape<'\t'>> inFile(m_fileName.toStdString());
-//	float a0, a1, a2, b0, b1, b2, c0, c1, c2, d0, d1, d2, e0, e1, e2, f0, f1, f2, g0, g1, g2, h0, h1, h2, i0, i1, i2, j0, j1, j2;
 	QString tmp;
-
 
 // Parse file header for information.
 	// Read total number of frames information.
@@ -87,19 +84,7 @@ bool CMotion::readTsvFile()
 
 		for (int j = 0; j < m_nMarkers; j++)
 			markerData >> m_frames[i].m_markerData[j][0] >> m_frames[i].m_markerData[j][1] >> m_frames[i].m_markerData[j][2];
-			
-/*		inFile.read_row(m_frames[i].m_markerData[0][0], m_frames[i].m_markerData[0][1], m_frames[i].m_markerData[0][2],
-						m_frames[i].m_markerData[1][0], m_frames[i].m_markerData[1][1], m_frames[i].m_markerData[1][2],
-						m_frames[i].m_markerData[2][0], m_frames[i].m_markerData[2][1], m_frames[i].m_markerData[2][2],
-						m_frames[i].m_markerData[3][0], m_frames[i].m_markerData[3][1], m_frames[i].m_markerData[3][2],
-						m_frames[i].m_markerData[4][0], m_frames[i].m_markerData[4][1], m_frames[i].m_markerData[4][2],
-						m_frames[i].m_markerData[5][0], m_frames[i].m_markerData[5][1], m_frames[i].m_markerData[5][2],
-						m_frames[i].m_markerData[6][0], m_frames[i].m_markerData[6][1], m_frames[i].m_markerData[6][2],
-						m_frames[i].m_markerData[7][0], m_frames[i].m_markerData[7][1], m_frames[i].m_markerData[7][2],
-						m_frames[i].m_markerData[8][0], m_frames[i].m_markerData[8][1], m_frames[i].m_markerData[8][2],
-						m_frames[i].m_markerData[9][0], m_frames[i].m_markerData[9][1], m_frames[i].m_markerData[9][2]
-		);
-*/
+
 		qDebug() << m_frames[i].m_markerData[0].x() << ',' << m_frames[i].m_markerData[0].y() << ',' << m_frames[i].m_markerData[0].z() << ','
 				 << m_frames[i].m_markerData[1].x() << ',' << m_frames[i].m_markerData[1].y() << ',' << m_frames[i].m_markerData[1].z() << ','
 				 << m_frames[i].m_markerData[2].x() << ',' << m_frames[i].m_markerData[2].y() << ',' << m_frames[i].m_markerData[2].z() << ','
