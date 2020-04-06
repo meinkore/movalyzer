@@ -7,7 +7,7 @@
 
 #include "cframe.h"
 
-class CAnalysisAbs;
+class QTableWidget;
 
 
 /**
@@ -22,15 +22,18 @@ public:
 
 	int getNFrames();
 	int getFps();
+	int getNMarkers();
 	QVector<QString> getMarkerNames();
 	QVector<QVector3D> getFrameCoords(int);
 	const QVector<CFrame>& getFrameData();
+	void populate(QTableWidget*);
 
 protected:
 
 private:
 	int m_nFrames;
 	int m_fps;
+	int m_nMarkers;
 	QVector<QString> m_markerNames;
 	QVector<CFrame> m_frames;
 

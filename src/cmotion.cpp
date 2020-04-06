@@ -1,4 +1,9 @@
+#include <iostream>
+#include <sstream>
+#include <iomanip>
+
 #include <QTextStream>
+#include <QTableWidget>
 #include <QDebug>
 
 #include "csv.h"
@@ -123,7 +128,7 @@ int CMotion::getNFrames()
 
 
 /**
- * @brief Return frame data for a specific frame.
+ * @brief Returns frame data for a specific frame.
  * 
  * @param a_iFrame index of the frame
  * @return QVector<S3dCoords> vector of marker data
@@ -146,6 +151,17 @@ int CMotion::getFps()
 
 
 /**
+ * @brief Returns the total number of markers in the object.
+ * 
+ * @return int
+ */
+int CMotion::getNMarkers()
+{
+	return m_nMarkers;
+} // CMotion::getNMarkers
+
+
+/**
  * @brief Returns a const reference to the frame data vector.
  * 
  * @return const QVector<CFrame>& Reference to the frame data vector
@@ -154,3 +170,36 @@ const QVector<CFrame>& CMotion::getFrameData()
 {
 	return m_frames;
 } // CMotion::getFrameData
+
+
+/**
+ * @brief Display motion data on the GUI.
+ * 
+ * @param a_table_p Pointer to the GUI table
+ */
+void CMotion::populate(QTableWidget* a_table_p)
+{
+	QStringList tableHeaders;
+
+	for (unsigned int i = 0; i < m_markerNames.size(); i++)
+		tableHeaders << m_markerNames[i];
+
+	a_table_p->setRowCount(m_nFrames);
+	a_table_p->setColumnCount(m_markerNames.size());
+	a_table_p->setHorizontalHeaderLabels(tableHeaders);
+
+	QString cellText;
+	QTextStream cellStreamer(&cellText);
+	cellStreamer.setRealNumberPrecision(1);
+	cellStreamer.setRealNumberNotation(QTextStream::FixedNotation);
+
+	for (int iRow = 0; iRow < m_nFrames; iRow++) {
+		for (int iCol = 0; iCol < m_markerNames.size(); iCol++) {
+			cellText.clear();
+			cellStreamer << "x:" << m_frames[iRow].m_markerData[iCol].x()
+			             << " y:" << m_frames[iRow].m_markerData[iCol].y()
+			             << " z:" << m_frames[iRow].m_markerData[iCol].z();
+			a_table_p->setItem(iRow, iCol, new QTableWidgetItem(cellText));
+		}// for
+	}// for
+} // CMotion::populate

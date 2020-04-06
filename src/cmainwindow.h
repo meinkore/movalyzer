@@ -44,7 +44,6 @@ private slots:
 private:
 	CMotion* m_motion_p;
 	CAnalysisAbs* m_analysis_p;
-	void populateTable();
 }; // CMainWindow
 
 #endif // C_MAINWINDOW_H
