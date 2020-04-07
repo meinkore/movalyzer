@@ -40,6 +40,7 @@ private:
 	QVector<CFrame> m_frames;
 
 	bool readTsvFile();
+	void resizeBuffer();
 }; // CMotion
 
 #endif // CMOTION_H

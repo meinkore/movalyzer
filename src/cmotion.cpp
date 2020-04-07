@@ -48,36 +48,38 @@ bool CMotion::readTsvFile()
 
 // Parse file header for information.
 	// Read total number of frames information.
-	QTextStream nFramesSs(QByteArray(file.readLine()));
-	nFramesSs >> tmp >> m_nFrames; // Get total number of frames in the file.
-	qDebug() << m_nFrames;
+	QTextStream(QByteArray(file.readLine())) >> tmp >> m_nFrames; // Get total number of frames in the file.
+	qDebug() << "Total number of frames:" << m_nFrames;
 
 	for (int i = 2; i > 0; i--) { // Skip unused (for now) lines of information.
 		file.readLine();
 	}// for
 
 	// Read frames per second data.
-	QTextStream fpsSs(QByteArray(file.readLine()));
-	fpsSs >> tmp >> m_fps; // Get frames per second.
-	qDebug() << m_fps;
+	QTextStream(QByteArray(file.readLine())) >> tmp >> m_fps; // Get frames per second.
+	qDebug() << "Frames per second:" << m_fps;
 
 	for (int i = 5; i > 0; i--) { // Skip more unused (for now) lines of information.
 		file.readLine();
 	}// for
 
 	// Read the marker data.
-	QTextStream markerNamesSs(QByteArray(file.readLine()));
+	QTextStream markerNamesSs(QByteArray(file.readLine().trimmed()));
 	markerNamesSs >> tmp; // Skip definition.
 
-	for (int i = 10; i > 0; i--) { // Loop through the marker names.
+	while (!markerNamesSs.atEnd()) {
 		markerNamesSs >> tmp;
 		m_markerNames.push_back(tmp);
-		qDebug() << tmp;
-	}// for
+	}// while
+
+	m_nMarkers = m_markerNames.size();
+	qDebug() << "Number of markers found:" << m_nMarkers;
+
+	// Reallocate memory before reading the data into memory for faster operation.
+	m_frames.resize(m_nFrames);
+	resizeBuffer();
 
 	// Read frame data.
-	m_frames.resize(m_nFrames);
-	m_nMarkers = 10;
 	for (int i = 0; i < m_nFrames; i++) { // Read the marker data into frame object.
 		m_frames[i].m_iFrame = i;
 		QTextStream markerData(QByteArray(file.readLine()));
@@ -85,16 +87,10 @@ bool CMotion::readTsvFile()
 		for (int j = 0; j < m_nMarkers; j++)
 			markerData >> m_frames[i].m_markerData[j][0] >> m_frames[i].m_markerData[j][1] >> m_frames[i].m_markerData[j][2];
 
-		qDebug() << m_frames[i].m_markerData[0].x() << ',' << m_frames[i].m_markerData[0].y() << ',' << m_frames[i].m_markerData[0].z() << ','
-				 << m_frames[i].m_markerData[1].x() << ',' << m_frames[i].m_markerData[1].y() << ',' << m_frames[i].m_markerData[1].z() << ','
-				 << m_frames[i].m_markerData[2].x() << ',' << m_frames[i].m_markerData[2].y() << ',' << m_frames[i].m_markerData[2].z() << ','
-				 << m_frames[i].m_markerData[3].x() << ',' << m_frames[i].m_markerData[3].y() << ',' << m_frames[i].m_markerData[3].z() << ','
-				 << m_frames[i].m_markerData[4].x() << ',' << m_frames[i].m_markerData[4].y() << ',' << m_frames[i].m_markerData[4].z() << ','
-				 << m_frames[i].m_markerData[5].x() << ',' << m_frames[i].m_markerData[5].y() << ',' << m_frames[i].m_markerData[5].z() << ','
-				 << m_frames[i].m_markerData[6].x() << ',' << m_frames[i].m_markerData[6].y() << ',' << m_frames[i].m_markerData[6].z() << ','
-				 << m_frames[i].m_markerData[7].x() << ',' << m_frames[i].m_markerData[7].y() << ',' << m_frames[i].m_markerData[7].z() << ','
-				 << m_frames[i].m_markerData[8].x() << ',' << m_frames[i].m_markerData[8].y() << ',' << m_frames[i].m_markerData[8].z() << ','
-				 << m_frames[i].m_markerData[9].x() << ',' << m_frames[i].m_markerData[9].y() << ',' << m_frames[i].m_markerData[9].z();
+#ifndef NDEBUG
+		for (int j = 0; j < m_nMarkers; j++)
+			qDebug() << "Frame" << i << m_markerNames[j] << m_frames[i].m_markerData[j].x() << m_frames[i].m_markerData[j].y() << m_frames[i].m_markerData[j].z();
+#endif
 	}// for
 
 	return true;
@@ -199,3 +195,14 @@ void CMotion::populate(QTableWidget* a_table_p)
 		}// for
 	}// for
 } // CMotion::populate
+
+
+/**
+ * @brief Resizes the marker buffer per frame.
+ * 
+ */
+void CMotion::resizeBuffer()
+{
+	for (int i = 0; i < m_nFrames; i++)
+		m_frames[i].m_markerData.resize(m_nMarkers);
+} // CMotion::resizeBuffer
