@@ -16,6 +16,7 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
 	connect(m_uiActCloseFile_p, &QAction::triggered, this, &CMainWindow::onActCloseFileTriggered);
+	connect(m_uiActSaveAnalysis_p, &QAction::triggered, this, &CMainWindow::onActSaveAnalysisTriggered);
 	connect(m_uiActQuit_p, &QAction::triggered, this, &CMainWindow::onActQuitTriggered);
 
 	// Analysis menu.
@@ -72,17 +73,34 @@ void CMainWindow::onActOpenFileTriggered()
  */
 void CMainWindow::onActCloseFileTriggered()
 {
-	if (m_analysis_p)
+	if (m_analysis_p) {
 		delete m_analysis_p;
+		m_analysis_p = nullptr;
+		m_uiPltResults_p->detachItems();
+		m_uiPltResults_p->replot();
+	}// if
 
-	if (m_motion_p)
+	if (m_motion_p) {
 		delete m_motion_p;
-
-	m_uiTblData_p->setRowCount(0);
-	m_uiTblResults_p->setRowCount(0);
-	m_uiPltResults_p->detachItems();
-	m_uiPltResults_p->replot();
+		m_motion_p = nullptr;
+		m_uiTblData_p->setRowCount(0);
+		m_uiTblResults_p->setRowCount(0);
+	}// if
 } // CMainWindow::onActCloseFileTriggered
+
+
+/**
+ * @brief File->Save Analysis menu item.
+ * 
+ */
+void CMainWindow::onActSaveAnalysisTriggered()
+{
+	QString fileName = QFileDialog::getSaveFileName(this, tr("Save File"), QDir::homePath(), tr("CSV Files (*.csv)"));
+
+	if (!fileName.isEmpty())
+		if (m_analysis_p)
+			m_analysis_p->saveResults(fileName);
+} // CMainWindow::onActSaveAnalysisTriggered
 
 
 /**

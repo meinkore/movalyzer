@@ -2,6 +2,7 @@
 #define CGAPANANLYSIS_H
 
 #include <QVector>
+#include <QDebug>
 
 #include "canalysisabs.h"
 #include "cmotion.h"
@@ -31,7 +32,7 @@ public:
 	virtual void analyze();
 	virtual void populate(QTableWidget*);
 	virtual void plot(QwtPlot*);
-	virtual void saveResults();
+	virtual void saveResults(QString);
 	QVector<QString> getMarkerNames();
 	void setMarkers(int, int);
 	const QVector<QPointF> getResultsVector();

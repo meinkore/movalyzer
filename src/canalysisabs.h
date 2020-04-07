@@ -21,7 +21,7 @@ public:
 	virtual void analyze() = 0;
 	virtual void populate(QTableWidget*) = 0;
 	virtual void plot(QwtPlot*) = 0;
-	virtual void saveResults() = 0;
+	virtual void saveResults(QString) = 0;
 
 protected:
 	int m_nFrames;

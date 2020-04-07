@@ -36,6 +36,7 @@ protected:
 private slots:
 	void onActOpenFileTriggered();
 	void onActCloseFileTriggered();
+	void onActSaveAnalysisTriggered();
 	void onActQuitTriggered();
 	void onActGapAnalysisTriggered();
 	void onActAboutTriggered();

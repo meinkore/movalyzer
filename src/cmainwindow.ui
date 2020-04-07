@@ -60,6 +60,8 @@
     <addaction name="m_uiActOpenFile_p"/>
     <addaction name="m_uiActCloseFile_p"/>
     <addaction name="separator"/>
+    <addaction name="m_uiActSaveAnalysis_p"/>
+    <addaction name="separator"/>
     <addaction name="m_uiActQuit_p"/>
    </widget>
    <widget class="QMenu" name="m_uiMnuAnalyze_p">
@@ -105,6 +107,11 @@
   <action name="m_uiActAbout_p">
    <property name="text">
     <string>About</string>
+   </property>
+  </action>
+  <action name="m_uiActSaveAnalysis_p">
+   <property name="text">
+    <string>Save Analysis</string>
    </property>
   </action>
  </widget>

@@ -1,6 +1,8 @@
 #include <QDebug>
 #include <QTableWidget>
 #include <QGraphicsView>
+#include <QFile>
+#include <QTextStream>
 
 #include <qwt_plot.h>
 #include <qwt_plot_canvas.h>
@@ -70,7 +72,7 @@ void CGapAnalysis::populate(QTableWidget* a_resultsTable_p)
 	a_resultsTable_p->setHorizontalHeaderLabels(headers);
 
 	for (int iRow = 0; iRow < m_results.size(); iRow++)
-		a_resultsTable_p->setItem(iRow, 1, new QTableWidgetItem(QString::number(m_results[iRow].gap, 'f', 4)));
+		a_resultsTable_p->setItem(iRow, 0, new QTableWidgetItem(QString::number(m_results[iRow].gap, 'f', 4)));
 } // CGapAnalysis::populate
 
 
@@ -99,12 +101,27 @@ void CGapAnalysis::plot(QwtPlot* a_resultsGraph_p)
 
 
 /**
- * @brief Function to save the results.
+ * @brief Member function to save the results in a CSV formatted file.
  * 
  */
-void CGapAnalysis::saveResults()
+void CGapAnalysis::saveResults(QString a_fileName)
 {
+	QFile outFile(a_fileName);
 
+	if (outFile.open(QFile::WriteOnly | QFile::Truncate)) {
+		QTextStream outStream(&outFile);
+
+		// Write header information.
+		outStream << "Frame#" << "," << "Gap" << endl;
+
+		// Stream out analysis data.
+		for (int i = 0; i < m_results.size(); i++)
+			outStream << (m_results[i].iFrame + 1) << "," << m_results[i].gap << endl;
+
+		outFile.close();
+	}// if
+	else
+		qDebug() << "File cannot be opened:" << a_fileName;
 } // CGapAnalysis::saveResults
 
 
