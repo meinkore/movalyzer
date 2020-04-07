@@ -9,7 +9,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget* a_parent_p)
-	:QMainWindow(a_parent_p), m_motion_p(nullptr)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr)
 {
 	setupUi(this);
 
@@ -37,10 +37,10 @@ CMainWindow::~CMainWindow()
 	if (m_motion_p)
 		delete m_motion_p;
 
-	if (m_analysis_p)
+	if (m_analysis_p) {
 		delete m_analysis_p;
-
-	m_uiPltResults_p->detachItems();
+		m_uiPltResults_p->detachItems();
+	}// if
 } // CMainWindow::~CMainWindow
 
 
