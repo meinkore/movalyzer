@@ -203,6 +203,8 @@ void CMotion::populate(QTableWidget* a_table_p)
  */
 void CMotion::resizeBuffer()
 {
-	for (int i = 0; i < m_nFrames; i++)
-		m_frames[i].m_markerData.resize(m_nMarkers);
+	// Don't resize if it's the default size.
+	if (m_nMarkers != 10)
+		for (int i = 0; i < m_nFrames; i++)
+			m_frames[i].m_markerData.resize(m_nMarkers);
 } // CMotion::resizeBuffer
