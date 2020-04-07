@@ -101,6 +101,9 @@ void CMainWindow::onActQuitTriggered()
  */
 void CMainWindow::onActGapAnalysisTriggered()
 {
+	if (m_analysis_p)
+		delete m_analysis_p;
+
 	m_analysis_p = new CGapAnalysis(m_motion_p);
 	m_analysis_p->analyze();
 	m_analysis_p->populate(m_uiTblResults_p);
