@@ -27,6 +27,11 @@ CMotion::~CMotion()
 } // CMotion::CMotion
 
 
+/**
+ * @brief Reads the file based on the file extension.
+ * 
+ * @return bool returns true if the file is read successfully
+ */
 bool CMotion::readFile()
 {
 	return readTsvFile();
