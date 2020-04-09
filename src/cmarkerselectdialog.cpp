@@ -18,6 +18,7 @@ CMarkerSelectDialog::CMarkerSelectDialog(CGapAnalysis* a_analysis_p, QWidget* a_
 	// Setup the UI.
 	setupUi(this);
 	setupMarkers();
+	this->setModal(true);
 	connect(m_uiBbxMarkerSelect_p, &QDialogButtonBox::accepted, this, &CMarkerSelectDialog::onDialogAccepted);
 } // CMarkerSelectDialog::CMarkerSelectDialog
 
