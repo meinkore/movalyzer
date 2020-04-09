@@ -1,4 +1,5 @@
 #include <QMessageBox>
+#include <QSettings>
 
 #include "cmainwindow.h"
 
@@ -12,6 +13,10 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr)
 {
 	setupUi(this);
+
+	// Load settings.
+	m_settings_p = new QSettings(QSettings::IniFormat, QSettings::UserScope, "OIST", "Movalyzer");
+	loadSettings();
 
 	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
@@ -42,6 +47,8 @@ CMainWindow::~CMainWindow()
 		delete m_analysis_p;
 		m_uiPltResults_p->detachItems();
 	}// if
+
+	delete m_settings_p;
 } // CMainWindow::~CMainWindow
 
 
@@ -51,9 +58,11 @@ CMainWindow::~CMainWindow()
  */
 void CMainWindow::onActOpenFileTriggered()
 {
-	QString fileName = QFileDialog::getOpenFileName(this, tr("Open File"), QDir::homePath(), tr("TSV Files (*.tsv)"));
+	QString fileName = QFileDialog::getOpenFileName(this, tr("Open File"), m_filePath, tr("TSV Files (*.tsv)"));
 
 	if (!fileName.isEmpty()) {
+		m_filePath = QFileInfo(fileName).absolutePath();
+
 		if (m_motion_p)
 			delete m_motion_p;
 
@@ -95,9 +104,11 @@ void CMainWindow::onActCloseFileTriggered()
  */
 void CMainWindow::onActSaveAnalysisTriggered()
 {
-	QString fileName = QFileDialog::getSaveFileName(this, tr("Save File"), QDir::homePath(), tr("CSV Files (*.csv)"));
+	QString fileName = QFileDialog::getSaveFileName(this, tr("Save File"), m_filePath, tr("CSV Files (*.csv)"));
 
 	if (!fileName.isEmpty())
+		m_filePath = QFileInfo(fileName).absolutePath();
+
 		if (m_analysis_p)
 			m_analysis_p->saveResults(fileName);
 } // CMainWindow::onActSaveAnalysisTriggered
@@ -109,6 +120,7 @@ void CMainWindow::onActSaveAnalysisTriggered()
  */
 void CMainWindow::onActQuitTriggered()
 {
+	saveSettings();
 	QApplication::quit();
 } // CMainWindow::onActQuitTriggered
 
@@ -151,3 +163,23 @@ void CMainWindow::closeEvent(QCloseEvent* a_event_p)
 {
 	onActQuitTriggered();
 } // CMainWindow::closeEvent
+
+
+/**
+ * @brief Load application settings.
+ * 
+ */
+void CMainWindow::loadSettings()
+{
+	m_filePath = m_settings_p->value("data/path", QDir::homePath()).toString();
+} // CMainWindow::loadSettings
+
+
+/**
+ * @brief Save application settings.
+ * 
+ */
+void CMainWindow::saveSettings()
+{
+	m_settings_p->setValue("data/path", m_filePath);
+} // CMainWindow::saveSettings

@@ -11,6 +11,8 @@
 #include "cmotion.h"
 #include "cgapanalysis.h"
 
+class QSettings;
+
 
 /**
  * @brief Main GUI window class.
@@ -45,6 +47,11 @@ private slots:
 private:
 	CMotion* m_motion_p;
 	CAnalysisAbs* m_analysis_p;
+	QSettings* m_settings_p;
+	QString m_filePath;
+
+	void loadSettings();
+	void saveSettings();
 }; // CMainWindow
 
 #endif // C_MAINWINDOW_H
