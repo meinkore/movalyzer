@@ -70,9 +70,13 @@ void CGapAnalysis::populate(QTableWidget* a_resultsTable_p)
 	QStringList headers;
 	headers << QString("Gap"); // TODO: Also display marker IDs.
 	a_resultsTable_p->setHorizontalHeaderLabels(headers);
+	QTableWidgetItem* item_p;
 
-	for (int iRow = 0; iRow < m_results.size(); iRow++)
-		a_resultsTable_p->setItem(iRow, 0, new QTableWidgetItem(QString::number(m_results[iRow].gap, 'f', 4)));
+	for (int iRow = 0; iRow < m_results.size(); iRow++) {
+		item_p = new QTableWidgetItem(QString::number(m_results[iRow].gap, 'f', 4));
+		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
+		a_resultsTable_p->setItem(iRow, 0, item_p);
+	}// for
 } // CGapAnalysis::populate
 
 

@@ -189,6 +189,7 @@ void CMotion::populate(QTableWidget* a_table_p)
 	QTextStream cellStreamer(&cellText);
 	cellStreamer.setRealNumberPrecision(1);
 	cellStreamer.setRealNumberNotation(QTextStream::FixedNotation);
+	QTableWidgetItem* item_p;
 
 	for (int iRow = 0; iRow < m_nFrames; iRow++) {
 		for (int iCol = 0; iCol < m_markerNames.size(); iCol++) {
@@ -196,7 +197,9 @@ void CMotion::populate(QTableWidget* a_table_p)
 			cellStreamer << m_frames[iRow].m_markerData[iCol].x() << " "
 			             << m_frames[iRow].m_markerData[iCol].y() << " "
 			             << m_frames[iRow].m_markerData[iCol].z();
-			a_table_p->setItem(iRow, iCol, new QTableWidgetItem(cellText));
+			item_p = new QTableWidgetItem(cellText);
+			item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
+			a_table_p->setItem(iRow, iCol, item_p);
 		}// for
 	}// for
 } // CMotion::populate
