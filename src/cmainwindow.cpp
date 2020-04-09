@@ -155,7 +155,7 @@ void CMainWindow::onActAboutTriggered()
 
 
 /**
- * @brief This function is called when the user pressed the 'X' (close) button.
+ * @brief This function is called when the user press the 'X' (close) button.
  * 
  * @param a_event_p Event pointer
  */
