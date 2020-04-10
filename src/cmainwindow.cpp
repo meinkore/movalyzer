@@ -1,6 +1,12 @@
 #include <QMessageBox>
 #include <QSettings>
 
+#include <qwt_plot_picker.h>
+#include <qwt_picker_machine.h>
+#include <qwt_plot_magnifier.h>
+#include <qwt_plot_zoomer.h>
+#include <qwt_plot_panner.h>
+
 #include "cmainwindow.h"
 
 
@@ -17,6 +23,27 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	// Load settings.
 	m_settings_p = new QSettings(QSettings::IniFormat, QSettings::UserScope, "OIST", "Movalyzer");
 	loadSettings();
+
+// Graph setup.
+	// Plot picker setup.
+	QwtPlotPicker* picker_p = new QwtPlotPicker(m_uiPltResults_p->canvas());
+	picker_p->setStateMachine(new QwtPickerClickPointMachine);
+	connect(picker_p, SIGNAL(appended(QPointF)), this, SLOT(onPickerAppended(QPointF)));
+
+	// Graph zoom setup.
+	QwtPlotMagnifier* hMagnifier_p = new QwtPlotMagnifier(m_uiPltResults_p->canvas());
+	hMagnifier_p->setWheelModifiers(Qt::NoModifier); // Zoom horizontally when no button is pressed.
+	hMagnifier_p->setAxisEnabled(Qt::XAxis, false);
+	hMagnifier_p->setAxisEnabled(Qt::YAxis, true);
+	QwtPlotMagnifier* vMagnifier_p = new QwtPlotMagnifier(m_uiPltResults_p->canvas());
+	vMagnifier_p->setWheelModifiers(Qt::ControlModifier); // Zoom vertically when Ctrl is pressed.
+	vMagnifier_p->setAxisEnabled(QwtPlot::xBottom, false);
+	vMagnifier_p->setAxisEnabled(QwtPlot::yLeft, true);
+
+	// Graph panning setup.
+	QwtPlotPanner* panner_p = new QwtPlotPanner(m_uiPltResults_p->canvas());
+	panner_p->setMouseButton(Qt::MiddleButton);
+	panner_p->setCursor(QCursor(Qt::ClosedHandCursor));
 
 	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
@@ -163,6 +190,12 @@ void CMainWindow::closeEvent(QCloseEvent* a_event_p)
 {
 	onActQuitTriggered();
 } // CMainWindow::closeEvent
+
+
+void CMainWindow::onPickerAppended(QPointF a_point)
+{
+	qDebug() << a_point.x() << a_point.y();
+} // CMainWindow::onPickerAppended
 
 
 /**

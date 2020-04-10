@@ -36,6 +36,7 @@ signals:
 protected:
 
 private slots:
+	// Menu functions.
 	void onActOpenFileTriggered();
 	void onActCloseFileTriggered();
 	void onActSaveAnalysisTriggered();
@@ -43,6 +44,9 @@ private slots:
 	void onActGapAnalysisTriggered();
 	void onActAboutTriggered();
 	void closeEvent(QCloseEvent*) override;
+
+	// Plot functions.
+	void onPickerAppended(QPointF);
 
 private:
 	CMotion* m_motion_p;
