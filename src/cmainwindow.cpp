@@ -25,7 +25,6 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	loadSettings();
 
 // Graph setup.
-	// Plot picker setup.
 	QwtPlotPicker* picker_p = new QwtPlotPicker(m_uiPltResults_p->canvas());
 	picker_p->setStateMachine(new QwtPickerClickPointMachine);
 	connect(picker_p, SIGNAL(appended(QPointF)), this, SLOT(onPickerAppended(QPointF)));
@@ -42,8 +41,14 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 
 	// Graph panning setup.
 	QwtPlotPanner* panner_p = new QwtPlotPanner(m_uiPltResults_p->canvas());
-	panner_p->setMouseButton(Qt::MiddleButton);
+	panner_p->setMouseButton(Qt::LeftButton);
 	panner_p->setCursor(QCursor(Qt::ClosedHandCursor));
+
+	// Graph area selection setup.
+	QwtPlotZoomer* zoomer_p = new QwtPlotZoomer(m_uiPltResults_p->canvas());
+    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect1, Qt::MiddleButton);
+    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::MiddleButton, Qt::ControlModifier);
+    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect3, Qt::MiddleButton, Qt::ShiftModifier);
 
 	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
