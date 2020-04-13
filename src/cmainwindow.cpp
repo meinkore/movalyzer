@@ -30,6 +30,10 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	connect(picker_p, SIGNAL(appended(QPointF)), this, SLOT(onPickerAppended(QPointF)));
 
 	// Graph zoom setup.
+	/**
+	* Mouse scroll with NoModifier zooms in/out horizontally.
+	* Mouse scroll with ControlModifier zooms in/out vertically.
+	*/
 	QwtPlotMagnifier* hMagnifier_p = new QwtPlotMagnifier(m_uiPltResults_p->canvas());
 	hMagnifier_p->setWheelModifiers(Qt::NoModifier); // Zoom horizontally when no button is pressed.
 	hMagnifier_p->setAxisEnabled(Qt::XAxis, false);
@@ -40,11 +44,17 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	vMagnifier_p->setAxisEnabled(QwtPlot::yLeft, true);
 
 	// Graph panning setup.
+	/**
+	* Holding left mouse button and moving the mouse pans the graph.
+	*/
 	QwtPlotPanner* panner_p = new QwtPlotPanner(m_uiPltResults_p->canvas());
 	panner_p->setMouseButton(Qt::LeftButton);
 	panner_p->setCursor(QCursor(Qt::ClosedHandCursor));
 
 	// Graph area selection setup.
+	/**
+	* Area selection with middle mouse zooms into the selected area.
+	*/
 	QwtPlotZoomer* zoomer_p = new QwtPlotZoomer(m_uiPltResults_p->canvas());
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect1, Qt::MiddleButton);
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::MiddleButton, Qt::ControlModifier);
