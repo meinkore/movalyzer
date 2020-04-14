@@ -6,6 +6,8 @@
 #include <qwt_plot_magnifier.h>
 #include <qwt_plot_zoomer.h>
 #include <qwt_plot_panner.h>
+#include <qwt_plot_marker.h>
+#include <qwt_symbol.h>
 
 #include "cmainwindow.h"
 
@@ -16,7 +18,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget* a_parent_p)
-	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_marker1_p(nullptr), m_marker2_p(nullptr)
 {
 	setupUi(this);
 
@@ -25,9 +27,18 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	loadSettings();
 
 // Graph setup.
-	QwtPlotPicker* picker_p = new QwtPlotPicker(m_uiPltResults_p->canvas());
-	picker_p->setStateMachine(new QwtPickerClickPointMachine);
-	connect(picker_p, SIGNAL(appended(QPointF)), this, SLOT(onPickerAppended(QPointF)));
+	/**
+	* Pushing left mouse button while holding shift inserts markers at the borders of the selected area.
+	*/
+	QwtPlotPicker* picker_p = new QwtPlotPicker(QwtPlot::xBottom, QwtPlot::yLeft, QwtPlotPicker::RectRubberBand, QwtPicker::AlwaysOn, m_uiPltResults_p->canvas());
+	picker_p->setStateMachine(new QwtPickerDragRectMachine);
+	picker_p->setMousePattern(QwtEventPattern::MouseSelect1, Qt::LeftButton, Qt::ShiftModifier);
+	picker_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::LeftButton, Qt::ShiftModifier);
+	picker_p->setMousePattern(QwtEventPattern::MouseSelect3, Qt::LeftButton, Qt::ShiftModifier);
+	picker_p->setRubberBandPen(QColor(Qt::darkCyan));
+	picker_p->setTrackerPen(QColor(Qt::green));
+//	connect(picker_p, SIGNAL(appended(QPointF)), this, SLOT(onPickerAppended(QPointF)));
+	connect(picker_p, SIGNAL(selected(QRectF)), this, SLOT(onPickerSelected(QRectF)));
 
 	// Graph zoom setup.
 	/**
@@ -45,20 +56,21 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 
 	// Graph panning setup.
 	/**
-	* Holding left mouse button and moving the mouse pans the graph.
+	* Holding middle mouse button and moving the mouse pans the graph.
 	*/
 	QwtPlotPanner* panner_p = new QwtPlotPanner(m_uiPltResults_p->canvas());
-	panner_p->setMouseButton(Qt::LeftButton);
+	panner_p->setMouseButton(Qt::MidButton);
+	panner_p->setAxisEnabled(QwtPlot::yRight, false);
 	panner_p->setCursor(QCursor(Qt::ClosedHandCursor));
 
 	// Graph area selection setup.
 	/**
-	* Area selection with middle mouse zooms into the selected area.
+	* Selecting an area with left mouse button zooms into the selected area.
 	*/
 	QwtPlotZoomer* zoomer_p = new QwtPlotZoomer(m_uiPltResults_p->canvas());
-    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect1, Qt::MiddleButton);
-    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::MiddleButton, Qt::ControlModifier);
-    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect3, Qt::MiddleButton, Qt::ShiftModifier);
+    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect1, Qt::LeftButton);
+    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::LeftButton, Qt::ControlModifier);
+    zoomer_p->setMousePattern(QwtEventPattern::MouseSelect3, Qt::LeftButton, Qt::ControlModifier);
 
 	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
@@ -207,10 +219,62 @@ void CMainWindow::closeEvent(QCloseEvent* a_event_p)
 } // CMainWindow::closeEvent
 
 
+/**
+ * @brief This slot is called when a point on the graph is clicked.
+ * 
+ * @param a_point Coordinates of clicked point
+ */
 void CMainWindow::onPickerAppended(QPointF a_point)
 {
+	// Delete the markers if there are any.
+	if (m_marker1_p)
+		delete m_marker1_p;
+
+	if (m_marker2_p)
+		delete m_marker2_p;
+
+	m_uiPltResults_p->replot();
+
 	qDebug() << a_point.x() << a_point.y();
 } // CMainWindow::onPickerAppended
+
+
+/**
+ * @brief This slot is called when an area on the plot is selected.
+ * 
+ * @param a_rect Rectangle matching the selected area
+ */
+void CMainWindow::onPickerSelected(QRectF a_rect)
+{
+	// Delete the previous markers if there are any.
+	if (m_marker1_p)
+		delete m_marker1_p;
+
+	if (m_marker2_p)
+		delete m_marker2_p;
+
+	// Create markers at the left and right coordinates of the selected area.
+	QwtSymbol* sym1_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
+	m_marker1_p = new QwtPlotMarker;
+	m_marker1_p->setSymbol(sym1_p);
+	m_marker1_p->setLineStyle(QwtPlotMarker::VLine);
+	m_marker1_p->setXValue(a_rect.left());
+	m_marker1_p->show();
+	m_marker1_p->attach(m_uiPltResults_p);
+
+	QwtSymbol* sym2_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
+	m_marker2_p = new QwtPlotMarker;
+	m_marker2_p->setSymbol(sym2_p);
+	m_marker2_p->setLineStyle(QwtPlotMarker::VLine);
+	m_marker2_p->setXValue(a_rect.right());
+	m_marker2_p->show();
+	m_marker2_p->attach(m_uiPltResults_p);
+
+	m_uiPltResults_p->replot();
+
+	qDebug() << m_marker1_p->xValue();
+	qDebug() << m_marker2_p->xValue();
+} // CMainWindow::onPickerSelected
 
 
 /**

@@ -12,6 +12,7 @@
 #include "cgapanalysis.h"
 
 class QSettings;
+class QwtPlotMarker;
 
 
 /**
@@ -47,12 +48,16 @@ private slots:
 
 	// Plot functions.
 	void onPickerAppended(QPointF);
+	void onPickerSelected(QRectF);
 
 private:
 	CMotion* m_motion_p;
 	CAnalysisAbs* m_analysis_p;
 	QSettings* m_settings_p;
 	QString m_filePath;
+
+	QwtPlotMarker* m_marker1_p;
+	QwtPlotMarker* m_marker2_p;
 
 	void loadSettings();
 	void saveSettings();
