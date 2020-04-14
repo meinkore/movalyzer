@@ -83,8 +83,6 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 
 	// Help menu.
 	connect(m_uiActAbout_p, &QAction::triggered, this, &CMainWindow::onActAboutTriggered);
-
-	// Help menu.
 } // CMainWindow::CMainWindow
 
 
