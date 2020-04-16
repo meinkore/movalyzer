@@ -13,6 +13,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Find the QtWidgets library
 find_package(Qt5Widgets CONFIG REQUIRED)
 find_package(QwtQt5 REQUIRED)
+find_package(OpenCV 2.4.0 REQUIRED)
 
 set(movalyzer_SRCS
   src/main.cpp
@@ -22,11 +23,13 @@ set(movalyzer_SRCS
   src/canalysisabs.cpp
   src/cgapanalysis.cpp
   src/cmarkerselectdialog.cpp
+  src/cvideoprocessor.cpp
 )
 
 set(movalyzer_MOC_HDRS
   src/cmainwindow.h
   src/cmarkerselectdialog.h
+  src/cvideoprocessor.h
 )
 
 set(movalyzer_UI_FILES
@@ -48,11 +51,13 @@ add_executable(movalyzer ${movalyzer_SRCS} ${movalyzer_MOC_SRCS} ${movalyzer_UI_
 target_include_directories(movalyzer PUBLIC
 	${PROJECT_SOURCE_DIR}/include
 	${QWT_INCLUDE_DIR}
+	${OpenCV_INCLUDE_DIRS}
 )
 
 # Use the Widgets module from Qt5
 target_link_libraries(movalyzer Qt5::Widgets
 	${QWT_DBG_LIBRARY}
+	${OpenCV_LIBS}
 )
 
 # Install the executable

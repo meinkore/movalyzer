@@ -18,7 +18,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget* a_parent_p)
-	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_marker1_p(nullptr), m_marker2_p(nullptr)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_marker1_p(nullptr), m_marker2_p(nullptr), m_video_p(nullptr)
 {
 	setupUi(this);
 
@@ -72,11 +72,19 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::LeftButton, Qt::ControlModifier);
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect3, Qt::LeftButton, Qt::ControlModifier);
 
+	// Video processor setup.
+	m_video_p = new CVideoProcessor(this);
+	connect(m_video_p, &CVideoProcessor::frameReady, this, &CMainWindow::onFrameReady);
+
+// Menu items setup.
 	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
 	connect(m_uiActCloseFile_p, &QAction::triggered, this, &CMainWindow::onActCloseFileTriggered);
 	connect(m_uiActSaveAnalysis_p, &QAction::triggered, this, &CMainWindow::onActSaveAnalysisTriggered);
 	connect(m_uiActQuit_p, &QAction::triggered, this, &CMainWindow::onActQuitTriggered);
+
+	// Video menu.
+	connect(m_uiActOpenVideo_p, &QAction::triggered, this, &CMainWindow::onActOpenVideoTriggered);
 
 	// Analysis menu.
 	connect(m_uiActGapAnalysis_p, &QAction::triggered, this, &CMainWindow::onActGapAnalysisTriggered);
@@ -100,8 +108,21 @@ CMainWindow::~CMainWindow()
 		m_uiPltResults_p->detachItems();
 	}// if
 
+	if (m_video_p)
+		delete m_video_p;
+
 	delete m_settings_p;
 } // CMainWindow::~CMainWindow
+
+
+void CMainWindow::onFrameReady(QImage a_qtFrame)
+{
+	if (!a_qtFrame.isNull()) {
+		m_uiLbl3dView_p->setAlignment(Qt::AlignCenter);
+		m_uiLbl3dView_p->setPixmap(QPixmap::fromImage(a_qtFrame).scaled(m_uiLbl3dView_p->size(), Qt::KeepAspectRatio, Qt::FastTransformation));
+	}// if
+	
+} // CMainWindow::onFrameReady
 
 
 /**
@@ -175,6 +196,26 @@ void CMainWindow::onActQuitTriggered()
 	saveSettings();
 	QApplication::quit();
 } // CMainWindow::onActQuitTriggered
+
+
+/**
+ * @brief Video->Open Video menu item.
+ * 
+ */
+void CMainWindow::onActOpenVideoTriggered()
+{
+    QString filename = QFileDialog::getOpenFileName(this,
+                                          tr("Open Video"), ".",
+                                          tr("Video Files (*.avi *.mpg *.mp4)"));
+    if (!filename.isEmpty())
+        if (!m_video_p->loadVideo(filename)) {
+            QMessageBox msgBox;
+            msgBox.setText("The selected video could not be opened!");
+            msgBox.exec();
+        }// if
+
+        m_video_p->play();
+} // CMainWindow::onActOpenVideoTriggered
 
 
 /**

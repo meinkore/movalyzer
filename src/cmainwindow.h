@@ -6,10 +6,12 @@
 #include <QFileDialog>
 #include <QDir>
 #include <QCloseEvent>
+#include <QImage>
 
 #include "ui_cmainwindow.h"
 #include "cmotion.h"
 #include "cgapanalysis.h"
+#include "cvideoprocessor.h"
 
 class QSettings;
 class QwtPlotMarker;
@@ -31,6 +33,7 @@ public:
 	virtual ~CMainWindow() override;
 
 public slots:
+	void onFrameReady(QImage);
 
 signals:
 
@@ -42,6 +45,7 @@ private slots:
 	void onActCloseFileTriggered();
 	void onActSaveAnalysisTriggered();
 	void onActQuitTriggered();
+	void onActOpenVideoTriggered();
 	void onActGapAnalysisTriggered();
 	void onActAboutTriggered();
 	void closeEvent(QCloseEvent*) override;
@@ -58,6 +62,8 @@ private:
 
 	QwtPlotMarker* m_marker1_p;
 	QwtPlotMarker* m_marker2_p;
+
+	CVideoProcessor* m_video_p;
 
 	void loadSettings();
 	void saveSettings();
