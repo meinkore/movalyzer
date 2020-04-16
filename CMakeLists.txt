@@ -1,11 +1,13 @@
 cmake_minimum_required(VERSION 3.0)
 project(movalyzer)
 
-# Find includes in corresponding build directories
+# Set CMAKE_MODULE_PATH variable to the project cmake folder.
+set(CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake ${CMAKE_MODULE_PATH})
+# Find includes in corresponding build directories.
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Instruct CMake to run moc automatically when needed.
 #set(CMAKE_AUTOMOC ON)
-# Instruct CMake to create code from Qt designer ui files
+# Instruct CMake to create code from Qt designer ui files.
 #set(CMAKE_AUTOUIC ON)
 
 # Find the QtWidgets library
@@ -44,7 +46,7 @@ add_executable(movalyzer ${movalyzer_SRCS} ${movalyzer_MOC_SRCS} ${movalyzer_UI_
 
 # Include library files to the project
 target_include_directories(movalyzer PUBLIC
-	${CMAKE_CURRENT_SOURCE_DIR}/include
+	${PROJECT_SOURCE_DIR}/include
 	${QWT_INCLUDE_DIR}
 )
 
