@@ -56,7 +56,7 @@ target_include_directories(movalyzer PUBLIC
 
 # Use the Widgets module from Qt5
 target_link_libraries(movalyzer Qt5::Widgets
-	${QWT_DBG_LIBRARY}
+	${QWT_LIBRARY}
 	${OpenCV_LIBS}
 )
 
