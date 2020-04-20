@@ -38,7 +38,7 @@ bool CVideoProcessor::loadVideo(QString a_fileName)
 	m_cap.open(a_fileName.toStdString());
 
 	if (m_cap.isOpened()) {
-		m_fps = (int) m_cap.get(CV_CAP_PROP_FPS);
+		m_fps = (int) m_cap.get(cv::CAP_PROP_FRAME_COUNT);
 		return true;
 	}// if
 	else
@@ -74,7 +74,7 @@ void CVideoProcessor::run()
 		if (!m_cap.read(m_cvFrame))
 			m_stopped = true;
 
-		cv::cvtColor(m_cvFrame, m_rgbFrame, CV_BGR2RGB);
+		cv::cvtColor(m_cvFrame, m_rgbFrame, cv::COLOR_BGR2RGB);
 		m_qtFrame = QImage((const unsigned char*)(m_rgbFrame.data), m_rgbFrame.cols, m_rgbFrame.rows, QImage::Format_RGB888);
 
 		emit frameReady(m_qtFrame);

@@ -13,7 +13,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 # Find the QtWidgets library
 find_package(Qt5Widgets CONFIG REQUIRED)
 find_package(Qwt REQUIRED)
-find_package(OpenCV 2.4.0 REQUIRED)
+find_package(OpenCV 4 REQUIRED)
 
 set(movalyzer_SRCS
   src/main.cpp
