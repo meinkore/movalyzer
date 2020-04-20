@@ -16,7 +16,8 @@
  * It also runs in another thread to leave GUI alone (responsive).
  * 
  */
-class CVideoProcessor : public QThread
+class CVideoProcessor
+	:public QThread
 {
 	Q_OBJECT
 public:
