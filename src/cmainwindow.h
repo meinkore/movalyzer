@@ -33,7 +33,7 @@ public:
 	virtual ~CMainWindow() override;
 
 public slots:
-	void onFrameReady(QImage);
+	void onFrameReady(QImage, double);
 
 signals:
 
@@ -59,6 +59,7 @@ private:
 	CAnalysisAbs* m_analysis_p;
 	QSettings* m_settings_p;
 	QString m_filePath;
+	QString m_videoPath;
 
 	QwtPlotMarker* m_marker1_p;
 	QwtPlotMarker* m_marker2_p;

@@ -4,7 +4,7 @@
 #include <QMutex>
 #include <QThread>
 #include <QImage>
-#include <QWaitCondition>
+#include <QTimer>
 
 #include <opencv2/core/core.hpp>
 #include <opencv2/imgproc/imgproc.hpp>
@@ -17,7 +17,7 @@
  * 
  */
 class CVideoProcessor
-	:public QThread
+	:public QObject
 {
 	Q_OBJECT
 public:
@@ -25,27 +25,36 @@ public:
     ~CVideoProcessor();
 	bool loadVideo(QString);
 	void play();
+	void playRange(double, double);
+	void pause();
 	void stop();
-	bool isStopped() const;
+	bool isRunning() const;
 
 signals:
-	void frameReady(const QImage);
+	void frameReady(const QImage, double);
+	void startTimer();
+	void stopTimer();
 
 protected:
-	void run();
-	void msleep(int);
+
+private slots:
+	void onTimeout();
 
 private:
-    bool m_stopped;
     int m_fps;
+	double m_msPos;
+	double m_msStart;
+	double m_msStop;
 
     QImage m_qtFrame;
-    QWaitCondition m_condition;
-    QMutex m_mutex;
+	QThread* m_processThread_p;
+	QTimer* m_fpsTimer_p;
 
 	cv::VideoCapture m_cap;
     cv::Mat m_cvFrame;
 	cv::Mat m_rgbFrame;
-};
+
+	bool getNextFrame();
+}; // CVideoProcessor
 
 #endif // CVIDEOPROCESSOR_H

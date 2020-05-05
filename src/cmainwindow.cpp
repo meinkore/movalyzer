@@ -115,13 +115,12 @@ CMainWindow::~CMainWindow()
 } // CMainWindow::~CMainWindow
 
 
-void CMainWindow::onFrameReady(QImage a_qtFrame)
+void CMainWindow::onFrameReady(QImage a_qtFrame, double a_msPos)
 {
-	if (!a_qtFrame.isNull()) {
+	if (a_msPos >= 0) {
 		m_uiLbl3dView_p->setAlignment(Qt::AlignCenter);
 		m_uiLbl3dView_p->setPixmap(QPixmap::fromImage(a_qtFrame).scaled(m_uiLbl3dView_p->size(), Qt::KeepAspectRatio, Qt::FastTransformation));
 	}// if
-	
 } // CMainWindow::onFrameReady
 
 
@@ -204,17 +203,19 @@ void CMainWindow::onActQuitTriggered()
  */
 void CMainWindow::onActOpenVideoTriggered()
 {
-    QString filename = QFileDialog::getOpenFileName(this,
-                                          tr("Open Video"), ".",
-                                          tr("Video Files (*.avi *.mpg *.mp4)"));
-    if (!filename.isEmpty())
-        if (!m_video_p->loadVideo(filename)) {
+    QString fileName = QFileDialog::getOpenFileName(this, tr("Open Video"), m_videoPath, tr("Video Files (*.avi *.mpg *.mp4)"));
+
+	if (!fileName.isEmpty()) {
+		m_videoPath = QFileInfo(fileName).absolutePath();
+
+        if (!m_video_p->loadVideo(fileName)) {
             QMessageBox msgBox;
             msgBox.setText("The selected video could not be opened!");
             msgBox.exec();
         }// if
+	}// if
 
-        m_video_p->play();
+	m_video_p->play();
 } // CMainWindow::onActOpenVideoTriggered
 
 
@@ -323,6 +324,7 @@ void CMainWindow::onPickerSelected(QRectF a_rect)
 void CMainWindow::loadSettings()
 {
 	m_filePath = m_settings_p->value("data/path", QDir::homePath()).toString();
+	m_videoPath = m_settings_p->value("video/path", QDir::homePath()).toString();
 } // CMainWindow::loadSettings
 
 
@@ -333,4 +335,5 @@ void CMainWindow::loadSettings()
 void CMainWindow::saveSettings()
 {
 	m_settings_p->setValue("data/path", m_filePath);
+	m_settings_p->setValue("video/path", m_videoPath);
 } // CMainWindow::saveSettings
