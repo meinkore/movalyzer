@@ -50,6 +50,12 @@ private slots:
 	void onActAboutTriggered();
 	void closeEvent(QCloseEvent*) override;
 
+	// Media control functions.
+	void onPlayClicked();
+	void onStopClicked();
+	void onPlayRangeClicked();
+	void onPlayAnalysisClicked();
+
 	// Plot functions.
 	void onPickerAppended(QPointF);
 	void onPickerSelected(QRectF);

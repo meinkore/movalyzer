@@ -37,15 +37,16 @@ set(movalyzer_UI_FILES
   src/cmarkerselectdialog.ui
 )
 
-#set(movalyzer_RES_FILES
-#)
+set(movalyzer_RES_FILES
+  res/resources.qrc
+)
 
 qt5_wrap_ui(movalyzer_UI_SRCS ${movalyzer_UI_FILES})
 qt5_wrap_cpp(movalyzer_MOC_SRCS ${movalyzer_MOC_HDRS})
-#qt5_add_resources(movalyzer_RES_SRCS ${movalyzer_RES_FILES})
+qt5_add_resources(movalyzer_RES_SRCS ${movalyzer_RES_FILES})
 
 # Tell CMake to create the executable
-add_executable(movalyzer ${movalyzer_SRCS} ${movalyzer_MOC_SRCS} ${movalyzer_UI_SRCS})
+add_executable(movalyzer ${movalyzer_SRCS} ${movalyzer_MOC_SRCS} ${movalyzer_UI_SRCS} ${movalyzer_RES_SRCS})
 
 # Include library files to the project
 target_include_directories(movalyzer PUBLIC

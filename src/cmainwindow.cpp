@@ -76,6 +76,12 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	m_video_p = new CVideoProcessor(this);
 	connect(m_video_p, &CVideoProcessor::frameReady, this, &CMainWindow::onFrameReady);
 
+	// Video control buttons setup.
+	connect(m_uiBtnPlay_p, &QPushButton::clicked, this, &CMainWindow::onPlayClicked);
+	connect(m_uiBtnStop_p, &QPushButton::clicked, this, &CMainWindow::onStopClicked);
+	connect(m_uiBtnPlayR_p, &QPushButton::clicked, this, &CMainWindow::onPlayRangeClicked);
+	connect(m_uiBtnPlayA_p, &QPushButton::clicked, this, &CMainWindow::onPlayAnalysisClicked);
+
 // Menu items setup.
 	// File menu.
 	connect(m_uiActOpenFile_p, &QAction::triggered, this, &CMainWindow::onActOpenFileTriggered);
@@ -214,8 +220,6 @@ void CMainWindow::onActOpenVideoTriggered()
             msgBox.exec();
         }// if
 	}// if
-
-	m_video_p->play();
 } // CMainWindow::onActOpenVideoTriggered
 
 
@@ -257,6 +261,47 @@ void CMainWindow::closeEvent(QCloseEvent* a_event_p)
 {
 	onActQuitTriggered();
 } // CMainWindow::closeEvent
+
+
+/**
+ * @brief Video 'Play' button clicked.
+ * 
+ */
+void CMainWindow::onPlayClicked()
+{
+	if (m_video_p->isRunning())
+		m_video_p->pause();
+	else
+		m_video_p->play();
+} // CMainWindow::onPlayClicked
+
+
+/**
+ * @brief Video 'Stop' button clicked.
+ * 
+ */
+void CMainWindow::onStopClicked()
+{
+	m_video_p->stop();
+} // CMainWindow::onStopClicked
+
+
+/**
+ * @brief Video 'Play Range' clicked.
+ * 
+ */
+void CMainWindow::onPlayRangeClicked()
+{
+} // CMainWindow::onPlayRangeClicked
+
+
+/**
+ * @brief Video 'Play Analysis' clicked.
+ * 
+ */
+void CMainWindow::onPlayAnalysisClicked()
+{
+} // CMainWindow::onPlayAnalysisClicked
 
 
 /**

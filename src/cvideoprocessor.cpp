@@ -113,11 +113,12 @@ void CVideoProcessor::pause()
  */
 void CVideoProcessor::stop()
 {
-	if (m_fpsTimer_p->isActive()) {
-		m_msStop = 0;
-		m_cap.set(cv::CAP_PROP_POS_MSEC, m_msStop);
-		emit stopTimer();
-	}// if
+	emit stopTimer();
+	m_msStop = 0;
+	m_cap.set(cv::CAP_PROP_POS_MSEC, m_msStop);
+
+	if (getNextFrame())
+		emit frameReady(m_qtFrame, m_msPos);
 } // CVideoProcessor::stop
 
 
