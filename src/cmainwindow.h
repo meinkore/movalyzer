@@ -17,6 +17,17 @@ class QSettings;
 class QwtPlotMarker;
 
 
+enum EVideoState
+{
+	DEACTIVATED,
+	PLAYING,
+	PAUSED,
+	STOPPED,
+	PLAYING_REGION,
+	PLAYING_RESULTS
+}; // EIconState
+
+
 /**
  * @brief Main GUI window class.
  * 
@@ -51,16 +62,17 @@ private slots:
 	void closeEvent(QCloseEvent*) override;
 
 	// Media control functions.
-	void onPlayClicked();
+	void onPlayClicked(bool);
 	void onStopClicked();
-	void onPlayRangeClicked();
-	void onPlayAnalysisClicked();
+	void onPlayRangeClicked(bool);
+	void onPlayAnalysisClicked(bool);
 
 	// Plot functions.
 	void onPickerAppended(QPointF);
 	void onPickerSelected(QRectF);
 
 private:
+	EVideoState m_videoState;
 	CMotion* m_motion_p;
 	CAnalysisAbs* m_analysis_p;
 	QSettings* m_settings_p;
@@ -72,6 +84,7 @@ private:
 
 	CVideoProcessor* m_video_p;
 
+	void setVideoState(EVideoState);
 	void loadSettings();
 	void saveSettings();
 }; // CMainWindow

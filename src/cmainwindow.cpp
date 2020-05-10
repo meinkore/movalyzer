@@ -22,6 +22,9 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 {
 	setupUi(this);
 
+	// Deactivate icons.
+	setVideoState(EVideoState::DEACTIVATED);
+
 	// Load settings.
 	m_settings_p = new QSettings(QSettings::IniFormat, QSettings::UserScope, "OIST", "Movalyzer");
 	loadSettings();
@@ -72,15 +75,16 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::LeftButton, Qt::ControlModifier);
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect3, Qt::LeftButton, Qt::ControlModifier);
 
-	// Video processor setup.
+// Video processor setup.
+	// Connect processor frame output to main window.
 	m_video_p = new CVideoProcessor(this);
 	connect(m_video_p, &CVideoProcessor::frameReady, this, &CMainWindow::onFrameReady);
 
 	// Video control buttons setup.
-	connect(m_uiBtnPlay_p, &QPushButton::clicked, this, &CMainWindow::onPlayClicked);
+	connect(m_uiBtnPlay_p, &QPushButton::toggled, this, &CMainWindow::onPlayClicked);
 	connect(m_uiBtnStop_p, &QPushButton::clicked, this, &CMainWindow::onStopClicked);
-	connect(m_uiBtnPlayR_p, &QPushButton::clicked, this, &CMainWindow::onPlayRangeClicked);
-	connect(m_uiBtnPlayA_p, &QPushButton::clicked, this, &CMainWindow::onPlayAnalysisClicked);
+	connect(m_uiBtnPlayR_p, &QPushButton::toggled, this, &CMainWindow::onPlayRangeClicked);
+	connect(m_uiBtnPlayA_p, &QPushButton::toggled, this, &CMainWindow::onPlayAnalysisClicked);
 
 // Menu items setup.
 	// File menu.
@@ -219,6 +223,8 @@ void CMainWindow::onActOpenVideoTriggered()
             msgBox.setText("The selected video could not be opened!");
             msgBox.exec();
         }// if
+        else
+			setVideoState(EVideoState::STOPPED);
 	}// if
 } // CMainWindow::onActOpenVideoTriggered
 
@@ -267,12 +273,16 @@ void CMainWindow::closeEvent(QCloseEvent* a_event_p)
  * @brief Video 'Play' button clicked.
  * 
  */
-void CMainWindow::onPlayClicked()
+void CMainWindow::onPlayClicked(bool a_checked)
 {
-	if (m_video_p->isRunning())
-		m_video_p->pause();
-	else
+	if (a_checked) {
 		m_video_p->play();
+		setVideoState(EVideoState::PLAYING);
+	}// if
+	else {
+		m_video_p->pause();
+		setVideoState(EVideoState::PAUSED);
+	}// else
 } // CMainWindow::onPlayClicked
 
 
@@ -283,6 +293,7 @@ void CMainWindow::onPlayClicked()
 void CMainWindow::onStopClicked()
 {
 	m_video_p->stop();
+	setVideoState(EVideoState::STOPPED);
 } // CMainWindow::onStopClicked
 
 
@@ -290,7 +301,7 @@ void CMainWindow::onStopClicked()
  * @brief Video 'Play Range' clicked.
  * 
  */
-void CMainWindow::onPlayRangeClicked()
+void CMainWindow::onPlayRangeClicked(bool a_checked)
 {
 } // CMainWindow::onPlayRangeClicked
 
@@ -299,7 +310,7 @@ void CMainWindow::onPlayRangeClicked()
  * @brief Video 'Play Analysis' clicked.
  * 
  */
-void CMainWindow::onPlayAnalysisClicked()
+void CMainWindow::onPlayAnalysisClicked(bool a_checked)
 {
 } // CMainWindow::onPlayAnalysisClicked
 
@@ -360,6 +371,67 @@ void CMainWindow::onPickerSelected(QRectF a_rect)
 	qDebug() << m_marker1_p->xValue();
 	qDebug() << m_marker2_p->xValue();
 } // CMainWindow::onPickerSelected
+
+
+/**
+ * @brief Sets the state of the video player to arrange the state of icons.
+ * 
+ * @param a_videoState New state of video player
+ */
+void CMainWindow::setVideoState(EVideoState a_videoState)
+{
+	m_videoState = a_videoState;
+
+	switch (a_videoState) { // This switch structure is to set the state of video icons.
+		case EVideoState::DEACTIVATED:
+			m_uiBtnPlay_p->setDisabled(true);
+			m_uiBtnStop_p->setDisabled(true);
+			m_uiBtnPlayR_p->setDisabled(true);
+			m_uiBtnPlayA_p->setDisabled(true);
+			break;
+
+		case EVideoState::PAUSED:
+			m_uiBtnPlay_p->setDisabled(false);
+			m_uiBtnStop_p->setDisabled(false);
+			m_uiBtnPlayR_p->setDisabled(false);
+			m_uiBtnPlayA_p->setDisabled(false);
+			break;
+
+		case EVideoState::STOPPED:
+			m_uiBtnPlay_p->setDisabled(false);
+			m_uiBtnPlay_p->setChecked(false);
+			m_uiBtnStop_p->setDisabled(true);
+			m_uiBtnPlayR_p->setDisabled(false);
+			m_uiBtnPlayR_p->setChecked(false);
+			m_uiBtnPlayA_p->setDisabled(false);
+			m_uiBtnPlayA_p->setChecked(false);
+			break;
+
+		case EVideoState::PLAYING:
+			m_uiBtnPlay_p->setDisabled(false);
+			m_uiBtnStop_p->setDisabled(false);
+			m_uiBtnPlayR_p->setDisabled(true);
+			m_uiBtnPlayA_p->setDisabled(true);
+			break;
+
+		case EVideoState::PLAYING_REGION:
+			m_uiBtnPlay_p->setDisabled(true);
+			m_uiBtnStop_p->setDisabled(false);
+			m_uiBtnPlayR_p->setDisabled(false);
+			m_uiBtnPlayA_p->setDisabled(true);
+			break;
+
+		case EVideoState::PLAYING_RESULTS:
+			m_uiBtnPlay_p->setDisabled(true);
+			m_uiBtnStop_p->setDisabled(false);
+			m_uiBtnPlayR_p->setDisabled(true);
+			m_uiBtnPlayA_p->setDisabled(false);
+			break;
+
+		default:
+			break;
+	}// switch
+} // CMainWindow::setVideoState
 
 
 /**

@@ -114,6 +114,9 @@ void CVideoProcessor::pause()
 void CVideoProcessor::stop()
 {
 	emit stopTimer();
+
+	while (m_fpsTimer_p->isActive());
+
 	m_msStop = 0;
 	m_cap.set(cv::CAP_PROP_POS_MSEC, m_msStop);
 
