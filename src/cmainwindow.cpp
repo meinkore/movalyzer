@@ -131,6 +131,8 @@ void CMainWindow::onFrameReady(QImage a_qtFrame, double a_msPos)
 		m_uiLbl3dView_p->setAlignment(Qt::AlignCenter);
 		m_uiLbl3dView_p->setPixmap(QPixmap::fromImage(a_qtFrame).scaled(m_uiLbl3dView_p->size(), Qt::KeepAspectRatio, Qt::FastTransformation));
 	}// if
+	else
+		setVideoState(EVideoState::STOPPED);
 } // CMainWindow::onFrameReady
 
 
