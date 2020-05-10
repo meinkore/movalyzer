@@ -47,6 +47,7 @@ private:
 	double m_msStop;
 
     QImage m_qtFrame;
+	QMutex m_mutex;
 	QThread* m_processThread_p;
 	QTimer* m_fpsTimer_p;
 

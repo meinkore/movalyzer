@@ -113,12 +113,13 @@ void CVideoProcessor::pause()
  */
 void CVideoProcessor::stop()
 {
-	emit stopTimer();
-
-	while (m_fpsTimer_p->isActive());
-
 	m_msStop = 0;
+
+	m_mutex.lock(); // Prevent capture machine to be accessed from multiple threads.
 	m_cap.set(cv::CAP_PROP_POS_MSEC, m_msStop);
+	m_mutex.unlock();
+
+	emit stopTimer();
 
 	if (getNextFrame())
 		emit frameReady(m_qtFrame, m_msPos);
@@ -169,12 +170,20 @@ void CVideoProcessor::onTimeout()
  */
 bool CVideoProcessor::getNextFrame()
 {
-	if (!m_cap.read(m_cvFrame))
+	m_mutex.lock(); // Prevent capture machine to be accessed from multiple threads.
+	bool isFrame = m_cap.read(m_cvFrame);
+	m_mutex.unlock();
+
+	if (!isFrame)
 		return false;
 	else {
 		cv::cvtColor(m_cvFrame, m_rgbFrame, cv::COLOR_BGR2RGB);
 		m_qtFrame = QImage((const unsigned char*)(m_rgbFrame.data), m_rgbFrame.cols, m_rgbFrame.rows, QImage::Format_RGB888);
+
+		m_mutex.lock(); // Prevent capture machine to be accessed from multiple threads.
 		m_msPos = m_cap.get(cv::CAP_PROP_POS_MSEC);
+		m_mutex.unlock();
+
 		return true;
 	}// else
 } // CVideoProcessor::getNextFrame
