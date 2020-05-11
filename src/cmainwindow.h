@@ -79,12 +79,14 @@ private:
 	QString m_filePath;
 	QString m_videoPath;
 
-	QwtPlotMarker* m_marker1_p;
-	QwtPlotMarker* m_marker2_p;
+	QwtPlotMarker* m_rangeMarker1_p;
+	QwtPlotMarker* m_rangeMarker2_p;
+	QwtPlotMarker* m_videoMarker_p;
 
 	CVideoProcessor* m_video_p;
 
 	void setVideoState(EVideoState);
+	void setVideoMarkerLocation(int);
 	void loadSettings();
 	void saveSettings();
 }; // CMainWindow

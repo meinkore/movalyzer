@@ -18,7 +18,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget* a_parent_p)
-	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_marker1_p(nullptr), m_marker2_p(nullptr), m_video_p(nullptr)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_rangeMarker1_p (nullptr), m_rangeMarker2_p (nullptr), m_videoMarker_p(nullptr), m_video_p(nullptr)
 {
 	setupUi(this);
 
@@ -130,6 +130,10 @@ void CMainWindow::onFrameReady(QImage a_qtFrame, double a_msPos)
 	if (a_msPos >= 0) {
 		m_uiLbl3dView_p->setAlignment(Qt::AlignCenter);
 		m_uiLbl3dView_p->setPixmap(QPixmap::fromImage(a_qtFrame).scaled(m_uiLbl3dView_p->size(), Qt::KeepAspectRatio, Qt::FastTransformation));
+
+		if (m_analysis_p) {
+			setVideoMarkerLocation(a_msPos);
+		}// if
 	}// if
 	else
 		setVideoState(EVideoState::STOPPED);
@@ -220,13 +224,28 @@ void CMainWindow::onActOpenVideoTriggered()
 	if (!fileName.isEmpty()) {
 		m_videoPath = QFileInfo(fileName).absolutePath();
 
+		// Set a marker to indicate the location of the video on the analysis graph.
+		if (m_videoMarker_p) // If there already is a marker, delete it.
+			delete m_videoMarker_p;
+		
+		QwtSymbol* sym = new QwtSymbol(QwtSymbol::Triangle, QBrush(Qt::red), QPen(Qt::red), QSize(5, 5));
+		m_videoMarker_p = new QwtPlotMarker;
+		m_videoMarker_p->setSymbol(sym);
+		m_videoMarker_p->show();
+
         if (!m_video_p->loadVideo(fileName)) {
+			delete m_videoMarker_p;
+
             QMessageBox msgBox;
             msgBox.setText("The selected video could not be opened!");
             msgBox.exec();
         }// if
-        else
+        else {
 			setVideoState(EVideoState::STOPPED);
+
+			m_videoMarker_p->attach(m_uiPltResults_p);
+			setVideoMarkerLocation(0);
+		}// else
 	}// if
 } // CMainWindow::onActOpenVideoTriggered
 
@@ -325,11 +344,11 @@ void CMainWindow::onPlayAnalysisClicked(bool a_checked)
 void CMainWindow::onPickerAppended(QPointF a_point)
 {
 	// Delete the markers if there are any.
-	if (m_marker1_p)
-		delete m_marker1_p;
+	if ( m_rangeMarker1_p )
+		delete m_rangeMarker1_p;
 
-	if (m_marker2_p)
-		delete m_marker2_p;
+	if ( m_rangeMarker2_p )
+		delete m_rangeMarker2_p;
 
 	m_uiPltResults_p->replot();
 
@@ -345,33 +364,33 @@ void CMainWindow::onPickerAppended(QPointF a_point)
 void CMainWindow::onPickerSelected(QRectF a_rect)
 {
 	// Delete the previous markers if there are any.
-	if (m_marker1_p)
-		delete m_marker1_p;
+	if ( m_rangeMarker1_p )
+		delete m_rangeMarker1_p;
 
-	if (m_marker2_p)
-		delete m_marker2_p;
+	if ( m_rangeMarker2_p )
+		delete m_rangeMarker2_p;
 
 	// Create markers at the left and right coordinates of the selected area.
 	QwtSymbol* sym1_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
-	m_marker1_p = new QwtPlotMarker;
-	m_marker1_p->setSymbol(sym1_p);
-	m_marker1_p->setLineStyle(QwtPlotMarker::VLine);
-	m_marker1_p->setXValue(a_rect.left());
-	m_marker1_p->show();
-	m_marker1_p->attach(m_uiPltResults_p);
+	m_rangeMarker1_p = new QwtPlotMarker;
+	m_rangeMarker1_p->setSymbol(sym1_p);
+	m_rangeMarker1_p->setLineStyle(QwtPlotMarker::VLine);
+	m_rangeMarker1_p->setXValue(a_rect.left());
+	m_rangeMarker1_p->show();
+	m_rangeMarker1_p->attach(m_uiPltResults_p);
 
 	QwtSymbol* sym2_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
-	m_marker2_p = new QwtPlotMarker;
-	m_marker2_p->setSymbol(sym2_p);
-	m_marker2_p->setLineStyle(QwtPlotMarker::VLine);
-	m_marker2_p->setXValue(a_rect.right());
-	m_marker2_p->show();
-	m_marker2_p->attach(m_uiPltResults_p);
+	m_rangeMarker2_p = new QwtPlotMarker;
+	m_rangeMarker2_p->setSymbol(sym2_p);
+	m_rangeMarker2_p->setLineStyle(QwtPlotMarker::VLine);
+	m_rangeMarker2_p->setXValue(a_rect.right());
+	m_rangeMarker2_p->show();
+	m_rangeMarker2_p->attach(m_uiPltResults_p);
 
 	m_uiPltResults_p->replot();
 
-	qDebug() << m_marker1_p->xValue();
-	qDebug() << m_marker2_p->xValue();
+	qDebug() << m_rangeMarker1_p->xValue();
+	qDebug() << m_rangeMarker2_p->xValue();
 } // CMainWindow::onPickerSelected
 
 
@@ -434,6 +453,18 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			break;
 	}// switch
 } // CMainWindow::setVideoState
+
+
+/**
+ * @brief Sets the state of the video player to arrange the state of icons.
+ * 
+ * @param a_msPos Position in video in milliseconds
+ */
+void CMainWindow::setVideoMarkerLocation(int a_msPos)
+{
+	m_videoMarker_p->setXValue(a_msPos * m_motion_p->getFps() / 1000);
+	m_uiPltResults_p->replot();
+} // CMainWindow::setVideoMarkerLocation
 
 
 /**
