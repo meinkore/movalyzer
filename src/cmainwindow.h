@@ -85,6 +85,7 @@ private:
 
 	CVideoProcessor* m_video_p;
 
+	void attachMarkers();
 	void setVideoState(EVideoState);
 	void setVideoMarkerLocation(int);
 	void loadSettings();

@@ -18,7 +18,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget* a_parent_p)
-	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_rangeMarker1_p (nullptr), m_rangeMarker2_p (nullptr), m_videoMarker_p(nullptr), m_video_p(nullptr)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_video_p(nullptr)
 {
 	setupUi(this);
 
@@ -74,6 +74,26 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect1, Qt::LeftButton);
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect2, Qt::LeftButton, Qt::ControlModifier);
     zoomer_p->setMousePattern(QwtEventPattern::MouseSelect3, Qt::LeftButton, Qt::ControlModifier);
+
+// Plot marker setup.
+	// Create markers to mark the start and end of the user selected area.
+	QwtSymbol* sym1_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
+	m_rangeMarker1_p = new QwtPlotMarker;
+	m_rangeMarker1_p->setSymbol(sym1_p);
+	m_rangeMarker1_p->setLineStyle(QwtPlotMarker::VLine);
+	m_rangeMarker1_p->hide();
+
+	QwtSymbol* sym2_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
+	m_rangeMarker2_p = new QwtPlotMarker;
+	m_rangeMarker2_p->setSymbol(sym2_p);
+	m_rangeMarker2_p->setLineStyle(QwtPlotMarker::VLine);
+	m_rangeMarker2_p->hide();
+
+	// Create a marker to mark the current position of the video.
+	QwtSymbol* sym3_p = new QwtSymbol(QwtSymbol::Triangle, QBrush(Qt::red), QPen(Qt::red), QSize(5, 5));
+	m_videoMarker_p = new QwtPlotMarker;
+	m_videoMarker_p->setSymbol(sym3_p);
+	m_videoMarker_p->hide();
 
 // Video processor setup.
 	// Connect processor frame output to main window.
@@ -224,26 +244,21 @@ void CMainWindow::onActOpenVideoTriggered()
 	if (!fileName.isEmpty()) {
 		m_videoPath = QFileInfo(fileName).absolutePath();
 
-		// Set a marker to indicate the location of the video on the analysis graph.
-		if (m_videoMarker_p) // If there already is a marker, delete it.
-			delete m_videoMarker_p;
-		
-		QwtSymbol* sym = new QwtSymbol(QwtSymbol::Triangle, QBrush(Qt::red), QPen(Qt::red), QSize(5, 5));
-		m_videoMarker_p = new QwtPlotMarker;
-		m_videoMarker_p->setSymbol(sym);
-		m_videoMarker_p->show();
+        if (!m_video_p->loadVideo(fileName)) { // If the video cannot be loaded,
+			// Hide the video marker.
+			m_videoMarker_p->hide();
+			m_uiPltResults_p->replot();
 
-        if (!m_video_p->loadVideo(fileName)) {
-			delete m_videoMarker_p;
-
-            QMessageBox msgBox;
+			// Display a message box about the failure.
+			QMessageBox msgBox;
             msgBox.setText("The selected video could not be opened!");
             msgBox.exec();
         }// if
-        else {
+        else { // If the video is loaded,
 			setVideoState(EVideoState::STOPPED);
 
-			m_videoMarker_p->attach(m_uiPltResults_p);
+			// Show the video marker at time 0ms.
+			m_videoMarker_p->show();
 			setVideoMarkerLocation(0);
 		}// else
 	}// if
@@ -263,6 +278,7 @@ void CMainWindow::onActGapAnalysisTriggered()
 	m_analysis_p->analyze();
 	m_analysis_p->populate(m_uiTblResults_p);
 	m_analysis_p->plot(m_uiPltResults_p);
+	attachMarkers();
 } // CMainWindow::onActGapAnalysisTriggered
 
 
@@ -344,12 +360,8 @@ void CMainWindow::onPlayAnalysisClicked(bool a_checked)
 void CMainWindow::onPickerAppended(QPointF a_point)
 {
 	// Delete the markers if there are any.
-	if ( m_rangeMarker1_p )
-		delete m_rangeMarker1_p;
-
-	if ( m_rangeMarker2_p )
-		delete m_rangeMarker2_p;
-
+	m_rangeMarker1_p->hide();
+	m_rangeMarker2_p->hide();
 	m_uiPltResults_p->replot();
 
 	qDebug() << a_point.x() << a_point.y();
@@ -363,29 +375,19 @@ void CMainWindow::onPickerAppended(QPointF a_point)
  */
 void CMainWindow::onPickerSelected(QRectF a_rect)
 {
-	// Delete the previous markers if there are any.
-	if ( m_rangeMarker1_p )
-		delete m_rangeMarker1_p;
+	if (a_rect.left() == a_rect.right()) { // If the selected area is a point,
+		// Hide the markers.
+		m_rangeMarker1_p->hide();
+		m_rangeMarker2_p->hide();
+	}// if
+	else {		
+		// Set the markers to the left and right coordinates of the selected area.
+		m_rangeMarker1_p->show();
+		m_rangeMarker1_p->setXValue(a_rect.left());
 
-	if ( m_rangeMarker2_p )
-		delete m_rangeMarker2_p;
-
-	// Create markers at the left and right coordinates of the selected area.
-	QwtSymbol* sym1_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
-	m_rangeMarker1_p = new QwtPlotMarker;
-	m_rangeMarker1_p->setSymbol(sym1_p);
-	m_rangeMarker1_p->setLineStyle(QwtPlotMarker::VLine);
-	m_rangeMarker1_p->setXValue(a_rect.left());
-	m_rangeMarker1_p->show();
-	m_rangeMarker1_p->attach(m_uiPltResults_p);
-
-	QwtSymbol* sym2_p = new QwtSymbol(QwtSymbol::VLine, QBrush(Qt::cyan), QPen(Qt::cyan), QSize(5, 5));
-	m_rangeMarker2_p = new QwtPlotMarker;
-	m_rangeMarker2_p->setSymbol(sym2_p);
-	m_rangeMarker2_p->setLineStyle(QwtPlotMarker::VLine);
-	m_rangeMarker2_p->setXValue(a_rect.right());
-	m_rangeMarker2_p->show();
-	m_rangeMarker2_p->attach(m_uiPltResults_p);
+		m_rangeMarker2_p->show();
+		m_rangeMarker2_p->setXValue(a_rect.right());
+	}// else
 
 	m_uiPltResults_p->replot();
 
@@ -453,6 +455,18 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			break;
 	}// switch
 } // CMainWindow::setVideoState
+
+
+/**
+ * @brief Attach the markers to the plot.
+ * 
+ */
+void CMainWindow::attachMarkers()
+{
+	m_rangeMarker1_p->attach(m_uiPltResults_p);
+	m_rangeMarker2_p->attach(m_uiPltResults_p);
+	m_videoMarker_p->attach(m_uiPltResults_p);
+} // CMainWindow::attachMarkers
 
 
 /**
