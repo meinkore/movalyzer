@@ -271,8 +271,11 @@ void CMainWindow::onActOpenVideoTriggered()
  */
 void CMainWindow::onActGapAnalysisTriggered()
 {
-	if (m_analysis_p)
+	if (m_analysis_p) {
 		delete m_analysis_p;
+		m_uiPltResults_p->detachItems(QwtPlotItem::Rtti_PlotItem, false); // Markers aren't deleted when detached.
+		m_uiPltResults_p->replot();
+	}// if
 
 	m_analysis_p = new CGapAnalysis(m_motion_p);
 	m_analysis_p->analyze();
