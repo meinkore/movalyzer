@@ -18,7 +18,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget* a_parent_p)
-	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_video_p(nullptr)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr)
 {
 	setupUi(this);
 
@@ -244,10 +244,12 @@ void CMainWindow::onActOpenVideoTriggered()
 	if (!fileName.isEmpty()) {
 		m_videoPath = QFileInfo(fileName).absolutePath();
 
+		qDebug() << "Start loading video:";
+
         if (!m_video_p->loadVideo(fileName)) { // If the video cannot be loaded,
-			// Hide the video marker.
+			// Hide the video marker and reset it.
 			m_videoMarker_p->hide();
-			m_uiPltResults_p->replot();
+			m_videoMarker_p->setXValue(0);
 
 			// Display a message box about the failure.
 			QMessageBox msgBox;
@@ -255,11 +257,12 @@ void CMainWindow::onActOpenVideoTriggered()
             msgBox.exec();
         }// if
         else { // If the video is loaded,
+			qDebug() << "Before video state:";
 			setVideoState(EVideoState::STOPPED);
 
-			// Show the video marker at time 0ms.
+			// Show the video marker and reset it.
 			m_videoMarker_p->show();
-			setVideoMarkerLocation(0);
+			m_videoMarker_p->setXValue(0);
 		}// else
 	}// if
 } // CMainWindow::onActOpenVideoTriggered
