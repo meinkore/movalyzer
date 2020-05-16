@@ -79,6 +79,15 @@ void CVideoProcessor::play()
 } // CVideoProcessor::play
 
 
+void CVideoProcessor::playFromStart()
+{
+	if (!m_fpsTimer_p->isActive()) {
+		m_cap.set(cv::CAP_PROP_POS_MSEC, 0);
+		emit startTimer();
+	}// if
+} // CVideoProcessor::playFromStart
+
+
 /**
  * @brief Starts and plays the specified portion of the video.
  * 
@@ -91,6 +100,10 @@ void CVideoProcessor::playRange(double a_msStart, double a_msStop)
 		m_msStart = a_msStart;
 		m_msStop = a_msStop;
 		m_cap.set(cv::CAP_PROP_POS_MSEC, m_msStart);
+
+		if (getNextFrame())
+			emit frameReady(m_qtFrame, m_msPos);
+
 		emit startTimer();
 	}// if
 } // CVideoProcessor::playRange

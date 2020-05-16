@@ -25,6 +25,7 @@ public:
     ~CVideoProcessor();
 	bool loadVideo(QString);
 	void play();
+	void playFromStart();
 	void playRange(double, double);
 	void pause();
 	void stop();

@@ -57,30 +57,10 @@
                 <selectedon>:/icons/play.png</selectedon>:/icons/play.png</iconset>
               </property>
               <property name="checkable">
-               <bool>true</bool>
+               <bool>false</bool>
               </property>
               <property name="checked">
                <bool>false</bool>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="m_uiBtnStop_p">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="minimumSize">
-               <size>
-                <width>22</width>
-                <height>22</height>
-               </size>
-              </property>
-              <property name="icon">
-               <iconset resource="../res/resources.qrc">
-                <normaloff>:/icons/stop.png</normaloff>:/icons/stop.png</iconset>
               </property>
              </widget>
             </item>
@@ -100,10 +80,11 @@
               </property>
               <property name="icon">
                <iconset resource="../res/resources.qrc">
-                <normaloff>:/icons/play.png</normaloff>:/icons/play.png</iconset>
+                <normaloff>:/icons/play.png</normaloff>
+                <normalon>:/icons/pause.png</normalon>:/icons/play.png</iconset>
               </property>
               <property name="checkable">
-               <bool>true</bool>
+               <bool>false</bool>
               </property>
              </widget>
             </item>
@@ -126,7 +107,27 @@
                 <normaloff>:/icons/play.png</normaloff>:/icons/play.png</iconset>
               </property>
               <property name="checkable">
-               <bool>true</bool>
+               <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="m_uiBtnStop_p">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>22</width>
+                <height>22</height>
+               </size>
+              </property>
+              <property name="icon">
+               <iconset resource="../res/resources.qrc">
+                <normaloff>:/icons/stop.png</normaloff>:/icons/stop.png</iconset>
               </property>
              </widget>
             </item>

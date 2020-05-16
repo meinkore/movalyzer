@@ -20,11 +20,13 @@ class QwtPlotMarker;
 enum EVideoState
 {
 	DEACTIVATED,
-	PLAYING,
-	PAUSED,
 	STOPPED,
+	PLAYING,
+	PLAYING_PAUSED,
 	PLAYING_REGION,
-	PLAYING_RESULTS
+	PLAYING_REGION_PAUSED,
+	PLAYING_RESULTS,
+	PLAYING_RESULTS_PAUSED
 }; // EIconState
 
 
@@ -62,10 +64,10 @@ private slots:
 	void closeEvent(QCloseEvent*) override;
 
 	// Media control functions.
-	void onPlayClicked(bool);
+	void onPlayClicked();
+	void onPlayRangeClicked();
+	void onPlayAnalysisClicked();
 	void onStopClicked();
-	void onPlayRangeClicked(bool);
-	void onPlayAnalysisClicked(bool);
 
 	// Plot functions.
 	void onPickerAppended(QPointF);
