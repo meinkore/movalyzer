@@ -147,16 +147,21 @@ CMainWindow::~CMainWindow()
 
 void CMainWindow::onFrameReady(QImage a_qtFrame, double a_msPos)
 {
-	if (a_msPos >= 0) {
+	if (a_msPos >= 0) { // If the frame is valid,
+		// Display the frame.
 		m_uiLbl3dView_p->setAlignment(Qt::AlignCenter);
 		m_uiLbl3dView_p->setPixmap(QPixmap::fromImage(a_qtFrame).scaled(m_uiLbl3dView_p->size(), Qt::KeepAspectRatio, Qt::FastTransformation));
 
-		if (m_analysis_p) {
-			setVideoMarkerLocation(a_msPos);
+		if (m_motion_p) // If motion data is loaded,
+			m_uiTblData_p->scrollToItem(m_uiTblData_p->item((int) a_msPos * m_motion_p->getFps() / 1000, 0)); // Scroll the data table.
+
+		if (m_analysis_p) { // If there is an analysis,
+			setVideoMarkerLocation(a_msPos); // Set the video marker position.
+			m_uiTblResults_p->scrollToItem(m_uiTblResults_p->item((int) a_msPos * m_motion_p->getFps() / 1000, 0)); // Scroll the results table.
 		}// if
 	}// if
-	else
-		setVideoState(EVideoState::STOPPED);
+	else // If the frame is not valid,
+		setVideoState(EVideoState::STOPPED); // Stop.
 } // CMainWindow::onFrameReady
 
 
