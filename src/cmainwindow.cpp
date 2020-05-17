@@ -152,12 +152,17 @@ void CMainWindow::onFrameReady(QImage a_qtFrame, double a_msPos)
 		m_uiLbl3dView_p->setAlignment(Qt::AlignCenter);
 		m_uiLbl3dView_p->setPixmap(QPixmap::fromImage(a_qtFrame).scaled(m_uiLbl3dView_p->size(), Qt::KeepAspectRatio, Qt::FastTransformation));
 
-		if (m_motion_p) // If motion data is loaded,
-			m_uiTblData_p->scrollToItem(m_uiTblData_p->item((int) a_msPos * m_motion_p->getFps() / 1000, 0)); // Scroll the data table.
+		if (m_motion_p) { // If motion data is loaded,
+			// Scroll to the current data and highlight the associated row.
+			m_uiTblData_p->scrollToItem(m_uiTblData_p->item((int) (a_msPos * m_motion_p->getFps() / 1000), 0), QAbstractItemView::PositionAtCenter);
+			m_uiTblData_p->selectRow((int) (a_msPos * m_motion_p->getFps() / 1000));
+		}// if
 
 		if (m_analysis_p) { // If there is an analysis,
 			setVideoMarkerLocation(a_msPos); // Set the video marker position.
-			m_uiTblResults_p->scrollToItem(m_uiTblResults_p->item((int) a_msPos * m_motion_p->getFps() / 1000, 0)); // Scroll the results table.
+			// Scroll to the current data and highlight the associated row.
+			m_uiTblResults_p->scrollToItem(m_uiTblResults_p->item((int) (a_msPos * m_motion_p->getFps() / 1000), 0), QAbstractItemView::PositionAtCenter);
+			m_uiTblResults_p->selectRow((int)(a_msPos * m_motion_p->getFps() / 1000));
 		}// if
 	}// if
 	else // If the frame is not valid,
