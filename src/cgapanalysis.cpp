@@ -91,9 +91,8 @@ void CGapAnalysis::plot(QwtPlot* a_resultsGraph_p)
 	a_resultsGraph_p->detachItems();
 
 	a_resultsGraph_p->setAxisTitle(QwtPlot::xBottom, QString::fromUtf8("Frame #"));
-//	a_resultsGraph_p->setAxisScale(QwtPlot::xBottom, 0.0, m_nFrames);
+	a_resultsGraph_p->setAxisScale(QwtPlot::xBottom, 0.0, m_nFrames);
 	a_resultsGraph_p->setAxisTitle(QwtPlot::yLeft, QString::fromUtf8("Gap cm?"));
-//	a_resultsGraph_p->setAxisScale(QwtPlot::yLeft, 0.0, 10.0);
 
 	QwtPlotCurve* resultsPlot_p = new QwtPlotCurve(QString(""));
 	resultsPlot_p->setPen(QPen(Qt::white));
