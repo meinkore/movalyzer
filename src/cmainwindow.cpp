@@ -201,12 +201,8 @@ void CMainWindow::onActOpenFileTriggered()
  */
 void CMainWindow::onActCloseFileTriggered()
 {
-	if (m_analysis_p) {
-		delete m_analysis_p;
-		m_analysis_p = nullptr;
-		m_uiPltResults_p->detachItems();
-		m_uiPltResults_p->replot();
-	}// if
+	if (m_analysis_p)
+		removeAnalysis();
 
 	if (m_motion_p) {
 		delete m_motion_p;
@@ -282,11 +278,8 @@ void CMainWindow::onActOpenVideoTriggered()
  */
 void CMainWindow::onActGapAnalysisTriggered()
 {
-	if (m_analysis_p) {
-		delete m_analysis_p;
-		m_uiPltResults_p->detachItems(QwtPlotItem::Rtti_PlotItem, false); // Markers aren't deleted when detached.
-		m_uiPltResults_p->replot();
-	}// if
+	if (m_analysis_p)
+		removeAnalysis();
 
 	m_analysis_p = new CGapAnalysis(m_motion_p);
 	m_analysis_p->analyze();
@@ -302,12 +295,8 @@ void CMainWindow::onActGapAnalysisTriggered()
  */
 void CMainWindow::onActStepAnalysisTriggered()
 {
-	if (m_analysis_p) {
-		delete m_analysis_p;
-		m_uiPltResults_p->detachItems(QwtPlotItem::Rtti_PlotItem, false); // Markers aren't deleted when detached.
-		m_uiPltResults_p->replot();
-		m_uiTblResults_p->setRowCount(0);
-	}// if
+	if (m_analysis_p)
+		removeAnalysis();
 
 	m_analysis_p = new CStepAnalysis(m_motion_p);
 	m_analysis_p->analyze();
@@ -547,6 +536,20 @@ void CMainWindow::attachMarkers()
 	m_rangeMarker2_p->attach(m_uiPltResults_p);
 	m_videoMarker_p->attach(m_uiPltResults_p);
 } // CMainWindow::attachMarkers
+
+
+/**
+ * @brief Helper function to reset the analysis results.
+ * 
+ */
+void CMainWindow::removeAnalysis()
+{
+	delete m_analysis_p;
+	m_analysis_p = nullptr;
+	m_uiPltResults_p->detachItems(QwtPlotItem::Rtti_PlotItem, false); // Markers aren't deleted when detached.
+	m_uiPltResults_p->replot();
+	m_uiTblResults_p->setRowCount(0);
+} // CMainWindow::removeAnalysis
 
 
 /**
