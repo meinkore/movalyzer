@@ -22,6 +22,7 @@ set(movalyzer_SRCS
   src/cframe.cpp
   src/canalysisabs.cpp
   src/cgapanalysis.cpp
+  src/cstepanalysis.cpp
   src/cmarkerselectdialog.cpp
   src/cvideoprocessor.cpp
 )

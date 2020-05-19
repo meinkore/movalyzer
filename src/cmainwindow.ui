@@ -188,7 +188,7 @@
      <x>0</x>
      <y>0</y>
      <width>1097</width>
-     <height>21</height>
+     <height>30</height>
     </rect>
    </property>
    <widget class="QMenu" name="m_uiMnuFile_p">
@@ -207,6 +207,7 @@
      <string>Analyze</string>
     </property>
     <addaction name="m_uiActGapAnalysis_p"/>
+    <addaction name="m_uiActStepAnalysis_p"/>
    </widget>
    <widget class="QMenu" name="m_uiMnuHelp_p">
     <property name="title">
@@ -262,6 +263,11 @@
   <action name="m_uiActOpenVideo_p">
    <property name="text">
     <string>Open Video</string>
+   </property>
+  </action>
+  <action name="m_uiActStepAnalysis_p">
+   <property name="text">
+    <string>Step Analysis</string>
    </property>
   </action>
  </widget>

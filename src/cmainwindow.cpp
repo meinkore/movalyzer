@@ -118,6 +118,7 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 
 	// Analysis menu.
 	connect(m_uiActGapAnalysis_p, &QAction::triggered, this, &CMainWindow::onActGapAnalysisTriggered);
+	connect(m_uiActStepAnalysis_p, &QAction::triggered, this, &CMainWindow::onActStepAnalysisTriggered);
 
 	// Help menu.
 	connect(m_uiActAbout_p, &QAction::triggered, this, &CMainWindow::onActAboutTriggered);
@@ -293,6 +294,27 @@ void CMainWindow::onActGapAnalysisTriggered()
 	m_analysis_p->plot(m_uiPltResults_p);
 	attachMarkers();
 } // CMainWindow::onActGapAnalysisTriggered
+
+
+/**
+ * @brief Analyze->Step Analysis menu item.
+ * 
+ */
+void CMainWindow::onActStepAnalysisTriggered()
+{
+	if (m_analysis_p) {
+		delete m_analysis_p;
+		m_uiPltResults_p->detachItems(QwtPlotItem::Rtti_PlotItem, false); // Markers aren't deleted when detached.
+		m_uiPltResults_p->replot();
+		m_uiTblResults_p->setRowCount(0);
+	}// if
+
+	m_analysis_p = new CStepAnalysis(m_motion_p);
+	m_analysis_p->analyze();
+	m_analysis_p->populate(m_uiTblResults_p);
+	m_analysis_p->plot(m_uiPltResults_p);
+	attachMarkers();
+} // CMainWindow::onActStepAnalysisTriggered
 
 
 /**
