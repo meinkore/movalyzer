@@ -22,7 +22,7 @@ public:
 	CStepAnalysis(CMotion*);
 	virtual ~CStepAnalysis();
 
-	virtual void saveResults(QString );
+	virtual void saveResults(QString);
 	virtual void plot(QwtPlot*);
 	virtual void populate(QTableWidget*);
 	virtual void analyze();
