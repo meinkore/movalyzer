@@ -28,7 +28,7 @@ public:
 	virtual void analyze();
 
 private:
-
+	QVector<QVector3D> m_centers;
 }; // CStepAnalysis
 
 #endif // CSTEPANALYSIS_H

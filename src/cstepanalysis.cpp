@@ -26,7 +26,7 @@ CStepAnalysis::~CStepAnalysis()
  * @brief Member function to save the results in a CSV formatted file.
  * 
  */
-void CStepAnalysis::saveResults(QString )
+void CStepAnalysis::saveResults(QString a_fileName)
 {
 
 } // CStepAnalysis::saveResults
@@ -37,7 +37,7 @@ void CStepAnalysis::saveResults(QString )
  * 
  * @param a_resultsGraph_p Pointer to the graphics
  */
-void CStepAnalysis::plot(QwtPlot* )
+void CStepAnalysis::plot(QwtPlot* a_resultsGraph_p)
 {
 
 } // CStepAnalysis::plot
@@ -48,7 +48,7 @@ void CStepAnalysis::plot(QwtPlot* )
  * 
  * @param a_resultsTable_p Pointer to the table
  */
-void CStepAnalysis::populate(QTableWidget* )
+void CStepAnalysis::populate(QTableWidget* a_resultsTable_p)
 {
 
 } // CStepAnalysis::populate
