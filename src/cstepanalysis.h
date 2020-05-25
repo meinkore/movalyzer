@@ -7,6 +7,15 @@
 #include "canalysisabs.h"
 #include "cmotion.h"
 
+
+enum EMarkerOption
+{
+	DISCARD_MARKER,
+	DISCARD_FRAME,
+	CONSIDER_ZERO
+}; // EMarkerOption
+
+
 /**
  * @brief Class to detect the steps the mouse takes.
  * 
@@ -28,7 +37,9 @@ public:
 	virtual void analyze();
 
 private:
-	QVector<QVector3D> m_centers;
+	QVector<QVector3D> m_markerCenters;
+
+	void computeMarkerCenters(EMarkerOption);
 }; // CStepAnalysis
 
 #endif // CSTEPANALYSIS_H
