@@ -4,16 +4,8 @@
 #include <QVector>
 #include <QDebug>
 
-#include "canalysisabs.h"
+#include "cspeedanalysis.h"
 #include "cmotion.h"
-
-
-enum EMarkerOption
-{
-	DISCARD_MARKER,
-	DISCARD_FRAME,
-	CONSIDER_ZERO
-}; // EMarkerOption
 
 
 /**
@@ -25,7 +17,7 @@ enum EMarkerOption
  * the user.
  */
 class CStepAnalysis
-	:public CAnalysisAbs
+	:public CSpeedAnalysis
 {
 public:
 	CStepAnalysis(CMotion*);
@@ -37,9 +29,7 @@ public:
 	virtual void analyze();
 
 private:
-	QVector<QVector3D> m_markerCenters;
 
-	void computeMarkerCenters(EMarkerOption);
 }; // CStepAnalysis
 
 #endif // CSTEPANALYSIS_H
