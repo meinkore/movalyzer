@@ -56,28 +56,7 @@ void CStepAnalysis::plot(QwtPlot* a_resultsGraph_p)
  */
 void CStepAnalysis::populate(QTableWidget* a_resultsTable_p)
 {
-	a_resultsTable_p->setRowCount(m_markerCenters.size());
-	a_resultsTable_p->setColumnCount(1);
-
-	QStringList headers;
-	headers << QString("Centers");
-	a_resultsTable_p->setHorizontalHeaderLabels(headers);
-	QTableWidgetItem* item_p;
-
-	QString cellText;
-	QTextStream cellStreamer(&cellText);
-	cellStreamer.setRealNumberPrecision(1);
-	cellStreamer.setRealNumberNotation(QTextStream::FixedNotation);
-
-	for (int iRow = 0; iRow < m_markerCenters.size(); iRow++) {
-		cellText.clear();
-		cellStreamer << m_markerCenters[iRow].x() << " "
-					 << m_markerCenters[iRow].y() << " "
-					 << m_markerCenters[iRow].z();
-		item_p = new QTableWidgetItem(cellText);
-		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
-		a_resultsTable_p->setItem(iRow, 0, item_p);
-	}// for
+	CSpeedAnalysis::populate(a_resultsTable_p);
 } // CStepAnalysis::populate
 
 
