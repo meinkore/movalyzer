@@ -70,5 +70,10 @@ void CStepAnalysis::populate(QTableWidget* a_resultsTable_p)
  */
 void CStepAnalysis::analyze()
 {
+	m_forwardLeft = 2;
+	m_forwardRight = 3;
+	m_backLeft = 4;
+	m_backRight = 5;
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
+	computeForwardVector();
 } // CStepAnalysis::analyze

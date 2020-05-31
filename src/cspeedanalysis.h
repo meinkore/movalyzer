@@ -36,9 +36,17 @@ public:
 	virtual void analyze();
 
 protected:
+	// These 4 member varialbles are 4 corner indexes for the markers vector.
+	// They specify the direction by marking the corners of the mouse.
+	unsigned int m_forwardLeft;
+	unsigned int m_forwardRight;
+	unsigned int m_backLeft;
+	unsigned int m_backRight;
 	QVector<QVector3D> m_markerCenters;
+	QVector<QVector3D> m_forwardVectors;
 
 	void computeMarkerCenters(EMarkerOption);
+	void computeForwardVector();
 }; // CSpeedAnalysis
 
 #endif // CSPEEDANALYSIS_H

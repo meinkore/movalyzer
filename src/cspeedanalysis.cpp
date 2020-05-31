@@ -12,9 +12,10 @@
  * @param a_motion_p Pointer to the data to be analyzed
  */
 CSpeedAnalysis::CSpeedAnalysis(CMotion* a_motion_p)
-	:CAnalysisAbs(a_motion_p)
+	:CAnalysisAbs(a_motion_p), m_forwardLeft(0), m_forwardRight(0), m_backLeft(0), m_backRight(0)
 {
 	m_markerCenters.resize(m_nFrames);
+	m_forwardVectors.resize(m_nFrames);
 } // CSpeedAnalysis::CSpeedAnalysis
 
 
@@ -24,7 +25,6 @@ CSpeedAnalysis::CSpeedAnalysis(CMotion* a_motion_p)
  */
 CSpeedAnalysis::~CSpeedAnalysis()
 {
-
 } // CSpeedAnalysis::~CSpeedAnalysis
 
 
@@ -56,11 +56,11 @@ void CSpeedAnalysis::plot(QwtPlot* a_resultsGraph_p)
  */
 void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 {
-	a_resultsTable_p->setRowCount(m_markerCenters.size());
-	a_resultsTable_p->setColumnCount(1);
+	a_resultsTable_p->setColumnCount(2);
+	a_resultsTable_p->setRowCount(m_nFrames);
 
 	QStringList headers;
-	headers << QString("Centers");
+	headers << QString("Centers") << QString("Fwd Vec");
 	a_resultsTable_p->setHorizontalHeaderLabels(headers);
 	QTableWidgetItem* item_p;
 
@@ -72,11 +72,21 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 	for (int iRow = 0; iRow < m_markerCenters.size(); iRow++) {
 		cellText.clear();
 		cellStreamer << m_markerCenters[iRow].x() << " "
-					 << m_markerCenters[iRow].y() << " "
-					 << m_markerCenters[iRow].z();
+		             << m_markerCenters[iRow].y() << " "
+		             << m_markerCenters[iRow].z();
 		item_p = new QTableWidgetItem(cellText);
 		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
 		a_resultsTable_p->setItem(iRow, 0, item_p);
+	}// for
+
+	for (int iRow = 0; iRow < m_forwardVectors.size(); iRow++) {
+		cellText.clear();
+		cellStreamer << m_forwardVectors[iRow].x() << " "
+		             << m_forwardVectors[iRow].y() << " "
+		             << m_forwardVectors[iRow].z();
+		item_p = new QTableWidgetItem(cellText);
+		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
+		a_resultsTable_p->setItem(iRow, 1, item_p);
 	}// for
 } // CSpeedAnalysis::populate
 
@@ -92,6 +102,7 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 void CSpeedAnalysis::analyze()
 {
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
+	computeForwardVector();
 } // CSpeedAnalysis::analyze
 
 
@@ -158,3 +169,17 @@ void CSpeedAnalysis::computeMarkerCenters(EMarkerOption a_markerOption)
 	}// switch
 
 } // CSpeedAnalysis::computeMarkerCenters
+
+
+/**
+ * @brief This function computes the forward vector.
+ * 
+ * The forward vector is calculated by using the markers designated by the user.
+ * It is the vector between the middle point of the front and back markers.
+ */
+void CSpeedAnalysis::computeForwardVector()
+{
+	for (int iFrame = 0; iFrame < m_nFrames; iFrame++)
+		m_forwardVectors[iFrame] = ((m_frames_r[iFrame].m_markerData[m_forwardLeft] + m_frames_r[iFrame].m_markerData[m_forwardRight]) / 2) -
+								   ((m_frames_r[iFrame].m_markerData[m_backLeft] + m_frames_r[iFrame].m_markerData[m_backRight]) / 2);
+} // CSpeedAnalysis::computeForwardVector
