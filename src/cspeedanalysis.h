@@ -47,7 +47,7 @@ protected:
 	QVector<QVector3D> m_crossProducts;
 
 	void computeMarkerCenters(EMarkerOption);
-	void computeForwardVector();
+	void computeForwardVectors();
 	void computeCrossProducts(int = 1);
 }; // CSpeedAnalysis
 

@@ -110,7 +110,7 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 void CSpeedAnalysis::analyze()
 {
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
-	computeForwardVector();
+	computeForwardVectors();
 	computeCrossProducts(10);
 } // CSpeedAnalysis::analyze
 
@@ -186,7 +186,7 @@ void CSpeedAnalysis::computeMarkerCenters(EMarkerOption a_markerOption)
  * The forward vector is calculated by using the markers designated by the user.
  * It is the vector between the middle point of the front and back markers.
  */
-void CSpeedAnalysis::computeForwardVector()
+void CSpeedAnalysis::computeForwardVectors()
 {
 	for (int iFrame = 0; iFrame < m_nFrames; iFrame++)
 		m_forwardVectors[iFrame] = ((m_frames_r[iFrame].m_markerData[m_forwardLeft] + m_frames_r[iFrame].m_markerData[m_forwardRight]) / 2) -
