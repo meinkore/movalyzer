@@ -76,4 +76,5 @@ void CStepAnalysis::analyze()
 	m_backRight = 5;
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
 	computeForwardVector();
+	computeCrossProducts(10);
 } // CStepAnalysis::analyze

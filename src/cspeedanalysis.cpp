@@ -16,6 +16,7 @@ CSpeedAnalysis::CSpeedAnalysis(CMotion* a_motion_p)
 {
 	m_markerCenters.resize(m_nFrames);
 	m_forwardVectors.resize(m_nFrames);
+	m_crossProducts.resize(m_nFrames);
 } // CSpeedAnalysis::CSpeedAnalysis
 
 
@@ -56,11 +57,11 @@ void CSpeedAnalysis::plot(QwtPlot* a_resultsGraph_p)
  */
 void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 {
-	a_resultsTable_p->setColumnCount(2);
+	a_resultsTable_p->setColumnCount(3);
 	a_resultsTable_p->setRowCount(m_nFrames);
 
 	QStringList headers;
-	headers << QString("Centers") << QString("Fwd Vec");
+	headers << QString("Centers") << QString("Fwd Vec") << QString("Magnitude");
 	a_resultsTable_p->setHorizontalHeaderLabels(headers);
 	QTableWidgetItem* item_p;
 
@@ -88,6 +89,13 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
 		a_resultsTable_p->setItem(iRow, 1, item_p);
 	}// for
+
+	for (int iRow = 0; iRow < m_crossProducts.size(); iRow++) {
+		item_p = new QTableWidgetItem(QString::number(m_crossProducts[iRow].length(), 'f', 4));
+		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
+		a_resultsTable_p->setItem(iRow, 2, item_p);
+	}// for
+
 } // CSpeedAnalysis::populate
 
 
@@ -103,6 +111,7 @@ void CSpeedAnalysis::analyze()
 {
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
 	computeForwardVector();
+	computeCrossProducts(10);
 } // CSpeedAnalysis::analyze
 
 
@@ -183,3 +192,29 @@ void CSpeedAnalysis::computeForwardVector()
 		m_forwardVectors[iFrame] = ((m_frames_r[iFrame].m_markerData[m_forwardLeft] + m_frames_r[iFrame].m_markerData[m_forwardRight]) / 2) -
 								   ((m_frames_r[iFrame].m_markerData[m_backLeft] + m_frames_r[iFrame].m_markerData[m_backRight]) / 2);
 } // CSpeedAnalysis::computeForwardVector
+
+
+/**
+ * @brief This function computes the cross product between the forward vectors and the
+ * difference vector of marker centers between the 'range' number of consecutive frames.
+ * 
+ * The idea is to check the magnitude of the cross product to decide if the motion was
+ * parallel with the forward direction. The cross products of 2 vectors that are parallel
+ * is 0. The magnitude of the cross product is directly proportional with the angle
+ * between the 2 vectors thus an easy way to check how parallel they are.
+ * 
+ * @param a_range Number of frames to skip
+ */
+void CSpeedAnalysis::computeCrossProducts(int a_range)
+{
+	int iFrame = 0;
+	int rangeEnd = iFrame + a_range;
+
+	while (rangeEnd < m_nFrames) {
+		qDebug() << rangeEnd;
+
+		m_crossProducts[rangeEnd] = QVector3D::crossProduct(m_forwardVectors[rangeEnd], (m_markerCenters[rangeEnd] - m_markerCenters[iFrame]));
+		iFrame += a_range;
+		rangeEnd = iFrame + a_range;
+	}// while
+} // CSpeedAnalysis::computeCrossProducts
