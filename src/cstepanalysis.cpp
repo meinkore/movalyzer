@@ -68,7 +68,7 @@ void CStepAnalysis::populate(QTableWidget* a_resultsTable_p)
  * 2- The data is scanned for any forward movement relative to the forward and backward markers provided by the user,
  * 3- Movement is averaged over certain frames and checked for a certain threshold.
  */
-void CStepAnalysis::analyze()
+bool CStepAnalysis::analyze()
 {
 	m_forwardLeft = 2;
 	m_forwardRight = 3;
@@ -77,4 +77,6 @@ void CStepAnalysis::analyze()
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
 	computeForwardVectors();
 	computeCrossProducts(10);
+
+	return true;
 } // CStepAnalysis::analyze

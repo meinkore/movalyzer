@@ -107,11 +107,13 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
  * 2- The data is scanned for any forward movement relative to the forward and backward markers provided by the user,
  * 3- Movement is averaged over certain frames and checked for a certain threshold.
  */
-void CSpeedAnalysis::analyze()
+bool CSpeedAnalysis::analyze()
 {
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
 	computeForwardVectors();
 	computeCrossProducts(10);
+
+	return true;
 } // CSpeedAnalysis::analyze
 
 

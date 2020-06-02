@@ -26,7 +26,7 @@ public:
 	virtual void saveResults(QString);
 	virtual void plot(QwtPlot*);
 	virtual void populate(QTableWidget*);
-	virtual void analyze();
+	virtual bool analyze();
 
 private:
 

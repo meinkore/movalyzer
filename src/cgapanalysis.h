@@ -29,7 +29,7 @@ class CGapAnalysis
 public:
 	CGapAnalysis(CMotion*);
 	virtual ~CGapAnalysis();
-	virtual void analyze();
+	virtual bool analyze();
 	virtual void populate(QTableWidget*);
 	virtual void plot(QwtPlot*);
 	virtual void saveResults(QString);

@@ -33,7 +33,7 @@ public:
 	virtual void saveResults(QString);
 	virtual void plot(QwtPlot*);
 	virtual void populate(QTableWidget*);
-	virtual void analyze();
+	virtual bool analyze();
 
 protected:
 	// These 4 member varialbles are 4 corner indexes for the markers vector.

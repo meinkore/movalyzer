@@ -251,17 +251,17 @@ void CMainWindow::onActOpenVideoTriggered()
 	if (!fileName.isEmpty()) {
 		m_videoPath = QFileInfo(fileName).absolutePath();
 
-        if (!m_video_p->loadVideo(fileName)) { // If the video cannot be loaded,
+		if (!m_video_p->loadVideo(fileName)) { // If the video cannot be loaded,
 			// Hide the video marker and reset it.
 			m_videoMarker_p->hide();
 			m_videoMarker_p->setXValue(0);
 
 			// Display a message box about the failure.
 			QMessageBox msgBox;
-            msgBox.setText("The selected video could not be opened!");
-            msgBox.exec();
-        }// if
-        else { // If the video is loaded,
+			msgBox.setText("The selected video could not be opened!");
+			msgBox.exec();
+		}// if
+		else { // If the video is loaded,
 			setVideoState(EVideoState::STOPPED);
 
 			// Show the video marker and reset it.
@@ -282,10 +282,12 @@ void CMainWindow::onActGapAnalysisTriggered()
 		removeAnalysis();
 
 	m_analysis_p = new CGapAnalysis(m_motion_p);
-	m_analysis_p->analyze();
-	m_analysis_p->populate(m_uiTblResults_p);
-	m_analysis_p->plot(m_uiPltResults_p);
-	attachMarkers();
+
+	if (m_analysis_p->analyze()) {
+		m_analysis_p->populate(m_uiTblResults_p);
+		m_analysis_p->plot(m_uiPltResults_p);
+		attachMarkers();
+	}// if
 } // CMainWindow::onActGapAnalysisTriggered
 
 
@@ -299,10 +301,12 @@ void CMainWindow::onActStepAnalysisTriggered()
 		removeAnalysis();
 
 	m_analysis_p = new CStepAnalysis(m_motion_p);
-	m_analysis_p->analyze();
-	m_analysis_p->populate(m_uiTblResults_p);
-	m_analysis_p->plot(m_uiPltResults_p);
-	attachMarkers();
+
+	if (m_analysis_p->analyze()) {
+		m_analysis_p->populate(m_uiTblResults_p);
+		m_analysis_p->plot(m_uiPltResults_p);
+		attachMarkers();
+	}// if
 } // CMainWindow::onActStepAnalysisTriggered
 
 

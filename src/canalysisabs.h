@@ -18,7 +18,7 @@ class CAnalysisAbs
 public:
     CAnalysisAbs(CMotion*);
     virtual ~CAnalysisAbs();
-	virtual void analyze() = 0;
+	virtual bool analyze() = 0;
 	virtual void populate(QTableWidget*) = 0;
 	virtual void plot(QwtPlot*) = 0;
 	virtual void saveResults(QString) = 0;

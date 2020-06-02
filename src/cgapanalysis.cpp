@@ -41,19 +41,27 @@ CGapAnalysis::~CGapAnalysis()
  * Points are stored as vectors and vector arithmetic is applied when finding the distance.
  * 
  */
-void CGapAnalysis::analyze()
+bool CGapAnalysis::analyze()
 {
 	CMarkerSelectDialog markerSelect(this);
 	markerSelect.show();
-	markerSelect.exec();
 
-	if (m_marker1 >= 0 && m_marker1 >= 0)
-		for (int i = 0; i < m_nFrames; i++) {
-			m_results[i].iFrame = i;
-			m_results[i].gap = m_frames_r[i].m_markerData[m_marker1].distanceToPoint(m_frames_r[i].m_markerData[m_marker2]);
+	if (markerSelect.exec() == QDialog::Accepted) {
+		if (m_marker1 >= 0 && m_marker1 >= 0) {
+			for (int i = 0; i < m_nFrames; i++) {
+				m_results[i].iFrame = i;
+				m_results[i].gap = m_frames_r[i].m_markerData[m_marker1].distanceToPoint(m_frames_r[i].m_markerData[m_marker2]);
 
-			qDebug() << m_results[i].iFrame << m_results[i].gap;
-		}// for
+				qDebug() << m_results[i].iFrame << m_results[i].gap;
+			}// for
+
+			return true;
+		}// if
+		else
+			return false;
+	}// if
+	else
+		return false;
 } // CGapAnalysis::analyze
 
 
