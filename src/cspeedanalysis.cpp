@@ -109,9 +109,11 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
  */
 bool CSpeedAnalysis::analyze()
 {
+	m_frameSkip = 10;
+
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
 	computeForwardVectors();
-	computeCrossProducts(10);
+	computeCrossProducts();
 
 	return true;
 } // CSpeedAnalysis::analyze
@@ -207,16 +209,16 @@ void CSpeedAnalysis::computeForwardVectors()
  * 
  * @param a_range Number of frames to skip
  */
-void CSpeedAnalysis::computeCrossProducts(int a_range)
+void CSpeedAnalysis::computeCrossProducts()
 {
 	int iFrame = 0;
-	int rangeEnd = iFrame + a_range;
+	int rangeEnd = iFrame + m_frameSkip;
 
 	while (rangeEnd < m_nFrames) {
 		qDebug() << rangeEnd;
 
 		m_crossProducts[rangeEnd] = QVector3D::crossProduct(m_forwardVectors[rangeEnd], (m_markerCenters[rangeEnd] - m_markerCenters[iFrame]));
-		iFrame += a_range;
-		rangeEnd = iFrame + a_range;
+		iFrame += m_frameSkip;
+		rangeEnd = iFrame + m_frameSkip;
 	}// while
 } // CSpeedAnalysis::computeCrossProducts

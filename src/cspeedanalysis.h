@@ -42,13 +42,14 @@ protected:
 	unsigned int m_forwardRight;
 	unsigned int m_backLeft;
 	unsigned int m_backRight;
+	int m_frameSkip;
 	QVector<QVector3D> m_markerCenters;
 	QVector<QVector3D> m_forwardVectors;
 	QVector<QVector3D> m_crossProducts;
 
 	void computeMarkerCenters(EMarkerOption);
 	void computeForwardVectors();
-	void computeCrossProducts(int = 1);
+	void computeCrossProducts();
 }; // CSpeedAnalysis
 
 #endif // CSPEEDANALYSIS_H
