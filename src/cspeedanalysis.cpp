@@ -57,11 +57,11 @@ void CSpeedAnalysis::plot(QwtPlot* a_resultsGraph_p)
  */
 void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 {
-	a_resultsTable_p->setColumnCount(3);
+	a_resultsTable_p->setColumnCount(4);
 	a_resultsTable_p->setRowCount(m_nFrames);
 
 	QStringList headers;
-	headers << QString("Centers") << QString("Fwd Vec") << QString("Magnitude");
+	headers << QString("Centers") << QString("Fwd Vec") << QString("Magnitude") << QString("Distance");
 	a_resultsTable_p->setHorizontalHeaderLabels(headers);
 	QTableWidgetItem* item_p;
 
@@ -96,6 +96,11 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 		a_resultsTable_p->setItem(iRow, 2, item_p);
 	}// for
 
+	for (int i = 0; i < m_distances.size(); i++) {
+		item_p = new QTableWidgetItem(QString::number(m_distances[i].second, 'f', 4));
+		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
+		a_resultsTable_p->setItem(m_distances[i].first, 3, item_p);
+	}// for
 } // CSpeedAnalysis::populate
 
 
@@ -194,7 +199,7 @@ void CSpeedAnalysis::computeForwardVectors()
 {
 	for (int iFrame = 0; iFrame < m_nFrames; iFrame++)
 		m_forwardVectors[iFrame] = ((m_frames_r[iFrame].m_markerData[m_forwardLeft] + m_frames_r[iFrame].m_markerData[m_forwardRight]) / 2) -
-								   ((m_frames_r[iFrame].m_markerData[m_backLeft] + m_frames_r[iFrame].m_markerData[m_backRight]) / 2);
+		                           ((m_frames_r[iFrame].m_markerData[m_backLeft] + m_frames_r[iFrame].m_markerData[m_backRight]) / 2);
 } // CSpeedAnalysis::computeForwardVector
 
 
@@ -206,6 +211,8 @@ void CSpeedAnalysis::computeForwardVectors()
  * parallel with the forward direction. The cross products of 2 vectors that are parallel
  * is 0. The magnitude of the cross product is directly proportional with the angle
  * between the 2 vectors thus an easy way to check how parallel they are.
+ * 
+ * The number of frames averaged is determined by the m_frameSkip member variable.
  */
 void CSpeedAnalysis::computeCrossProducts()
 {
@@ -220,3 +227,30 @@ void CSpeedAnalysis::computeCrossProducts()
 		rangeEnd = iFrame + m_frameSkip;
 	}// while
 } // CSpeedAnalysis::computeCrossProducts
+
+
+/**
+ * @brief This function computes the forward movement by checking the direction of
+ * movement using the magnitude of the cross products vector.
+ * 
+ * The number of frames averaged is determined by the m_frameSkip member variable.
+ */
+void CSpeedAnalysis::computeForwardMovement()
+{
+	int iFrame = 0;
+	int rangeEnd = iFrame + m_frameSkip;
+	int nMatches = 0;
+	m_distances.resize((int) (m_nFrames / m_frameSkip));
+
+	while (rangeEnd < m_nFrames) {
+		if (!m_markerCenters[rangeEnd].isNull() && !m_markerCenters[iFrame].isNull())
+			if (m_crossProducts[rangeEnd].length() <= m_threshold) {
+				m_distances[nMatches].first = rangeEnd;
+				m_distances[nMatches].second = (m_markerCenters[rangeEnd] - m_markerCenters[iFrame]).length();
+				nMatches++;
+			}// if
+
+		iFrame += m_frameSkip;
+		rangeEnd = iFrame + m_frameSkip;
+	}// while
+} // CSpeedAnalysis::computeForwardMovement

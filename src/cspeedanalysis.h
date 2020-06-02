@@ -42,14 +42,17 @@ protected:
 	unsigned int m_forwardRight;
 	unsigned int m_backLeft;
 	unsigned int m_backRight;
-	int m_frameSkip;
+	int m_frameSkip; // Number of frames to average.
+	double m_threshold; // Threshold magnitude value to determine the parallelism of the vectors.
 	QVector<QVector3D> m_markerCenters;
 	QVector<QVector3D> m_forwardVectors;
 	QVector<QVector3D> m_crossProducts;
+	QVector<QPair<int, double>> m_distances;
 
 	void computeMarkerCenters(EMarkerOption);
 	void computeForwardVectors();
 	void computeCrossProducts();
+	void computeForwardMovement();
 }; // CSpeedAnalysis
 
 #endif // CSPEEDANALYSIS_H

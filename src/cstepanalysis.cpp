@@ -75,10 +75,12 @@ bool CStepAnalysis::analyze()
 	m_backLeft = 4;
 	m_backRight = 5;
 	m_frameSkip = 10;
+	m_threshold = 1;
 
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
 	computeForwardVectors();
 	computeCrossProducts();
+	computeForwardMovement();
 
 	return true;
 } // CStepAnalysis::analyze
