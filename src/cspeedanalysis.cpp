@@ -206,8 +206,6 @@ void CSpeedAnalysis::computeForwardVectors()
  * parallel with the forward direction. The cross products of 2 vectors that are parallel
  * is 0. The magnitude of the cross product is directly proportional with the angle
  * between the 2 vectors thus an easy way to check how parallel they are.
- * 
- * @param a_range Number of frames to skip
  */
 void CSpeedAnalysis::computeCrossProducts()
 {
