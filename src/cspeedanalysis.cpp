@@ -253,4 +253,7 @@ void CSpeedAnalysis::computeForwardMovement()
 		iFrame += m_frameSkip;
 		rangeEnd = iFrame + m_frameSkip;
 	}// while
+
+	m_distances.resize(nMatches); // Remove the empty values not used at the end of the vector.
+	m_distances.squeeze(); // Reduce memory allocation.
 } // CSpeedAnalysis::computeForwardMovement
