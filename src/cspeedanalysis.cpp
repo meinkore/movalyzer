@@ -12,7 +12,7 @@
  * @param a_motion_p Pointer to the data to be analyzed
  */
 CSpeedAnalysis::CSpeedAnalysis(CMotion* a_motion_p)
-	:CAnalysisAbs(a_motion_p), m_forwardLeft(0), m_forwardRight(0), m_backLeft(0), m_backRight(0)
+	:CAnalysisAbs(a_motion_p), m_forwardLeft(0), m_forwardRight(0), m_backLeft(0), m_backRight(0), m_frameSkip(10), m_threshold(1)
 {
 	m_markerCenters.resize(m_nFrames);
 	m_forwardVectors.resize(m_nFrames);
@@ -120,8 +120,6 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
  */
 bool CSpeedAnalysis::analyze()
 {
-	m_frameSkip = 10;
-
 	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
 	computeForwardVectors();
 	computeCrossProducts();
