@@ -57,11 +57,11 @@ void CSpeedAnalysis::plot(QwtPlot* a_resultsGraph_p)
  */
 void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 {
-	a_resultsTable_p->setColumnCount(4);
+	a_resultsTable_p->setColumnCount(5);
 	a_resultsTable_p->setRowCount(m_nFrames);
 
 	QStringList headers;
-	headers << QString("Centers") << QString("Fwd Vec") << QString("Magnitude") << QString("Distance");
+	headers << QString("Centers") << QString("Fwd Vec") << QString("Magnitude") << QString("Distance") << QString("Speed");
 	a_resultsTable_p->setHorizontalHeaderLabels(headers);
 	QTableWidgetItem* item_p;
 
@@ -100,6 +100,12 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
 		item_p = new QTableWidgetItem(QString::number(m_distances[i].second, 'f', 4));
 		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
 		a_resultsTable_p->setItem(m_distances[i].first, 3, item_p);
+	}// for
+
+	for (int i = 0; i < m_speeds.size(); i++) {
+		item_p = new QTableWidgetItem(QString::number(m_speeds[i].second, 'f', 4));
+		item_p->setFlags(item_p->flags() & ~Qt::ItemIsEditable);
+		a_resultsTable_p->setItem(m_speeds[i].first, 4, item_p);
 	}// for
 } // CSpeedAnalysis::populate
 
@@ -257,3 +263,24 @@ void CSpeedAnalysis::computeForwardMovement()
 	m_distances.resize(nMatches); // Remove the empty values not used at the end of the vector.
 	m_distances.squeeze(); // Reduce memory allocation.
 } // CSpeedAnalysis::computeForwardMovement
+
+
+/**
+ * @brief Computes the forward speeds by using the forward movement data.
+ * 
+ * m_frameSkip member variable is used to calculate the speed.
+ */
+void CSpeedAnalysis::computeForwardSpeed()
+{
+	double timeElapsed = (double) m_frameSkip / m_fps; // time elapsed = number of frames scanned / frames per second
+	m_speeds.resize(m_distances.size());
+
+	qDebug() << "Time elapsed:" << timeElapsed;
+
+	for (int i = 0; i < m_speeds.size(); i++) {
+		m_speeds[i].first = m_distances[i].first;
+		m_speeds[i].second = m_distances[i].second / timeElapsed;
+
+		qDebug() << "Speed at frame #" << m_speeds[i].first << "is:" << m_speeds[i].second;
+	}// for
+} // CSpeedAnalysis::computeForwardSpeeds

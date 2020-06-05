@@ -48,11 +48,13 @@ protected:
 	QVector<QVector3D> m_forwardVectors;
 	QVector<QVector3D> m_crossProducts;
 	QVector<QPair<int, double>> m_distances;
+	QVector<QPair<int, double>> m_speeds;
 
 	void computeMarkerCenters(EMarkerOption);
 	void computeForwardVectors();
 	void computeCrossProducts();
 	void computeForwardMovement();
+	void computeForwardSpeed();
 }; // CSpeedAnalysis
 
 #endif // CSPEEDANALYSIS_H

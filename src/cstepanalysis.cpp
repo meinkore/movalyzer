@@ -81,6 +81,7 @@ bool CStepAnalysis::analyze()
 	computeForwardVectors();
 	computeCrossProducts();
 	computeForwardMovement();
+	computeForwardSpeed();
 
 	return true;
 } // CStepAnalysis::analyze
