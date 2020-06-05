@@ -226,8 +226,6 @@ void CSpeedAnalysis::computeCrossProducts()
 	int rangeEnd = iFrame + m_frameSkip;
 
 	while (rangeEnd < m_nFrames) {
-		qDebug() << rangeEnd;
-
 		m_crossProducts[rangeEnd] = QVector3D::crossProduct(m_forwardVectors[rangeEnd], (m_markerCenters[rangeEnd] - m_markerCenters[iFrame]));
 		iFrame += m_frameSkip;
 		rangeEnd = iFrame + m_frameSkip;
