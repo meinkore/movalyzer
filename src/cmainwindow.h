@@ -11,6 +11,7 @@
 #include "ui_cmainwindow.h"
 #include "cmotion.h"
 #include "cgapanalysis.h"
+#include "cspeedanalysis.h"
 #include "cstepanalysis.h"
 #include "cvideoprocessor.h"
 
@@ -61,6 +62,7 @@ private slots:
 	void onActQuitTriggered();
 	void onActOpenVideoTriggered();
 	void onActGapAnalysisTriggered();
+	void onActSpeedAnalysisTriggered();
 	void onActStepAnalysisTriggered();
 	void onActAboutTriggered();
 	void closeEvent(QCloseEvent*) override;

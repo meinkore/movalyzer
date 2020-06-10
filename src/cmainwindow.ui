@@ -207,6 +207,7 @@
      <string>Analyze</string>
     </property>
     <addaction name="m_uiActGapAnalysis_p"/>
+    <addaction name="m_uiActSpeedAnalysis_p"/>
     <addaction name="m_uiActStepAnalysis_p"/>
    </widget>
    <widget class="QMenu" name="m_uiMnuHelp_p">
@@ -268,6 +269,11 @@
   <action name="m_uiActStepAnalysis_p">
    <property name="text">
     <string>Step Analysis</string>
+   </property>
+  </action>
+  <action name="m_uiActSpeedAnalysis_p">
+   <property name="text">
+    <string>Speed Analysis</string>
    </property>
   </action>
  </widget>

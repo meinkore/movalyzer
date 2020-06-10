@@ -118,6 +118,7 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 
 	// Analysis menu.
 	connect(m_uiActGapAnalysis_p, &QAction::triggered, this, &CMainWindow::onActGapAnalysisTriggered);
+	connect(m_uiActSpeedAnalysis_p, &QAction::triggered, this, &CMainWindow::onActSpeedAnalysisTriggered);
 	connect(m_uiActStepAnalysis_p, &QAction::triggered, this, &CMainWindow::onActStepAnalysisTriggered);
 
 	// Help menu.
@@ -289,6 +290,24 @@ void CMainWindow::onActGapAnalysisTriggered()
 		attachMarkers();
 	}// if
 } // CMainWindow::onActGapAnalysisTriggered
+
+
+/**
+ * @brief Analyze->Speed Analysis menu item.
+ * 
+ */
+void CMainWindow::onActSpeedAnalysisTriggered()
+{
+	if (m_analysis_p)
+		removeAnalysis();
+
+	m_analysis_p = new CSpeedAnalysis(m_motion_p);
+
+	if (m_analysis_p->analyze()) {
+		m_analysis_p->populate(m_uiTblResults_p);
+		m_analysis_p->plot(m_uiPltResults_p);
+	}// if
+} // CMainWindow::onActSpeedAnalysisTriggered
 
 
 /**
