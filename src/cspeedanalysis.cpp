@@ -4,7 +4,12 @@
 #include <QFile>
 #include <QTextStream>
 
+#include <qwt_plot.h>
+#include <qwt_plot_curve.h>
+#include <qwt_legend.h>
+
 #include "cspeedanalysis.h"
+
 
 /**
  * @brief Default construtor.
@@ -35,7 +40,38 @@ CSpeedAnalysis::~CSpeedAnalysis()
  */
 void CSpeedAnalysis::saveResults(QString a_fileName)
 {
+	QFile outFile(a_fileName);
 
+	if (outFile.open(QFile::WriteOnly | QFile::Truncate)) {
+		QTextStream outStream(&outFile);
+
+		// Write header information.
+		outStream << "Frame#" << "," << "Center" << "," << "Forward Vector" << ","
+		          << "Magnitude" << "," << "Distance" << "," << "Speed" << endl;
+
+		int j = 0; // This is to index the distance and speed vectors as they don't include all the frames.
+
+		// Stream out analysis data.
+		for (int i = 0; i < m_nFrames; i++) {
+			outStream << (i + 1) << ",";
+			outStream << m_markerCenters[i].x() << ";" << m_markerCenters[i].y() << ";" << m_markerCenters[i].z() << ",";
+			outStream << m_forwardVectors[i].x() << ";" << m_forwardVectors[i].y() << ";" << m_forwardVectors[i].z() << ",";
+			outStream << m_crossProducts[i].length() << ",";
+
+			if (j != m_distances.size() && m_distances[j].first == i) { // If there is an entry for the current frame,
+				outStream << m_distances[j].second << "," << m_speeds[j].second; // Then save it.
+				j++;
+			}// if
+			else
+				outStream << ","; // Otherwise save empty columns.
+
+			outStream << endl;
+		}// for
+
+		outFile.close();
+	}// if
+	else
+		qDebug() << "File cannot be opened:" << a_fileName;
 } // CSpeedAnalysis::saveResults
 
 
@@ -46,7 +82,29 @@ void CSpeedAnalysis::saveResults(QString a_fileName)
  */
 void CSpeedAnalysis::plot(QwtPlot* a_resultsGraph_p)
 {
+	a_resultsGraph_p->setTitle(QString::fromUtf8("Movement, Speed Analysis"));
+	a_resultsGraph_p->detachItems();
 
+	a_resultsGraph_p->setAxisTitle(QwtPlot::xBottom, QString::fromUtf8("Frame #"));
+	a_resultsGraph_p->setAxisScale(QwtPlot::xBottom, 0.0, m_nFrames);
+	a_resultsGraph_p->setAxisTitle(QwtPlot::yLeft, QString::fromUtf8("Value"));
+
+	QwtPlotCurve* distancesPlot_p = new QwtPlotCurve(QString("Distance"));
+	distancesPlot_p->setPen(QPen(Qt::red));
+	distancesPlot_p->setStyle(QwtPlotCurve::Steps);
+	distancesPlot_p->setSamples(getResultsVector(m_distances));
+	distancesPlot_p->attach(a_resultsGraph_p);
+
+	QwtPlotCurve* speedsPlot_p = new QwtPlotCurve(QString("Speed"));
+	speedsPlot_p->setPen(QPen(Qt::green));
+	speedsPlot_p->setStyle(QwtPlotCurve::Steps);
+	speedsPlot_p->setSamples(getResultsVector(m_speeds));
+	speedsPlot_p->attach(a_resultsGraph_p);
+
+	QwtLegend* legend_p = new QwtLegend();
+	a_resultsGraph_p->insertLegend(legend_p, QwtPlot::RightLegend);
+
+	a_resultsGraph_p->replot();
 } // CSpeedAnalysis::plot
 
 
@@ -280,3 +338,22 @@ void CSpeedAnalysis::computeForwardSpeed()
 		qDebug() << "Speed at frame #" << m_speeds[i].first << "is:" << m_speeds[i].second;
 	}// for
 } // CSpeedAnalysis::computeForwardSpeeds
+
+
+/**
+ * @brief Converts the data from QPair vector to QPointF vector required by the QwtPlot.
+ * 
+ * @param a_results Input data in QPair vector form
+ * @return const QVector< QPointF > Returns a QPointF vector
+ */
+const QVector<QPointF> CSpeedAnalysis::getResultsVector(QVector<QPair<int, double>> a_results)
+{
+	QVector<QPointF> results(a_results.size());
+
+	for (int i = 0; i < a_results.size(); i++) {
+		results[i].rx() = a_results[i].first;
+		results[i].ry() = a_results[i].second;
+	}// for
+
+	return results;
+} // CSpeedAnalysis::getResultsVector

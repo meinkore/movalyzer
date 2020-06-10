@@ -55,6 +55,7 @@ protected:
 	void computeCrossProducts();
 	void computeForwardMovement();
 	void computeForwardSpeed();
+	const QVector<QPointF> getResultsVector(QVector<QPair<int, double>>);
 }; // CSpeedAnalysis
 
 #endif // CSPEEDANALYSIS_H

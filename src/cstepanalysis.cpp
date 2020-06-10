@@ -34,7 +34,7 @@ CStepAnalysis::~CStepAnalysis()
  */
 void CStepAnalysis::saveResults(QString a_fileName)
 {
-
+	CSpeedAnalysis::saveResults(a_fileName);
 } // CStepAnalysis::saveResults
 
 
@@ -45,7 +45,7 @@ void CStepAnalysis::saveResults(QString a_fileName)
  */
 void CStepAnalysis::plot(QwtPlot* a_resultsGraph_p)
 {
-
+	CSpeedAnalysis::plot(a_resultsGraph_p);
 } // CStepAnalysis::plot
 
 
