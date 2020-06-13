@@ -70,8 +70,8 @@ void CStepAnalysis::populate(QTableWidget* a_resultsTable_p)
  */
 bool CStepAnalysis::analyze()
 {
-	m_forwardLeft = 2;
-	m_forwardRight = 3;
+	m_frontLeft = 2;
+	m_frontRight = 3;
 	m_backLeft = 4;
 	m_backRight = 5;
 	m_frameSkip = 10;

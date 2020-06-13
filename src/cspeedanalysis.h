@@ -34,12 +34,16 @@ public:
 	virtual void plot(QwtPlot*);
 	virtual void populate(QTableWidget*);
 	virtual bool analyze();
+	QVector<QString> getMarkerNames();
+	void setMarkers(unsigned int, unsigned int, unsigned int, unsigned int);
+	void setFrameSkip(int);
+	void setThreshold(double);
 
 protected:
 	// These 4 member varialbles are 4 corner indexes for the markers vector.
 	// They specify the direction by marking the corners of the mouse.
-	unsigned int m_forwardLeft;
-	unsigned int m_forwardRight;
+	unsigned int m_frontLeft;
+	unsigned int m_frontRight;
 	unsigned int m_backLeft;
 	unsigned int m_backRight;
 	int m_frameSkip; // Number of frames to average.

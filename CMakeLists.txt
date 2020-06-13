@@ -25,18 +25,21 @@ set(movalyzer_SRCS
   src/cspeedanalysis.cpp
   src/cstepanalysis.cpp
   src/cmarkerselectdialog.cpp
+  src/cspeedanalysisconfig.cpp
   src/cvideoprocessor.cpp
 )
 
 set(movalyzer_MOC_HDRS
   src/cmainwindow.h
   src/cmarkerselectdialog.h
+  src/cspeedanalysisconfig.h
   src/cvideoprocessor.h
 )
 
 set(movalyzer_UI_FILES
   src/cmainwindow.ui
   src/cmarkerselectdialog.ui
+  src/cspeedanalysisconfig.ui
 )
 
 set(movalyzer_RES_FILES

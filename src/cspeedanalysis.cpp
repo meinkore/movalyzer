@@ -9,6 +9,7 @@
 #include <qwt_legend.h>
 
 #include "cspeedanalysis.h"
+#include "cspeedanalysisconfig.h"
 
 
 /**
@@ -17,7 +18,7 @@
  * @param a_motion_p Pointer to the data to be analyzed
  */
 CSpeedAnalysis::CSpeedAnalysis(CMotion* a_motion_p)
-	:CAnalysisAbs(a_motion_p), m_forwardLeft(0), m_forwardRight(0), m_backLeft(0), m_backRight(0), m_frameSkip(10), m_threshold(1)
+	:CAnalysisAbs(a_motion_p), m_frontLeft(0), m_frontRight(0), m_backLeft(0), m_backRight(0), m_frameSkip(10), m_threshold(1)
 {
 	m_markerCenters.resize(m_nFrames);
 	m_forwardVectors.resize(m_nFrames);
@@ -178,11 +179,19 @@ void CSpeedAnalysis::populate(QTableWidget* a_resultsTable_p)
  */
 bool CSpeedAnalysis::analyze()
 {
-	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
-	computeForwardVectors();
-	computeCrossProducts();
-
-	return true;
+	CSpeedAnalysisConfig speedConfig(this);
+	speedConfig.show();
+	
+	if (speedConfig.exec() == QDialog::Accepted) {
+		computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
+		computeForwardVectors();
+		computeCrossProducts();
+		computeForwardMovement();
+		computeForwardSpeed();
+		return true;
+	}// if
+	else
+		return false;
 } // CSpeedAnalysis::analyze
 
 
@@ -260,7 +269,7 @@ void CSpeedAnalysis::computeMarkerCenters(EMarkerOption a_markerOption)
 void CSpeedAnalysis::computeForwardVectors()
 {
 	for (int iFrame = 0; iFrame < m_nFrames; iFrame++)
-		m_forwardVectors[iFrame] = ((m_frames_r[iFrame].m_markerData[m_forwardLeft] + m_frames_r[iFrame].m_markerData[m_forwardRight]) / 2) -
+		m_forwardVectors[iFrame] = ((m_frames_r[iFrame].m_markerData[m_frontLeft] + m_frames_r[iFrame].m_markerData[m_frontRight]) / 2) -
 		                           ((m_frames_r[iFrame].m_markerData[m_backLeft] + m_frames_r[iFrame].m_markerData[m_backRight]) / 2);
 } // CSpeedAnalysis::computeForwardVector
 
@@ -338,6 +347,56 @@ void CSpeedAnalysis::computeForwardSpeed()
 		qDebug() << "Speed at frame #" << m_speeds[i].first << "is:" << m_speeds[i].second;
 	}// for
 } // CSpeedAnalysis::computeForwardSpeeds
+
+
+/**
+ * @brief Returns the marker names as a vector.
+ * 
+ * @return QVector<QString> Vector of marker names
+ */
+QVector<QString> CSpeedAnalysis::getMarkerNames()
+{
+	return m_markerNames;
+} // CSpeedAnalysis::getMarkerNames
+
+
+/**
+ * @brief Set which markers will be used to determine forward direction.
+ * 
+ * @param a_frontLeft Marker at the front left location
+ * @param a_frontRight Marker at the front right location
+ * @param a_backLeft Marker at the back left location
+ * @param a_backRight Marker at the back right location
+ */
+void CSpeedAnalysis::setMarkers(unsigned int a_frontLeft, unsigned int a_frontRight, unsigned int a_backLeft, unsigned int a_backRight)
+{
+	m_frontLeft = a_frontLeft;
+	m_frontRight = a_frontRight;
+	m_backLeft = a_backLeft;
+	m_backRight = a_backRight;
+} // CSpeedAnalysis::setMarkers
+
+
+/**
+ * @brief Set the frame skip value.
+ * 
+ * @param a_frameSkip New value for frame skip
+ */
+void CSpeedAnalysis::setFrameSkip(int a_frameSkip)
+{
+	m_frameSkip = a_frameSkip;
+} // CSpeedAnalysis::setFrameSkip
+
+
+/**
+ * @brief Set the threshold value.
+ * 
+ * @param a_threshold New value for threshold
+ */
+void CSpeedAnalysis::setThreshold(double a_threshold)
+{
+	m_threshold = a_threshold;
+} // CSpeedAnalysis::setThreshold
 
 
 /**
