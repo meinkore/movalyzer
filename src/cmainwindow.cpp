@@ -381,7 +381,6 @@ void CMainWindow::onPlayClicked()
 } // CMainWindow::onPlayClicked
 
 
-
 /**
  * @brief Video 'Play Range' clicked.
  * 
