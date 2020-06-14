@@ -183,7 +183,7 @@ bool CSpeedAnalysis::analyze()
 	speedConfig.show();
 	
 	if (speedConfig.exec() == QDialog::Accepted) {
-		computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
+		computeMarkerCenters(m_markerOption);
 		computeForwardVectors();
 		computeCrossProducts();
 		computeForwardMovement();
@@ -397,6 +397,17 @@ void CSpeedAnalysis::setThreshold(double a_threshold)
 {
 	m_threshold = a_threshold;
 } // CSpeedAnalysis::setThreshold
+
+
+/**
+ * @brief Set the marker option value.
+ * 
+ * @param a_markerOption New value for marker option
+ */
+void CSpeedAnalysis::setMarkerOption(EMarkerOption a_markerOption)
+{
+	m_markerOption = a_markerOption;
+} // CSpeedAnalysis::setMarkerOption
 
 
 /**

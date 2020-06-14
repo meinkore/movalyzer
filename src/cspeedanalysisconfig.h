@@ -32,6 +32,7 @@ private:
 	QButtonGroup m_markerGroupFR;
 	QButtonGroup m_markerGroupBL;
 	QButtonGroup m_markerGroupBR;
+	QButtonGroup m_markerGroupMO;
 
 	void setupMarkers();
 	QVector<QString> m_markerNames;

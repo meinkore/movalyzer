@@ -51,6 +51,13 @@
      <item>
       <layout class="QVBoxLayout" name="verticalLayout_4">
        <item>
+        <widget class="QGroupBox" name="m_uiGrbMarkerOption_p">
+         <property name="title">
+          <string>Missing Markers</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QLabel" name="m_uiLblFrameSkip_p">
          <property name="text">
           <string>Number of Frames to Skip</string>

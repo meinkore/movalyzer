@@ -98,6 +98,27 @@ void CSpeedAnalysisConfig::setupMarkers()
 	groupBRVBox_p->addStretch(1);
 	m_uiGrbBackRight_p->setLayout(groupBRVBox_p);
 
+	// Setup marker option group box.
+	QVBoxLayout* groupMOVBox_p = new QVBoxLayout;
+
+	QVector<QString> markerOptions; // Keep this synced with the analysis options.
+	markerOptions.resize(3);
+	markerOptions[0] = "Discard Marker";
+	markerOptions[1] = "Discard Frame";
+	markerOptions[2] = "Do Nothing";
+
+	for (int i = 0; i < markerOptions.size(); i++) {
+		QRadioButton* rb_p = new QRadioButton(markerOptions[i]);
+		groupMOVBox_p->addWidget(rb_p);
+		m_markerGroupMO.addButton(rb_p, i);
+
+		if (i == 0)
+			rb_p->setChecked(true);
+	}// for
+
+	groupMOVBox_p->addStretch(1);
+	m_uiGrbMarkerOption_p->setLayout(groupMOVBox_p);
+
 	// Assign layouts and show.
 	setWindowTitle("Configure Speed Analysis Parameters");
 	resize(480, 320);
@@ -113,6 +134,7 @@ void CSpeedAnalysisConfig::onDialogAccepted()
 	m_analysis_p->setMarkers(m_markerGroupFL.checkedId(), m_markerGroupFR.checkedId(), m_markerGroupBL.checkedId(), m_markerGroupBR.checkedId());
 	m_analysis_p->setFrameSkip(m_uiSpnFrameSkip_p->value());
 	m_analysis_p->setThreshold(m_uiSpnThreshold_p->value());
+	m_analysis_p->setMarkerOption(static_cast<EMarkerOption>(m_markerGroupMO.checkedId()));
 
 	qDebug() << m_markerGroupFL.checkedId() << ' ' << m_markerGroupFR.checkedId() << ' ' << m_markerGroupBL.checkedId() << ' ' << m_markerGroupBR.checkedId();
 } // CSpeedAnalysisConfig::onDialogAccepted

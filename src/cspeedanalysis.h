@@ -38,6 +38,7 @@ public:
 	void setMarkers(unsigned int, unsigned int, unsigned int, unsigned int);
 	void setFrameSkip(int);
 	void setThreshold(double);
+	void setMarkerOption(EMarkerOption);
 
 protected:
 	// These 4 member varialbles are 4 corner indexes for the markers vector.
@@ -48,6 +49,7 @@ protected:
 	unsigned int m_backRight;
 	int m_frameSkip; // Number of frames to average.
 	double m_threshold; // Threshold magnitude value to determine the parallelism of the vectors.
+	EMarkerOption m_markerOption;
 	QVector<QVector3D> m_markerCenters;
 	QVector<QVector3D> m_forwardVectors;
 	QVector<QVector3D> m_crossProducts;
