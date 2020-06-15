@@ -56,7 +56,7 @@ protected:
 	QVector<QPair<int, double>> m_distances;
 	QVector<QPair<int, double>> m_speeds;
 
-	void computeMarkerCenters(EMarkerOption);
+	void computeMarkerCenters();
 	void computeForwardVectors();
 	void computeCrossProducts();
 	void computeForwardMovement();

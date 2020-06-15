@@ -18,7 +18,7 @@
  * @param a_motion_p Pointer to the data to be analyzed
  */
 CSpeedAnalysis::CSpeedAnalysis(CMotion* a_motion_p)
-	:CAnalysisAbs(a_motion_p), m_frontLeft(0), m_frontRight(0), m_backLeft(0), m_backRight(0), m_frameSkip(10), m_threshold(1)
+	:CAnalysisAbs(a_motion_p), m_frontLeft(0), m_frontRight(0), m_backLeft(0), m_backRight(0), m_frameSkip(10), m_threshold(1), m_markerOption(EMarkerOption::DISCARD_FRAME)
 {
 	m_markerCenters.resize(m_nFrames);
 	m_forwardVectors.resize(m_nFrames);
@@ -183,7 +183,7 @@ bool CSpeedAnalysis::analyze()
 	speedConfig.show();
 	
 	if (speedConfig.exec() == QDialog::Accepted) {
-		computeMarkerCenters(m_markerOption);
+		computeMarkerCenters();
 		computeForwardVectors();
 		computeCrossProducts();
 		computeForwardMovement();
@@ -203,12 +203,12 @@ bool CSpeedAnalysis::analyze()
  * 
  * @param a_markerOption Determines what to do with missing markers
  */
-void CSpeedAnalysis::computeMarkerCenters(EMarkerOption a_markerOption)
+void CSpeedAnalysis::computeMarkerCenters()
 {
 	int nMarkers = m_markerNames.size();
 	int nValidMarkers = 0;
 
-	switch (a_markerOption) {
+	switch (m_markerOption) {
 		case EMarkerOption::DISCARD_MARKER:
 			for (int iFrame = 0; iFrame < m_nFrames; iFrame++) { // Loop through all the frames.
 				nValidMarkers = 0; // This var caounts the number of valid markers.
@@ -256,7 +256,6 @@ void CSpeedAnalysis::computeMarkerCenters(EMarkerOption a_markerOption)
 			qDebug() << "Undefined EMarkerOption.";
 			break;
 	}// switch
-
 } // CSpeedAnalysis::computeMarkerCenters
 
 

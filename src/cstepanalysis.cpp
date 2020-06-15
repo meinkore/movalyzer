@@ -77,7 +77,7 @@ bool CStepAnalysis::analyze()
 	m_frameSkip = 10;
 	m_threshold = 1;
 
-	computeMarkerCenters(EMarkerOption::DISCARD_FRAME);
+	computeMarkerCenters();
 	computeForwardVectors();
 	computeCrossProducts();
 	computeForwardMovement();
