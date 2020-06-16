@@ -9,13 +9,13 @@
 
 
 /**
- * @brief Marker Selection Dialog class.
+ * @brief Speed Analysis Configuration Dialog class.
  * 
- * This class provides a dialog to select the markers for analysis.
- * 
+ * This class provides a dialog to select the directional markers
+ * and configure some other parameters required for speed analysis.
  */
 class CSpeedAnalysisConfig
-	:public QDialog, private Ui::CSpeedAnalysisConfig
+	:public QDialog, protected Ui::CSpeedAnalysisConfig
 {
 	Q_OBJECT
 
@@ -23,10 +23,10 @@ public:
     CSpeedAnalysisConfig(CSpeedAnalysis*, QWidget* = nullptr);
     ~CSpeedAnalysisConfig();
 
-private slots:
+protected slots:
 	void onDialogAccepted();
 
-private:
+protected:
 	// Button groups are used to determine which radio button is checked.
 	QButtonGroup m_markerGroupFL;
 	QButtonGroup m_markerGroupFR;
