@@ -13,7 +13,7 @@
  * @param a_parent_p Pointer to parent object
  */
 CSpeedAnalysisConfig::CSpeedAnalysisConfig(CSpeedAnalysis* a_analysis_p, QWidget* a_parent_p)
-	:QDialog(a_parent_p), m_markerNames(a_analysis_p->getMarkerNames()), m_analysis_p(a_analysis_p)
+	:QDialog(a_parent_p), m_markerNames(a_analysis_p->getMarkerNames()), m_speedAnalysis_p(a_analysis_p)
 {
 	// Setup the UI.
 	setupUi(this);
@@ -131,10 +131,10 @@ void CSpeedAnalysisConfig::setupMarkers()
  */
 void CSpeedAnalysisConfig::onDialogAccepted()
 {
-	m_analysis_p->setMarkers(m_markerGroupFL.checkedId(), m_markerGroupFR.checkedId(), m_markerGroupBL.checkedId(), m_markerGroupBR.checkedId());
-	m_analysis_p->setFrameSkip(m_uiSpnFrameSkip_p->value());
-	m_analysis_p->setThreshold(m_uiSpnThreshold_p->value());
-	m_analysis_p->setMarkerOption(static_cast<EMarkerOption>(m_markerGroupMO.checkedId()));
+	m_speedAnalysis_p->setMarkers(m_markerGroupFL.checkedId(), m_markerGroupFR.checkedId(), m_markerGroupBL.checkedId(), m_markerGroupBR.checkedId());
+	m_speedAnalysis_p->setFrameSkip(m_uiSpnFrameSkip_p->value());
+	m_speedAnalysis_p->setThreshold(m_uiSpnThreshold_p->value());
+	m_speedAnalysis_p->setMarkerOption(static_cast<EMarkerOption>(m_markerGroupMO.checkedId()));
 
 	qDebug() << m_markerGroupFL.checkedId() << ' ' << m_markerGroupFR.checkedId() << ' ' << m_markerGroupBL.checkedId() << ' ' << m_markerGroupBR.checkedId();
 } // CSpeedAnalysisConfig::onDialogAccepted

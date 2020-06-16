@@ -28,8 +28,14 @@ public:
 	virtual void populate(QTableWidget*);
 	virtual bool analyze();
 
-private:
+	void detectSteps();
+	void setSkipTimeGap(double);
 
+protected:
+	double m_skipTimeGap;
+	QVector<QPair<int, int>> m_steps;
+
+	QVector<QPointF> convertStepsIntoPoints(QVector<QPair<int, int>>);
 }; // CStepAnalysis
 
 #endif // CSTEPANALYSIS_H

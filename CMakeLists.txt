@@ -26,6 +26,7 @@ set(movalyzer_SRCS
   src/cstepanalysis.cpp
   src/cmarkerselectdialog.cpp
   src/cspeedanalysisconfig.cpp
+  src/cstepanalysisconfig.cpp
   src/cvideoprocessor.cpp
 )
 
@@ -33,6 +34,7 @@ set(movalyzer_MOC_HDRS
   src/cmainwindow.h
   src/cmarkerselectdialog.h
   src/cspeedanalysisconfig.h
+  src/cstepanalysisconfig.h
   src/cvideoprocessor.h
 )
 

@@ -21,10 +21,10 @@ class CSpeedAnalysisConfig
 
 public:
     CSpeedAnalysisConfig(CSpeedAnalysis*, QWidget* = nullptr);
-    ~CSpeedAnalysisConfig();
+    virtual ~CSpeedAnalysisConfig();
 
 protected slots:
-	void onDialogAccepted();
+	virtual void onDialogAccepted();
 
 protected:
 	// Button groups are used to determine which radio button is checked.
@@ -36,7 +36,9 @@ protected:
 
 	void setupMarkers();
 	QVector<QString> m_markerNames;
-	CSpeedAnalysis* m_analysis_p;
+
+private:
+	CSpeedAnalysis* m_speedAnalysis_p;
 }; // CSpeedAnalysisConfig
 
 #endif // CSPEEDANALYSISCONFIG_H

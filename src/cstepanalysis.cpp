@@ -4,7 +4,13 @@
 #include <QFile>
 #include <QTextStream>
 
+#include <qwt_plot.h>
+#include <qwt_plot_curve.h>
+#include <qwt_legend.h>
+
 #include "cstepanalysis.h"
+#include "cstepanalysisconfig.h"
+
 
 /**
  * @brief Default construtor.
@@ -46,6 +52,14 @@ void CStepAnalysis::saveResults(QString a_fileName)
 void CStepAnalysis::plot(QwtPlot* a_resultsGraph_p)
 {
 	CSpeedAnalysis::plot(a_resultsGraph_p);
+
+	QwtPlotCurve* stepsPlot_p = new QwtPlotCurve(QString("Steps"));
+	stepsPlot_p->setPen(QPen(Qt::blue));
+	stepsPlot_p->setStyle(QwtPlotCurve::Steps);
+	stepsPlot_p->setSamples(convertStepsIntoPoints(m_steps));
+	stepsPlot_p->attach(a_resultsGraph_p);
+
+	a_resultsGraph_p->replot();
 } // CStepAnalysis::plot
 
 
@@ -70,18 +84,91 @@ void CStepAnalysis::populate(QTableWidget* a_resultsTable_p)
  */
 bool CStepAnalysis::analyze()
 {
-	m_frontLeft = 2;
-	m_frontRight = 3;
-	m_backLeft = 4;
-	m_backRight = 5;
-	m_frameSkip = 10;
-	m_threshold = 1;
+	CStepAnalysisConfig stepConfig(this);
+	stepConfig.show();
 
-	computeMarkerCenters();
-	computeForwardVectors();
-	computeCrossProducts();
-	computeForwardMovement();
-	computeForwardSpeed();
-
-	return true;
+	if (stepConfig.exec() == QDialog::Accepted) {
+		computeMarkerCenters();
+		computeForwardVectors();
+		computeCrossProducts();
+		computeForwardMovement();
+		computeForwardSpeed();
+		detectSteps();
+		return true;
+	}// if
+	else
+		return false;
 } // CStepAnalysis::analyze
+
+
+/**
+ * @brief This function tries to detect the steps of the mouse
+ * by looking continious forward movement.
+ * 
+ * The idea here to loop through the forward movement and fill the missing
+ * gaps per the m_skipTimeGap variable. It will try to detect the longest range
+ * of forward movement taking into account the gaps resulting from missing markers.
+ * m_skipTimeGap variable determines the distance that will connect consequent
+ * forward movement sectors into one.
+ */
+void CStepAnalysis::detectSteps()
+{
+	bool newStep = true;
+	int framesPerTimeGap = m_skipTimeGap / 1000 * m_fps; // gap time (ms) / 1000 * frames per second = gap duration in frames
+	int stepStartFrame;
+	int stepEndFrame;
+
+	for (int i = 0; i < m_distances.size(); i++) { // Loop through the distances vector,
+		if (newStep) { // If it's the start of a new step,
+			stepStartFrame = m_distances[i].first; // Initialize the starting frame,
+			stepEndFrame = m_distances[i].first; // Initialize the ending frame,
+			framesPerTimeGap = m_skipTimeGap / 1000 * m_fps; // Initialize the gap duration in frames.
+			newStep = false; // Clear the new step flag.
+		}// if
+
+		if (m_distances[i + 1].first == m_distances[i].first + m_frameSkip) { // If the movement is continous,
+			stepEndFrame = m_distances[i + 1].first; // Set the ending frame,
+			framesPerTimeGap = m_skipTimeGap / 1000 * m_fps; // Initialize the gap duration in frames,
+		}// if
+		else { // If the movement is not continous,
+			framesPerTimeGap -= m_frameSkip; // Decrease the gap frames counter.
+
+			if (framesPerTimeGap <= 0) { // If the allowed gap is over,
+				newStep = true; // Set the new step flag.
+				m_steps.append(QPair<int, int>(stepStartFrame, stepEndFrame)); // Append the start and end frame as a step into the results vector.
+			}// if
+		}// if
+	}// for
+} // CStepAnalysis::detectSteps
+
+
+/**
+ * @brief Set the value of m_skipTimeGap
+ * 
+ * @param a_timeGap New value for m_skipTimeGap
+ */
+void CStepAnalysis::setSkipTimeGap(double a_skipTimeGap)
+{
+	m_skipTimeGap = a_skipTimeGap;
+} // CStepAnalysis::setSkipTimeGap
+
+
+QVector<QPointF> CStepAnalysis::convertStepsIntoPoints(QVector<QPair<int, int>> a_steps)
+{
+	QVector<QPointF> stepPoints;
+
+	for (int i = 0; i < a_steps.size(); i++) {
+		if ((a_steps[i].first - 1) >= 0)
+			stepPoints.append(QPointF(a_steps[i].first - 1, 0));
+
+		stepPoints.append(QPointF(a_steps[i].first, 10));
+		stepPoints.append(QPointF(a_steps[i].second, 10));
+
+		if ((a_steps[i].second + 1) < m_nFrames)
+			stepPoints.append(QPointF(a_steps[i].second + 1, 10));
+
+		qDebug() << a_steps[i].first << a_steps[i].second;
+	}// for
+
+	return stepPoints;
+} // CStepAnalysis::convertStepsIntoPoints
