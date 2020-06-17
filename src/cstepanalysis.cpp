@@ -103,7 +103,7 @@ bool CStepAnalysis::analyze()
 
 /**
  * @brief This function tries to detect the steps of the mouse
- * by looking continious forward movement.
+ * by looking for continous forward movement.
  * 
  * The idea here to loop through the forward movement and fill the missing
  * gaps per the m_skipTimeGap variable. It will try to detect the longest range
@@ -118,7 +118,7 @@ void CStepAnalysis::detectSteps()
 	int stepStartFrame;
 	int stepEndFrame;
 
-	for (int i = 0; i < m_distances.size(); i++) { // Loop through the distances vector,
+	for (int i = 0; i < (m_distances.size() - 1); i++) { // Loop through the distances vector,
 		if (newStep) { // If it's the start of a new step,
 			stepStartFrame = m_distances[i].first; // Initialize the starting frame,
 			stepEndFrame = m_distances[i].first; // Initialize the ending frame,
