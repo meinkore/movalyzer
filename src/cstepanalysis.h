@@ -27,6 +27,7 @@ public:
 	virtual void plot(QwtPlot*);
 	virtual void populate(QTableWidget*);
 	virtual bool analyze();
+	virtual QVector<QPair<int, int>> getResults() override;
 
 	void detectSteps();
 	void setSkipTimeGap(double);

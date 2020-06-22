@@ -89,6 +89,17 @@
              </widget>
             </item>
             <item>
+             <widget class="QPushButton" name="m_uiBtnPrevious_p">
+              <property name="text">
+               <string/>
+              </property>
+              <property name="icon">
+               <iconset resource="../res/resources.qrc">
+                <normaloff>:/icons/previous.png</normaloff>:/icons/previous.png</iconset>
+              </property>
+             </widget>
+            </item>
+            <item>
              <widget class="QPushButton" name="m_uiBtnPlayA_p">
               <property name="sizePolicy">
                <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -108,6 +119,17 @@
               </property>
               <property name="checkable">
                <bool>false</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="m_uiBtnNext_p">
+              <property name="text">
+               <string/>
+              </property>
+              <property name="icon">
+               <iconset resource="../res/resources.qrc">
+                <normaloff>:/icons/next.png</normaloff>:/icons/next.png</iconset>
               </property>
              </widget>
             </item>

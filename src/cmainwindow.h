@@ -72,6 +72,8 @@ private slots:
 	void onPlayRangeClicked();
 	void onPlayAnalysisClicked();
 	void onStopClicked();
+	void onPreviousClicked();
+	void onNextClicked();
 
 	// Plot functions.
 	void onPickerAppended(QPointF);
@@ -84,6 +86,8 @@ private:
 	QSettings* m_settings_p;
 	QString m_filePath;
 	QString m_videoPath;
+	int m_iResults;
+	QVector<QPair<int, int>> m_results;
 
 	QwtPlotMarker* m_rangeMarker1_p;
 	QwtPlotMarker* m_rangeMarker2_p;
@@ -93,6 +97,7 @@ private:
 
 	void attachMarkers();
 	void removeAnalysis();
+	void doAnalyze();
 	void setVideoState(EVideoState);
 	void setVideoMarkerLocation(int);
 	void loadSettings();

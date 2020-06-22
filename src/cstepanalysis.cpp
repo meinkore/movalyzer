@@ -102,6 +102,17 @@ bool CStepAnalysis::analyze()
 
 
 /**
+ * @brief Returns the m_steps vector for the video player.
+ * 
+ * @return QVector<QPair<int, int>>
+ */
+QVector<QPair<int, int>> CStepAnalysis::getResults()
+{
+	return m_steps;
+} // CStepAnalysis::getResults
+
+
+/**
  * @brief This function tries to detect the steps of the mouse
  * by looking for continous forward movement.
  * 

@@ -22,3 +22,15 @@ CAnalysisAbs::CAnalysisAbs(CMotion* a_motion_p)
 CAnalysisAbs::~CAnalysisAbs()
 {
 }// CAnalysisAbs::~CAnalysisAbs
+
+
+/**
+ * @brief Returns analysis results if there is any. Returns an empty
+ * vector otherwise.
+ * 
+ * @return QVector<QPair<int, int>>
+ */
+QVector<QPair<int, int>> CAnalysisAbs::getResults()
+{
+	return QVector<QPair<int, int>>();
+} // CAnalysisAbs::getResults

@@ -22,6 +22,7 @@ public:
 	virtual void populate(QTableWidget*) = 0;
 	virtual void plot(QwtPlot*) = 0;
 	virtual void saveResults(QString) = 0;
+	virtual QVector<QPair<int, int>> getResults();
 
 protected:
 	int m_nFrames;

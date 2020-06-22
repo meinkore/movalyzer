@@ -18,7 +18,7 @@
  * @param parent Pointer to the parent object.
  */
 CMainWindow::CMainWindow(QWidget* a_parent_p)
-	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr)
+	:QMainWindow(a_parent_p), m_motion_p(nullptr), m_analysis_p(nullptr), m_iResults(0)
 {
 	setupUi(this);
 
@@ -105,6 +105,8 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 	connect(m_uiBtnPlayR_p, &QPushButton::clicked, this, &CMainWindow::onPlayRangeClicked);
 	connect(m_uiBtnPlayA_p, &QPushButton::clicked, this, &CMainWindow::onPlayAnalysisClicked);
 	connect(m_uiBtnStop_p, &QPushButton::clicked, this, &CMainWindow::onStopClicked);
+	connect(m_uiBtnPrevious_p, &QPushButton::clicked, this, &CMainWindow::onPreviousClicked);
+	connect(m_uiBtnNext_p, &QPushButton::clicked, this, &CMainWindow::onNextClicked);
 
 // Menu items setup.
 	// File menu.
@@ -291,11 +293,7 @@ void CMainWindow::onActGapAnalysisTriggered()
 
 	m_analysis_p = new CGapAnalysis(m_motion_p);
 
-	if (m_analysis_p->analyze()) {
-		m_analysis_p->populate(m_uiTblResults_p);
-		m_analysis_p->plot(m_uiPltResults_p);
-		attachMarkers();
-	}// if
+	doAnalyze();
 } // CMainWindow::onActGapAnalysisTriggered
 
 
@@ -310,10 +308,7 @@ void CMainWindow::onActSpeedAnalysisTriggered()
 
 	m_analysis_p = new CSpeedAnalysis(m_motion_p);
 
-	if (m_analysis_p->analyze()) {
-		m_analysis_p->populate(m_uiTblResults_p);
-		m_analysis_p->plot(m_uiPltResults_p);
-	}// if
+	doAnalyze();
 } // CMainWindow::onActSpeedAnalysisTriggered
 
 
@@ -328,11 +323,7 @@ void CMainWindow::onActStepAnalysisTriggered()
 
 	m_analysis_p = new CStepAnalysis(m_motion_p);
 
-	if (m_analysis_p->analyze()) {
-		m_analysis_p->populate(m_uiTblResults_p);
-		m_analysis_p->plot(m_uiPltResults_p);
-		attachMarkers();
-	}// if
+	doAnalyze();
 } // CMainWindow::onActStepAnalysisTriggered
 
 
@@ -368,18 +359,18 @@ void CMainWindow::onPlayClicked()
 {
 	switch (m_videoState) {
 		case EVideoState::STOPPED:
+			setVideoState(EVideoState::PLAYING);
 			m_video_p->playFromStart();
-			setVideoState(EVideoState::PLAYING);			
 			break;
 
 		case EVideoState::PLAYING:
-			m_video_p->pause();
 			setVideoState(EVideoState::PLAYING_PAUSED);
+			m_video_p->pause();
 			break;
 
 		case EVideoState::PLAYING_PAUSED:
-			m_video_p->play();
 			setVideoState(EVideoState::PLAYING);
+			m_video_p->play();
 			break;
 
 		default:
@@ -397,20 +388,20 @@ void CMainWindow::onPlayRangeClicked()
 	switch (m_videoState) {
 		case EVideoState::STOPPED:
 			if (m_rangeMarker1_p->isVisible()) {
-				m_video_p->playRange(m_rangeMarker1_p->xValue() / m_motion_p->getFps() * 1000, m_rangeMarker2_p->xValue() / m_motion_p->getFps() * 1000); // Convert frames to milliseconds.
 				setVideoState(EVideoState::PLAYING_REGION);
+				m_video_p->playRange(m_rangeMarker1_p->xValue() / m_motion_p->getFps() * 1000, m_rangeMarker2_p->xValue() / m_motion_p->getFps() * 1000); // Convert frames to milliseconds.
 			}// if
 
 			break;
 
 		case EVideoState::PLAYING_REGION:
-			m_video_p->pause();
 			setVideoState(EVideoState::PLAYING_REGION_PAUSED);
+			m_video_p->pause();
 			break;
 
 		case EVideoState::PLAYING_REGION_PAUSED:
-			m_video_p->play();
 			setVideoState(EVideoState::PLAYING_REGION);
+			m_video_p->play();
 			break;
 
 		default:
@@ -425,6 +416,25 @@ void CMainWindow::onPlayRangeClicked()
  */
 void CMainWindow::onPlayAnalysisClicked()
 {
+	switch (m_videoState) {
+		case EVideoState::STOPPED:
+			setVideoState(EVideoState::PLAYING_RESULTS);
+			m_video_p->playRange(m_results[m_iResults].first / m_motion_p->getFps() * 1000, m_results[m_iResults].second / m_motion_p->getFps() * 1000); // Convert frames to milliseconds.
+			break;
+
+		case EVideoState::PLAYING_RESULTS:
+			setVideoState(EVideoState::PLAYING_RESULTS_PAUSED);
+			m_video_p->pause();
+			break;
+
+		case EVideoState::PLAYING_RESULTS_PAUSED:
+			setVideoState(EVideoState::PLAYING_RESULTS);
+			m_video_p->play();
+			break;
+
+		default:
+			break;
+	}// switch
 } // CMainWindow::onPlayAnalysisClicked
 
 
@@ -434,9 +444,31 @@ void CMainWindow::onPlayAnalysisClicked()
  */
 void CMainWindow::onStopClicked()
 {
-	m_video_p->stop();
 	setVideoState(EVideoState::STOPPED);
+	m_video_p->stop();
 } // CMainWindow::onStopClicked
+
+
+/**
+ * @brief Video 'Previous' button clicked.
+ * 
+ */
+void CMainWindow::onPreviousClicked()
+{
+	if (--m_iResults < 0)
+		m_iResults = 0;
+} // CMainWindow::onPreviousClicked
+
+
+/**
+ * @brief Video 'Next' button clicked.
+ * 
+ */
+void CMainWindow::onNextClicked()
+{
+	if (++m_iResults == m_results.size())
+		m_iResults--;
+} // CMainWindow::onNextClicked
 
 
 /**
@@ -496,13 +528,26 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			m_uiBtnStop_p->setDisabled(true);
 			m_uiBtnPlayR_p->setDisabled(true);
 			m_uiBtnPlayA_p->setDisabled(true);
+			m_uiBtnPrevious_p->setDisabled(true);
+			m_uiBtnNext_p->setDisabled(true);
 			break;
 
 		case EVideoState::STOPPED:
 			m_uiBtnPlay_p->setDisabled(false);
 			m_uiBtnStop_p->setDisabled(true);
 			m_uiBtnPlayR_p->setDisabled(false);
-			m_uiBtnPlayA_p->setDisabled(false);
+
+			if (m_results.size() != 0) {
+				m_uiBtnPlayA_p->setDisabled(false);
+				m_uiBtnPrevious_p->setDisabled(false);
+				m_uiBtnNext_p->setDisabled(false);
+			}// if
+			else {
+				m_uiBtnPlayA_p->setDisabled(true);
+				m_uiBtnPrevious_p->setDisabled(true);
+				m_uiBtnNext_p->setDisabled(true);
+			}// else
+			
 			break;
 
 		case EVideoState::PLAYING:
@@ -510,6 +555,8 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			m_uiBtnStop_p->setDisabled(false);
 			m_uiBtnPlayR_p->setDisabled(true);
 			m_uiBtnPlayA_p->setDisabled(true);
+			m_uiBtnPrevious_p->setDisabled(true);
+			m_uiBtnNext_p->setDisabled(true);
 			break;
 
 		case EVideoState::PLAYING_PAUSED:
@@ -517,6 +564,8 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			m_uiBtnStop_p->setDisabled(false);
 			m_uiBtnPlayR_p->setDisabled(true);
 			m_uiBtnPlayA_p->setDisabled(true);
+			m_uiBtnPrevious_p->setDisabled(true);
+			m_uiBtnNext_p->setDisabled(true);
 			break;
 
 		case EVideoState::PLAYING_REGION:
@@ -524,6 +573,8 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			m_uiBtnStop_p->setDisabled(false);
 			m_uiBtnPlayR_p->setDisabled(false);
 			m_uiBtnPlayA_p->setDisabled(true);
+			m_uiBtnPrevious_p->setDisabled(true);
+			m_uiBtnNext_p->setDisabled(true);
 			break;
 
 		case EVideoState::PLAYING_REGION_PAUSED:
@@ -531,6 +582,8 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			m_uiBtnStop_p->setDisabled(false);
 			m_uiBtnPlayR_p->setDisabled(false);
 			m_uiBtnPlayA_p->setDisabled(true);
+			m_uiBtnPrevious_p->setDisabled(true);
+			m_uiBtnNext_p->setDisabled(true);
 			break;
 
 		case EVideoState::PLAYING_RESULTS:
@@ -538,6 +591,8 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			m_uiBtnStop_p->setDisabled(false);
 			m_uiBtnPlayR_p->setDisabled(true);
 			m_uiBtnPlayA_p->setDisabled(false);
+			m_uiBtnPrevious_p->setDisabled(false);
+			m_uiBtnNext_p->setDisabled(false);
 			break;
 
 		case EVideoState::PLAYING_RESULTS_PAUSED:
@@ -545,6 +600,8 @@ void CMainWindow::setVideoState(EVideoState a_videoState)
 			m_uiBtnStop_p->setDisabled(false);
 			m_uiBtnPlayR_p->setDisabled(true);
 			m_uiBtnPlayA_p->setDisabled(false);
+			m_uiBtnPrevious_p->setDisabled(false);
+			m_uiBtnNext_p->setDisabled(false);
 			break;
 
 		default:
@@ -579,6 +636,22 @@ void CMainWindow::removeAnalysis()
 	m_uiPltResults_p->replot();
 	m_uiTblResults_p->setRowCount(0);
 } // CMainWindow::removeAnalysis
+
+
+/**
+ * @brief Helper function to execute analysis.
+ * 
+ */
+void CMainWindow::doAnalyze()
+{
+	if (m_analysis_p->analyze()) {
+		m_analysis_p->populate(m_uiTblResults_p);
+		m_analysis_p->plot(m_uiPltResults_p);
+		m_results = m_analysis_p->getResults();
+		setVideoState(m_videoState);
+		attachMarkers();
+	}// if
+} // CMainWindow::doAnalyze
 
 
 /**
