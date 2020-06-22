@@ -147,6 +147,13 @@ CMainWindow::~CMainWindow()
 } // CMainWindow::~CMainWindow
 
 
+/**
+ * @brief Slot for the frame ready signal from the video processor. This function processes the
+ * frame and displays it.
+ * 
+ * @param a_qtFrame Frame in QImage format
+ * @param a_msPos Position of the frame in video in milliseconds
+ */
 void CMainWindow::onFrameReady(QImage a_qtFrame, double a_msPos)
 {
 	if (a_msPos >= 0) { // If the frame is valid,
