@@ -86,6 +86,9 @@
        </item>
        <item>
         <widget class="QDoubleSpinBox" name="m_uiSpnThreshold_p">
+         <property name="singleStep">
+          <double>0.100000000000000</double>
+         </property>
          <property name="value">
           <double>1.000000000000000</double>
          </property>
