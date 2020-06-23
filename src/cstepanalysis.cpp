@@ -146,7 +146,9 @@ void CStepAnalysis::detectSteps()
 
 			if (framesPerTimeGap <= 0) { // If the allowed gap is over,
 				newStep = true; // Set the new step flag.
-				m_steps.append(QPair<int, int>(stepStartFrame, stepEndFrame)); // Append the start and end frame as a step into the results vector.
+
+				if (stepStartFrame != stepEndFrame)
+					m_steps.append(QPair<int, int>(stepStartFrame, stepEndFrame)); // Append the start and end frame as a step into the results vector.
 			}// if
 		}// if
 	}// for
