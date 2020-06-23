@@ -27,9 +27,12 @@ public:
 	virtual void plot(QwtPlot*);
 	virtual void populate(QTableWidget*);
 	virtual bool analyze();
+	virtual void loadSettings(QSettings*) override;
+	virtual void saveSettings(QSettings*) override;
 	virtual QVector<QPair<int, int>> getResults() override;
 
 	void detectSteps();
+	double getSkipTimeGap();
 	void setSkipTimeGap(double);
 
 protected:

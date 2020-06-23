@@ -34,3 +34,23 @@ QVector<QPair<int, int>> CAnalysisAbs::getResults()
 {
 	return QVector<QPair<int, int>>();
 } // CAnalysisAbs::getResults
+
+
+/**
+ * @brief Load the analysis settings.
+ * 
+ * @param a_settings_p Pointer to settings object
+ */
+void CAnalysisAbs::loadSettings(QSettings* a_settings_p)
+{
+} // CAnalysisAbs::loadSettings
+
+
+/**
+ * @brief Save the analysis settings.
+ * 
+ * @param a_settings_p Pointer to the settings object
+ */
+void CAnalysisAbs::saveSettings(QSettings* a_settings_p)
+{
+} // CAnalysisAbs::saveSettings

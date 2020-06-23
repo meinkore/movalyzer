@@ -138,6 +138,7 @@ CMainWindow::~CMainWindow()
 		delete m_motion_p;
 
 	if (m_analysis_p) {
+		m_analysis_p->saveSettings(m_settings_p);
 		delete m_analysis_p;
 		m_uiPltResults_p->detachItems();
 	}// if
@@ -630,6 +631,7 @@ void CMainWindow::attachMarkers()
  */
 void CMainWindow::removeAnalysis()
 {
+	m_analysis_p->saveSettings(m_settings_p);
 	delete m_analysis_p;
 	m_analysis_p = nullptr;
 	m_uiPltResults_p->detachItems(QwtPlotItem::Rtti_PlotItem, false); // Markers aren't deleted when detached.
@@ -644,6 +646,8 @@ void CMainWindow::removeAnalysis()
  */
 void CMainWindow::doAnalyze()
 {
+	m_analysis_p->loadSettings(m_settings_p);
+
 	if (m_analysis_p->analyze()) {
 		m_analysis_p->populate(m_uiTblResults_p);
 		m_analysis_p->plot(m_uiPltResults_p);

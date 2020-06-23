@@ -16,7 +16,7 @@ CStepAnalysisConfig::CStepAnalysisConfig(CStepAnalysis* a_analysis_p, QWidget* a
 	m_uiVbxOptionLayout_p->insertWidget(5, m_uiLblSkipTimeGap_p);
 
 	m_uiSpnSkipTimeGap_p = new QDoubleSpinBox();
-	m_uiSpnSkipTimeGap_p->setValue(10);
+	m_uiSpnSkipTimeGap_p->setValue(m_stepAnalysis_p->getSkipTimeGap());
 	m_uiSpnSkipTimeGap_p->setMaximum(1000);
 	m_uiVbxOptionLayout_p->insertWidget(6, m_uiSpnSkipTimeGap_p);
 } // CStepAnalysisConfig::CStepAnalysisConfig

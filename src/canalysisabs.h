@@ -3,10 +3,12 @@
 
 #include <QString>
 #include <QVector>
+#include <QSettings>
 
 #include "cmotion.h"
 
 class QTableWidget;
+class QSettings;
 class QwtPlot;
 
 
@@ -23,6 +25,8 @@ public:
 	virtual void plot(QwtPlot*) = 0;
 	virtual void saveResults(QString) = 0;
 	virtual QVector<QPair<int, int>> getResults();
+	virtual void loadSettings(QSettings*);
+	virtual void saveSettings(QSettings*);
 
 protected:
 	int m_nFrames;

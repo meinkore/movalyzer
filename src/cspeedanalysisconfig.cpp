@@ -46,7 +46,7 @@ void CSpeedAnalysisConfig::setupMarkers()
 		groupFLVBox_p->addWidget(rb_p);
 		m_markerGroupFL.addButton(rb_p, i);
 
-		if (i == 0)
+		if (i == m_speedAnalysis_p->getMarkerIndexes()[0])
 			rb_p->setChecked(true);
 	}// for
 
@@ -61,7 +61,7 @@ void CSpeedAnalysisConfig::setupMarkers()
 		groupFRVBox_p->addWidget(rb_p);
 		m_markerGroupFR.addButton(rb_p, i);
 
-		if (i == 0)
+		if (i == m_speedAnalysis_p->getMarkerIndexes()[1])
 			rb_p->setChecked(true);
 	}// for
 
@@ -76,7 +76,7 @@ void CSpeedAnalysisConfig::setupMarkers()
 		groupBLVBox_p->addWidget(rb_p);
 		m_markerGroupBL.addButton(rb_p, i);
 		
-		if (i == 0)
+		if (i == m_speedAnalysis_p->getMarkerIndexes()[2])
 			rb_p->setChecked(true);
 	}// for
 	
@@ -91,7 +91,7 @@ void CSpeedAnalysisConfig::setupMarkers()
 		groupBRVBox_p->addWidget(rb_p);
 		m_markerGroupBR.addButton(rb_p, i);
 		
-		if (i == 0)
+		if (i == m_speedAnalysis_p->getMarkerIndexes()[3])
 			rb_p->setChecked(true);
 	}// for
 	
@@ -112,12 +112,15 @@ void CSpeedAnalysisConfig::setupMarkers()
 		groupMOVBox_p->addWidget(rb_p);
 		m_markerGroupMO.addButton(rb_p, i);
 
-		if (i == 0)
+		if (i == m_speedAnalysis_p->getMarkerOption())
 			rb_p->setChecked(true);
 	}// for
 
 	groupMOVBox_p->addStretch(1);
 	m_uiGrbMarkerOption_p->setLayout(groupMOVBox_p);
+
+	m_uiSpnFrameSkip_p->setValue(m_speedAnalysis_p->getFrameSkip());
+	m_uiSpnThreshold_p->setValue(m_speedAnalysis_p->getThreshold());
 
 	// Assign layouts and show.
 	setWindowTitle("Configure Speed Analysis Parameters");
@@ -131,7 +134,7 @@ void CSpeedAnalysisConfig::setupMarkers()
  */
 void CSpeedAnalysisConfig::onDialogAccepted()
 {
-	m_speedAnalysis_p->setMarkers(m_markerGroupFL.checkedId(), m_markerGroupFR.checkedId(), m_markerGroupBL.checkedId(), m_markerGroupBR.checkedId());
+	m_speedAnalysis_p->setMarkerIndexes(m_markerGroupFL.checkedId(), m_markerGroupFR.checkedId(), m_markerGroupBL.checkedId(), m_markerGroupBR.checkedId());
 	m_speedAnalysis_p->setFrameSkip(m_uiSpnFrameSkip_p->value());
 	m_speedAnalysis_p->setThreshold(m_uiSpnThreshold_p->value());
 	m_speedAnalysis_p->setMarkerOption(static_cast<EMarkerOption>(m_markerGroupMO.checkedId()));

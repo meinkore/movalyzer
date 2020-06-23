@@ -360,6 +360,57 @@ QVector<QString> CSpeedAnalysis::getMarkerNames()
 
 
 /**
+ * @brief Get the marker indexes.
+ * 
+ * @return QVector<unsigned int> Vector containing the marker indexes
+ */
+QVector<unsigned int> CSpeedAnalysis::getMarkerIndexes()
+{
+	QVector<unsigned int> markerIndexes;
+
+	markerIndexes.append(m_frontLeft);
+	markerIndexes.append(m_frontRight);
+	markerIndexes.append(m_backLeft);
+	markerIndexes.append(m_backRight);
+
+	return markerIndexes;
+} // CSpeedAnalysis::getMarkerIndexes
+
+
+/**
+ * @brief Returns the frame skip value.
+ * 
+ * @return int Frame skip value
+ */
+int CSpeedAnalysis::getFrameSkip()
+{
+	return m_frameSkip;
+} // CSpeedAnalysis::getFrameSkip
+
+
+/**
+ * @brief Returns the threshold value.
+ * 
+ * @return double Threshold value
+ */
+double CSpeedAnalysis::getThreshold()
+{
+	return m_threshold;
+} // CSpeedAnalysis::getThreshold
+
+
+/**
+ * @brief Return the marker option value.
+ * 
+ * @return EMarkerOption Marker option value
+ */
+EMarkerOption CSpeedAnalysis::getMarkerOption()
+{
+	return m_markerOption;
+} // CSpeedAnalysis::getMarkerOption
+
+
+/**
  * @brief Set which markers will be used to determine forward direction.
  * 
  * @param a_frontLeft Marker at the front left location
@@ -367,13 +418,13 @@ QVector<QString> CSpeedAnalysis::getMarkerNames()
  * @param a_backLeft Marker at the back left location
  * @param a_backRight Marker at the back right location
  */
-void CSpeedAnalysis::setMarkers(unsigned int a_frontLeft, unsigned int a_frontRight, unsigned int a_backLeft, unsigned int a_backRight)
+void CSpeedAnalysis::setMarkerIndexes(unsigned int a_frontLeft, unsigned int a_frontRight, unsigned int a_backLeft, unsigned int a_backRight)
 {
 	m_frontLeft = a_frontLeft;
 	m_frontRight = a_frontRight;
 	m_backLeft = a_backLeft;
 	m_backRight = a_backRight;
-} // CSpeedAnalysis::setMarkers
+} // CSpeedAnalysis::setMarkerIndexes
 
 
 /**
@@ -426,3 +477,37 @@ const QVector<QPointF> CSpeedAnalysis::getResultsVector(QVector<QPair<int, doubl
 
 	return results;
 } // CSpeedAnalysis::getResultsVector
+
+
+/**
+ * @brief Load the settings for the analysis.
+ * 
+ * @param a_settings_p Pointer to the settings object
+ */
+void CSpeedAnalysis::loadSettings(QSettings* a_settings_p)
+{
+	m_frontLeft = a_settings_p->value("speedAnalysis/frontLeftMarkerIndex", 0).toInt();
+	m_frontRight = a_settings_p->value("speedAnalysis/frontRightMarkerIndex", 1).toInt();
+	m_backLeft = a_settings_p->value("speedAnalysis/backLeftMarkerIndex", 2).toInt();
+	m_backRight = a_settings_p->value("speedAnalysis/backRightMarkerIndex", 3).toInt();
+	m_frameSkip = a_settings_p->value("speedAnalysis/frameSkip", 10).toInt();
+	m_threshold = a_settings_p->value("speedAnalysis/threshold", 1).toDouble();
+	m_markerOption = static_cast<EMarkerOption>(a_settings_p->value("speedAnalysis/markerOption", 0).toInt());
+} // CSpeedAnalysis::loadSettings
+
+
+/**
+ * @brief Save the settings for the analysis.
+ * 
+ * @param a_settings_p Pointer to the settings object
+ */
+void CSpeedAnalysis::saveSettings(QSettings* a_settings_p)
+{
+	a_settings_p->setValue("speedAnalysis/frontLeftMarkerIndex", m_frontLeft);
+	a_settings_p->setValue("speedAnalysis/frontRightMarkerIndex", m_frontRight);
+	a_settings_p->setValue("speedAnalysis/backLeftMarkerIndex", m_backLeft);
+	a_settings_p->setValue("speedAnalysis/backRightMarkerIndex", m_backRight);
+	a_settings_p->setValue("speedAnalysis/frameSkip", m_frameSkip);
+	a_settings_p->setValue("speedAnalysis/threshold", m_threshold);
+	a_settings_p->setValue("speedAnalysis/markerOption", m_markerOption);
+} // CSpeedAnalysis::saveSettings

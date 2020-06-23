@@ -34,8 +34,15 @@ public:
 	virtual void plot(QwtPlot*);
 	virtual void populate(QTableWidget*);
 	virtual bool analyze();
+	virtual void loadSettings(QSettings*) override;
+	virtual void saveSettings(QSettings*) override;
+
 	QVector<QString> getMarkerNames();
-	void setMarkers(unsigned int, unsigned int, unsigned int, unsigned int);
+	QVector<unsigned int> getMarkerIndexes();
+	int getFrameSkip();
+	double getThreshold();
+	EMarkerOption getMarkerOption();
+	void setMarkerIndexes(unsigned int, unsigned int, unsigned int, unsigned int);
 	void setFrameSkip(int);
 	void setThreshold(double);
 	void setMarkerOption(EMarkerOption);

@@ -102,6 +102,32 @@ bool CStepAnalysis::analyze()
 
 
 /**
+ * @brief Load the step analysis settings.
+ * 
+ * @param a_settings_p Pointer to the settings object
+ */
+void CStepAnalysis::loadSettings(QSettings* a_settings_p)
+{
+	CSpeedAnalysis::loadSettings(a_settings_p);
+
+	m_skipTimeGap = a_settings_p->value("stepAnalysis/skipTimeGap", 1).toDouble();
+} // CStepAnalysis::loadSettings
+
+
+/**
+ * @brief Save the step analysis settings.
+ * 
+ * @param a_settings_p Pointer to the settings object
+ */
+void CStepAnalysis::saveSettings(QSettings* a_settings_p)
+{
+	CSpeedAnalysis::saveSettings(a_settings_p);
+
+	a_settings_p->setValue("stepAnalysis/skipTimeGap", m_skipTimeGap);
+} // CStepAnalysis::saveSettings
+
+
+/**
  * @brief Returns the m_steps vector for the video player.
  * 
  * @return QVector<QPair<int, int>>
@@ -153,6 +179,17 @@ void CStepAnalysis::detectSteps()
 		}// if
 	}// for
 } // CStepAnalysis::detectSteps
+
+
+/**
+ * @brief Return skip time gap value.
+ * 
+ * @return double Skip time gap value
+ */
+double CStepAnalysis::getSkipTimeGap()
+{
+	return m_skipTimeGap;
+} // CStepAnalysis::getSkipTimeGap
 
 
 /**
