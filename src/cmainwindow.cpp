@@ -420,7 +420,7 @@ void CMainWindow::onPlayAnalysisClicked()
 	switch (m_videoState) {
 		case EVideoState::STOPPED:
 			setVideoState(EVideoState::PLAYING_RESULTS);
-			m_video_p->playRange(m_results[m_iResults].first / m_motion_p->getFps() * 1000, m_results[m_iResults].second / m_motion_p->getFps() * 1000); // Convert frames to milliseconds.
+			m_video_p->playRange(((double) m_results[m_iResults].first) / m_motion_p->getFps() * 1000, ((double) m_results[m_iResults].second) / m_motion_p->getFps() * 1000); // Convert frames to milliseconds.
 			break;
 
 		case EVideoState::PLAYING_RESULTS:
