@@ -34,9 +34,12 @@ public:
 	void detectSteps();
 	double getSkipTimeGap();
 	void setSkipTimeGap(double);
+	int getMinStepLength();
+	void setMinStepLength(int);
 
 protected:
 	double m_skipTimeGap;
+	int m_minStepLength;
 	QVector<QPair<int, int>> m_steps;
 
 	QVector<QPointF> convertStepsIntoPoints(QVector<QPair<int, int>>);

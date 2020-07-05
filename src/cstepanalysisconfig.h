@@ -21,6 +21,8 @@ public:
 protected:
 	QLabel* m_uiLblSkipTimeGap_p;
 	QDoubleSpinBox* m_uiSpnSkipTimeGap_p;
+	QLabel* m_uiLblMinStep_p;
+	QSpinBox* m_uiSpnMinStep_p;
 	virtual void onDialogAccepted() override;
 
 private:

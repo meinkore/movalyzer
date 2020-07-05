@@ -111,6 +111,7 @@ void CStepAnalysis::loadSettings(QSettings* a_settings_p)
 	CSpeedAnalysis::loadSettings(a_settings_p);
 
 	m_skipTimeGap = a_settings_p->value("stepAnalysis/skipTimeGap", 1).toDouble();
+	m_minStepLength = a_settings_p->value("stepAnalysis/minStepLength", 10).toInt();
 } // CStepAnalysis::loadSettings
 
 
@@ -124,6 +125,7 @@ void CStepAnalysis::saveSettings(QSettings* a_settings_p)
 	CSpeedAnalysis::saveSettings(a_settings_p);
 
 	a_settings_p->setValue("stepAnalysis/skipTimeGap", m_skipTimeGap);
+	a_settings_p->setValue("stepAnalysis/minStepLength", m_minStepLength);
 } // CStepAnalysis::saveSettings
 
 
@@ -193,7 +195,7 @@ double CStepAnalysis::getSkipTimeGap()
 
 
 /**
- * @brief Set the value of m_skipTimeGap
+ * @brief Set the value of m_skipTimeGap.
  * 
  * @param a_timeGap New value for m_skipTimeGap
  */
@@ -201,6 +203,28 @@ void CStepAnalysis::setSkipTimeGap(double a_skipTimeGap)
 {
 	m_skipTimeGap = a_skipTimeGap;
 } // CStepAnalysis::setSkipTimeGap
+
+
+/**
+ * @brief Return minimum step length value.
+ * 
+ * @return int Minimum step length value
+ */
+int CStepAnalysis::getMinStepLength()
+{
+	return m_minStepLength;
+} // CStepAnalysis::getMinStepLength
+
+
+/**
+ * @brief Set the value of m_minStepLength.
+ * 
+ * @param a_minStepLength New value for m_minStepLength
+ */
+void CStepAnalysis::setMinStepLength(int a_minStepLength)
+{
+	m_minStepLength = a_minStepLength;
+} // CStepAnalysis::setMinStepLength
 
 
 QVector<QPointF> CStepAnalysis::convertStepsIntoPoints(QVector<QPair<int, int>> a_steps)
