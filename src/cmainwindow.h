@@ -19,6 +19,14 @@ class QSettings;
 class QwtPlotMarker;
 
 
+enum EMenuState
+{
+	INITIALIZE,
+	FILE_LOADED,
+	ANALYZED
+}; // EMenuState
+
+
 enum EVideoState
 {
 	DEACTIVATED,
@@ -80,6 +88,7 @@ private slots:
 	void onPickerSelected(QRectF);
 
 private:
+	EMenuState m_menuState;
 	EVideoState m_videoState;
 	CMotion* m_motion_p;
 	CAnalysisAbs* m_analysis_p;
@@ -98,6 +107,7 @@ private:
 	void attachMarkers();
 	void removeAnalysis();
 	void doAnalyze();
+	void setMenuState(EMenuState);
 	void setVideoState(EVideoState);
 	void setVideoMarkerLocation(int);
 	void loadSettings();

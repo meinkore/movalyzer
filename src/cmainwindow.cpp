@@ -125,6 +125,9 @@ CMainWindow::CMainWindow(QWidget* a_parent_p)
 
 	// Help menu.
 	connect(m_uiActAbout_p, &QAction::triggered, this, &CMainWindow::onActAboutTriggered);
+
+	// Initialize menu state.
+	setMenuState(EMenuState::INITIALIZE);
 } // CMainWindow::CMainWindow
 
 
@@ -198,10 +201,14 @@ void CMainWindow::onActOpenFileTriggered()
 
 		m_motion_p = new CMotion(fileName);
 
-		if(m_motion_p->readFile())
+		if(m_motion_p->readFile()) {
 			m_motion_p->populate(m_uiTblData_p);
-		else
+			setMenuState(EMenuState::FILE_LOADED);
+		}// if
+		else {
 			delete m_motion_p;
+			setMenuState(EMenuState::INITIALIZE);
+		}// else
 	}// if
 } // CMainWindow::onActOpenFileTriggered
 
@@ -220,6 +227,7 @@ void CMainWindow::onActCloseFileTriggered()
 		m_motion_p = nullptr;
 		m_uiTblData_p->setRowCount(0);
 		m_uiTblResults_p->setRowCount(0);
+		setMenuState(EMenuState::INITIALIZE);
 	}// if
 } // CMainWindow::onActCloseFileTriggered
 
@@ -517,6 +525,40 @@ void CMainWindow::onPickerSelected(QRectF a_rect)
 
 
 /**
+ * @brief Sets the state of the menus depending on the loaded data, analysis etc...
+ * 
+ * @param a_menuState New state of the menus
+ */
+void CMainWindow::setMenuState(EMenuState a_menuState)
+{
+	switch (a_menuState) {
+		case EMenuState::INITIALIZE:
+			m_uiActCloseFile_p->setEnabled(false);
+			m_uiActSaveAnalysis_p->setEnabled(false);
+			m_uiMnuAnalyze_p->setEnabled(false);
+			break;
+
+		case EMenuState::FILE_LOADED:
+			m_uiActCloseFile_p->setEnabled(true);
+			m_uiActSaveAnalysis_p->setEnabled(false);
+			m_uiMnuAnalyze_p->setEnabled(true);
+			break;
+
+		case EMenuState::ANALYZED:
+			m_uiActCloseFile_p->setEnabled(true);
+			m_uiActSaveAnalysis_p->setEnabled(true);
+			m_uiMnuAnalyze_p->setEnabled(true);
+			break;
+
+		default:
+			break;
+	}// switch
+
+	m_menuState = a_menuState;
+} // CMainWindow::setMenuState
+
+
+/**
  * @brief Sets the state of the video player to arrange the state of icons.
  * 
  * @param a_videoState New state of video player
@@ -652,6 +694,7 @@ void CMainWindow::doAnalyze()
 		m_analysis_p->populate(m_uiTblResults_p);
 		m_analysis_p->plot(m_uiPltResults_p);
 		m_results = m_analysis_p->getResults();
+		setMenuState(EMenuState::ANALYZED);
 		setVideoState(m_videoState);
 		attachMarkers();
 	}// if
