@@ -40,7 +40,35 @@ CStepAnalysis::~CStepAnalysis()
  */
 void CStepAnalysis::saveResults(QString a_fileName)
 {
-	CSpeedAnalysis::saveResults(a_fileName);
+	QFile outFile(a_fileName);
+
+	if (outFile.open(QFile::WriteOnly | QFile::Truncate)) {
+		QTextStream outStream(&outFile);
+
+		// Write header information.
+		outStream << "Frame#" << "," << "Distance" << "," << "Speed" << "," << "Step" << endl;
+
+		int j = 0; // This is to index the steps vector as it doesn't include all the frames.
+
+		// Stream out analysis data.
+		for (int i = 0; i < m_distances.size(); i++) {
+			outStream << m_distances[i].first << ",";
+			outStream << m_distances[i].second << "," << m_speeds[i].second << ",";
+
+			if (j != m_steps.size()) { // If there is an entry for the current frame,
+				if (m_distances[i].first >= m_steps[j].first && m_distances[i].first <= m_steps[j].second)
+					outStream << "1";
+				else if (m_distances[i].first > m_steps[j].second)
+					j++;
+			}// if
+
+			outStream << endl;
+		}// for
+
+		outFile.close();
+	}// if
+	else
+		qDebug() << "File cannot be opened:" << a_fileName;
 } // CStepAnalysis::saveResults
 
 
