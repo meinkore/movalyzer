@@ -16,15 +16,15 @@
   <widget class="QWidget" name="m_uiCentralWidget_p">
    <layout class="QGridLayout" name="gridLayout">
     <item row="0" column="0">
-     <widget class="QSplitter" name="splitter">
+     <widget class="QSplitter" name="m_uiSptVMain_p">
       <property name="orientation">
        <enum>Qt::Vertical</enum>
       </property>
-      <widget class="QSplitter" name="splitter_1">
+      <widget class="QSplitter" name="m_uiSptHTop_p">
        <property name="orientation">
         <enum>Qt::Horizontal</enum>
        </property>
-       <widget class="QWidget" name="">
+       <widget class="QWidget" name="layoutWidget">
         <layout class="QVBoxLayout" name="verticalLayout_3">
          <item>
           <widget class="QLabel" name="m_uiLbl3dView_p">
@@ -178,7 +178,7 @@
         </property>
        </widget>
       </widget>
-      <widget class="QSplitter" name="splitter_2">
+      <widget class="QSplitter" name="m_uiSptHBottom_p">
        <property name="orientation">
         <enum>Qt::Horizontal</enum>
        </property>

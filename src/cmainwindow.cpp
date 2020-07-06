@@ -678,6 +678,11 @@ void CMainWindow::loadSettings()
 {
 	m_filePath = m_settings_p->value("data/path", QDir::homePath()).toString();
 	m_videoPath = m_settings_p->value("video/path", QDir::homePath()).toString();
+	this->restoreGeometry(m_settings_p->value("gui/geometry").toByteArray());
+	this->restoreState(m_settings_p->value("gui/windowState").toByteArray());
+	m_uiSptVMain_p->restoreState(m_settings_p->value("gui/splitterVMain").toByteArray());
+	m_uiSptHTop_p->restoreState(m_settings_p->value("gui/splitterHTop").toByteArray());
+	m_uiSptHBottom_p->restoreState(m_settings_p->value("gui/splitterHBottom").toByteArray());
 } // CMainWindow::loadSettings
 
 
@@ -689,4 +694,9 @@ void CMainWindow::saveSettings()
 {
 	m_settings_p->setValue("data/path", m_filePath);
 	m_settings_p->setValue("video/path", m_videoPath);
+	m_settings_p->setValue("gui/geometry", this->saveGeometry());
+	m_settings_p->setValue("gui/windowState", this->saveState());
+	m_settings_p->setValue("gui/splitterVMain", m_uiSptVMain_p->saveState());
+	m_settings_p->setValue("gui/splitterHTop", m_uiSptHTop_p->saveState());
+	m_settings_p->setValue("gui/splitterHBottom", m_uiSptHBottom_p->saveState());
 } // CMainWindow::saveSettings
