@@ -18,8 +18,8 @@ class QwtPlot;
 class CAnalysisAbs
 {
 public:
-    CAnalysisAbs(CMotion*);
-    virtual ~CAnalysisAbs();
+	CAnalysisAbs(CMotion*);
+	virtual ~CAnalysisAbs();
 	virtual bool analyze() = 0;
 	virtual void populate(QTableWidget*) = 0;
 	virtual void plot(QwtPlot*) = 0;
